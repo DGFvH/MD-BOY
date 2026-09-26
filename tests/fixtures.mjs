@@ -32,6 +32,8 @@ export const test = base.extend({
   storageNotice: [false, { option: true }],
   context: async ({ context, storageNotice }, use) => {
     if (PROXIED) await context.route(/^https:\/\/[a-z0-9]+\.supabase\.co\//, viaNode);
+    // Live runs (npm run test:live): the site itself goes the same way.
+    if (PROXIED && process.env.LIVE_URL) await context.route((url) => url.origin === new URL(process.env.LIVE_URL).origin, viaNode);
     if (!storageNotice) {
       await context.addInitScript(() => {
         localStorage.setItem('hashlite:notice', '1');

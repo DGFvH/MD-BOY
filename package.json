@@ -14,7 +14,8 @@
     "test": "playwright test",
     "test:e2e": "playwright test",
     "gen:pages": "node build/gen-pages.mjs",
-    "test:mcp": "node --test --test-timeout=20000 tests/mcp.test.mjs"
+    "test:mcp": "node --test --test-timeout=20000 tests/mcp.test.mjs",
+    "test:live": "playwright test -c playwright.live.config.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.1",

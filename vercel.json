@@ -23,11 +23,11 @@
     },
     {
       "source": "/app/:path*",
-      "destination": "/app/index.html"
+      "destination": "/app"
     },
     {
       "source": "/s/:token",
-      "destination": "/s/index.html"
+      "destination": "/s"
     }
   ],
   "headers": [
