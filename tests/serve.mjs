@@ -1,8 +1,10 @@
 // Serves dist/ like the static hosts do (see client/public/_redirects):
-// clean URLs, /app/* and /s/* rewrites, and 404.html for anything unknown.
+// clean URLs, /app/* and /s/* rewrites, the check on share links (middleware.js),
+// and 404.html for anything unknown.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
+import shareGate from '../middleware.js';
 
 const ROOT = new URL('../dist/', import.meta.url).pathname;
 const PORT = Number(process.env.PORT) || 3123;
@@ -61,7 +63,16 @@ createServer(async (req, res) => {
   let path = decodeURIComponent(url.pathname);
   if (path.includes('..')) path = '/';
   if (/^\/app(\/|$)/.test(path)) path = '/app/index.html';
-  else if (/^\/s\//.test(path)) path = '/s/index.html';
+  else if (/^\/s\/[^/]+$/.test(path)) {
+    // As on Vercel: the middleware answers 404 for a link that does not work.
+    const answer = await shareGate(new Request(`http://${req.headers.host}${url.pathname}`, { method: req.method }));
+    if (!answer.headers.has('x-middleware-next')) {
+      res.writeHead(answer.status, Object.fromEntries(answer.headers));
+      res.end(Buffer.from(await answer.arrayBuffer()));
+      return;
+    }
+    path = '/s/index.html';
+  }
   let file = join(ROOT, normalize(path));
   if (!(await isFile(file))) file = join(file, 'index.html');
   let status = 200;

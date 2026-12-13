@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sharing rules and acceptable use – Hashlite</title>
+    <meta name="description" content="What Hashlite share links may not be used for, how they are protected against link spam, what happens when the rules are broken, and how to report a document." />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="%PUBLIC_URL%/acceptable-use" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hashlite" />
+    <meta property="og:title" content="Sharing rules – Hashlite" />
+    <meta property="og:description" content="What Hashlite share links may not be used for, how they are protected against link spam, and how to report a document." />
+    <meta property="og:url" content="%PUBLIC_URL%/acceptable-use" />
+    <meta property="og:image" content="%PUBLIC_URL%/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="%PUBLIC_URL%/og.png" />
+    <link rel="stylesheet" href="/src/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/" aria-label="Hashlite home"><img src="/favicon.svg" alt="" width="32" height="32" />Hashlite</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            <li class="hide-xs"><a href="/tools">Tools</a></li>
+            <li class="hide-xs"><a href="/learn">Learn</a></li>
+            <li><a class="nav-cta" href="/">Open editor</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container narrow prose">
+        <div class="page-head">
+          <h1>Sharing rules</h1>
+          <p>Hashlite is free and has no ads. To keep it that way, share links may not be used for spam.</p>
+        </div>
+
+        <h2 id="not-allowed">What is not allowed</h2>
+        <ul>
+          <li><strong>Link spam</strong>: documents made to advertise another site or to raise its search ranking, such as lists of links and advert pages.</li>
+          <li><strong>Scams, phishing and malware</strong>, or links to them.</li>
+          <li><strong>Illegal content</strong>, and content that harasses or endangers people.</li>
+          <li><strong>Bulk or automated sign-ups</strong>, and sign-ups with a temporary email address.</li>
+        </ul>
+        <p>These rules are about what you share. Documents you keep to yourself are private to your account.</p>
+
+        <h2 id="protection">How share links are protected</h2>
+        <ul>
+          <li><strong>Shared pages give no search ranking.</strong> Search engines are told not to index them, and links in them are marked as user content (<code>nofollow ugc</code>).</li>
+          <li><strong>Nobody</strong> can create more than 20 share links a day.</li>
+          <li><strong>A document is checked when you share it</strong> and each time it is opened: Hashlite counts its links and looks for known spam terms.</li>
+        </ul>
+
+        <h2 id="new-accounts">Accounts that have not been reviewed</h2>
+        <p>Until your account has been reviewed:</p>
+        <ul>
+          <li>links in your shared pages are <strong>shown as text</strong>. Readers can still see and copy the address;</li>
+          <li>you can share <strong>up to 3 documents</strong> at a time;</li>
+          <li>a document with <strong>5 or more links</strong> to other sites cannot be shared.</li>
+        </ul>
+        <p>
+          To lift these limits, choose <strong>Ask for a review</strong> in the Share dialog of the editor. A review looks at the
+          documents you have shared, not at your private ones, and is usually done within a week. You get no message: once
+          your account is approved, the links in your shared pages work.
+        </p>
+
+        <h2 id="enforcement">When the rules are broken</h2>
+        <p>
+          Sharing is switched off for the account, and its share links stop working. The account and its documents stay: you
+          can still write, export and delete them. If you think this was a mistake, choose <strong>Ask for a review</strong>
+          in the Share dialog.
+        </p>
+
+        <h2 id="report">Report a document</h2>
+        <p>
+          Every shared page has a <strong>Report this document</strong> link at the bottom. Say in a few words what is wrong.
+          Reports are usually looked at within a week. What Hashlite stores about shared documents and reports is described
+          under <a href="/privacy#shared-documents">Privacy</a>.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© Hashlite</p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="/tools">Tools</a></li>
+            <li><a href="/learn">Learn</a></li>
+            <li><a href="/guide">Cheat sheet</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/acceptable-use">Sharing rules</a></li>
+            <li><button type="button" class="footer-link" data-cookie-settings>Cookie settings</button></li>
+            <li><a href="/">Open editor</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <script type="module" src="/src/site.js"></script>
+  </body>
+</html>

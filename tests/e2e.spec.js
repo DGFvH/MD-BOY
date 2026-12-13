@@ -1,25 +1,10 @@
 import { test, expect, viaNode, PROXIED, SUPABASE_URL_RE } from './fixtures.mjs';
 import { resetTestAccount, TEST_EMAIL, TEST_PASSWORD } from './account.mjs';
+import { register, newDocWith } from './app.mjs';
 import { editorLink } from '../mcp/server.js';
 import { createHash, randomBytes } from 'node:crypto';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-
-// Signs in to a freshly emptied Supabase test account (the welcome document is
-// created on the first sign-in, as for a new user).
-async function register(page) {
-  await resetTestAccount();
-  await page.goto('/app');
-  const signIn = page.getByRole('heading', { name: 'Welcome back' });
-  const signUp = page.getByRole('heading', { name: 'Create your account' });
-  await expect(signIn.or(signUp)).toBeVisible();
-  if (await signUp.isVisible()) await page.locator('.auth-switch .link-btn', { hasText: 'Sign in' }).click();
-  await expect(signIn).toBeVisible();
-  await page.fill('#auth-email', TEST_EMAIL);
-  await page.fill('#auth-password', TEST_PASSWORD);
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page.locator('.cm-content')).toBeVisible({ timeout: 15_000 });
-}
 
 test('signing up asks to confirm the email address', async ({ page }) => {
   // No real email is sent: the sign-up request is answered as Supabase does when
@@ -193,15 +178,6 @@ test('a saved version opens read-only, and its in-page links keep the route', as
   expect(errors).toEqual([]);
 });
 
-async function newDocWith(page, text) {
-  await page.getByRole('button', { name: 'New doc' }).click();
-  await expect(page.locator('.title-input')).toBeFocused(); // the new document is open
-  await page.keyboard.press('Enter');
-  await page.locator('.cm-content').click();
-  await page.keyboard.insertText(text);
-  await expect(page.locator('.save-status')).toHaveText('Saved', { timeout: 5000 });
-}
-
 test('a pasted image is uploaded and shown in the preview', async ({ page }) => {
   await register(page);
   await newDocWith(page, '# Pictures\n\n');
@@ -239,6 +215,8 @@ test('a read-only share link opens for someone who is signed out', async ({ page
   await expect(view.locator('h1')).toHaveText('Shared notes');
   await expect(view.locator('.markdown-alert-note')).toContainText('Visible to anyone');
   await expect(view.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(view.getByRole('link', { name: /Write your own/ })).toHaveAttribute('href', '/?from=share');
+  await expect(view.locator('#foot')).toContainText('Written with Hashlite');
   await stranger.close();
 });
 
@@ -343,8 +321,10 @@ test('the home page is crawlable HTML that opens into a working editor', async (
   await expect(page.locator('.he-preview')).toBeHidden();
   await page.getByRole('button', { name: 'Side by side' }).click();
 
-  for (const path of ['/guide', '/privacy', '/robots.txt', '/llms.txt', '/sitemap.xml', '/learn/ai-chat-to-document']) expect((await request.get(path)).status()).toBe(200);
+  for (const path of ['/guide', '/privacy', '/acceptable-use', '/robots.txt', '/llms.txt', '/sitemap.xml', '/learn/ai-chat-to-document']) expect((await request.get(path)).status()).toBe(200);
   expect((await request.get('/nope')).status()).toBe(404);
+  // Private pages are kept out of search with noindex, which a crawler must be allowed to fetch.
+  expect(await (await request.get('/robots.txt')).text()).not.toContain('Disallow');
   expect(await (await request.get('/llms.txt')).text()).toContain('#text=');
   expect(errors).toEqual([]);
 });

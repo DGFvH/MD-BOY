@@ -38,7 +38,7 @@ Hashlite is a simple, capable **online Markdown editor**. Write in the browser, 
 - **Conflict detection**: editing the same document in two tabs never silently overwrites; the default choice keeps both versions
 - **Version history**: the text is kept before it is overwritten, at most every few minutes, plus a snapshot on <kbd>Ctrl</kbd>+<kbd>S</kbd>; preview and restore any version
 - **Full-text search** across all your documents (Postgres full-text search)
-- **Read-only share links**: anyone with the link can read the document; turn it off at any time
+- **Read-only share links**: anyone with the link can read the document; turn it off at any time. Rules in the database keep link spam out (see `/acceptable-use`): accounts that have not been reviewed share a few documents, with links shown as text
 - Tabs in the same browser stay in sync
 - **Trash** with restore and permanent delete
 
@@ -112,8 +112,9 @@ They route `/app/*` and `/s/*` to their pages and set security headers. The Cont
 | `/guide` | Markdown cheat sheet |
 | `/learn`, `/learn/…` | Short articles |
 | `/privacy` | Privacy page |
+| `/acceptable-use` | Sharing rules: what share links may not be used for, and how to report a document |
 | `/app` | The editor (not indexed) |
-| `/s/<token>` | A shared, read-only document (not indexed) |
+| `/s/<token>` | A shared, read-only document (not indexed). On Vercel, `middleware.js` answers 404 for a link that does not work |
 | `/robots.txt`, `/sitemap.xml`, `/llms.txt` | Generated at build time from `build/site.mjs` |
 
 See [docs/SEO.md](docs/SEO.md) for the SEO/GEO plan and [docs/LAUNCH.md](docs/LAUNCH.md) for the launch kit.
@@ -124,8 +125,8 @@ See [docs/SEO.md](docs/SEO.md) for the SEO/GEO plan and [docs/LAUNCH.md](docs/LA
 npm run test:e2e   # builds, serves dist/ and drives the app in Chromium against Supabase
 ```
 
-- **Test accounts:** the tests use confirmed test accounts, so no email is sent. Their password goes in `.env.test.local` (`E2E_PASSWORD=…`), and each test empties the account first.
-- **Creating them:** `supabase/test-users.sql` creates the accounts.
+- **Test accounts:** the tests use three confirmed test accounts, so no email is sent. Their password and addresses go in `.env.test.local` (`E2E_PASSWORD=…`, `E2E_USERS=` the three addresses, comma-separated), and each test empties the account first.
+- **Creating them:** `supabase/test-users.sql` creates the accounts. They differ in what they may share: not reviewed, reviewed, and sharing switched off (`tests/sharing.spec.js`).
 - **Browser:** if Playwright can't find its bundled browser, set `CHROMIUM_PATH`.
 
 ## Project layout
@@ -148,6 +149,7 @@ client/                 Vite frontend (vanilla JS, no framework)
 build/site.mjs          public page list, PUBLIC_URL, robots/sitemap/llms.txt
 supabase/migrations/    database schema, RLS policies, functions, storage bucket
 supabase/templates/     styled Auth emails to paste into the dashboard
+middleware.js           Vercel: answers 404 for share links that do not work
 api/mcp.js              Vercel function: the public MCP endpoint (Streamable HTTP, stateless)
 api/account-mcp.js      Vercel function: the account MCP endpoint (OAuth bearer token)
 api/oauth/              OAuth: client registration, token endpoint, discovery metadata

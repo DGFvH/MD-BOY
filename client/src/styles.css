@@ -370,6 +370,9 @@ button.user:hover { background: var(--surface-2); color: var(--text); }
 .modal-head h2 { flex: 1; margin: 0; font-size: var(--fs-md); }
 .modal-body { padding: 8px 20px 20px; }
 .modal-body p { margin: 0; line-height: 1.5; }
+.share-rule { margin: 0; font-size: var(--fs-sm); }
+.share-rule a, .share-rule .link-btn { min-height: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.share-refusal { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 /* Three or more choices (e.g. the conflict dialog): one full-width button per row, main choice last. */
 .modal-actions:has(> .btn:nth-child(3)) { flex-direction: column; align-items: stretch; }

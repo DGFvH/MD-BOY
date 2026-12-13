@@ -51,6 +51,7 @@ export default defineConfig(({ mode }) => ({
         app: fileURLToPath(new URL('./client/app/index.html', import.meta.url)),
         guide: fileURLToPath(new URL('./client/guide/index.html', import.meta.url)),
         privacy: fileURLToPath(new URL('./client/privacy/index.html', import.meta.url)),
+        'acceptable-use': fileURLToPath(new URL('./client/acceptable-use/index.html', import.meta.url)),
         notFound: fileURLToPath(new URL('./client/404.html', import.meta.url)),
         share: fileURLToPath(new URL('./client/s/index.html', import.meta.url)),
         learn: fileURLToPath(new URL('./client/learn/index.html', import.meta.url)),

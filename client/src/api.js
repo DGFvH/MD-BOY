@@ -1,7 +1,7 @@
 // The Hashlite data layer, on Supabase. The rest of the app only uses this object,
 // with the same shapes and error statuses the old REST API had:
-// 0 offline, 400 bad input, 401 signed out, 404 missing, 409 changed elsewhere,
-// 410 in the trash, 413 over the storage limit.
+// 0 offline, 400 bad input, 401 signed out, 403 not allowed (sharing rules), 404 missing,
+// 409 changed elsewhere, 410 in the trash, 413 over the storage limit.
 import { supabase, SUPABASE_URL } from './supabase.js';
 import { createZip, exportEntries } from './zip.js';
 
@@ -32,7 +32,7 @@ async function quietly(fn) {
 
 const META = 'id, folder_id, title, version, created_at, updated_at, deleted_at, share_token';
 const FULL = `${META}, content`;
-const OUR_CODES = { HL400: 400, HL401: 401, HL404: 404, HL409: 409, HL410: 410, HL413: 413 };
+const OUR_CODES = { HL400: 400, HL401: 401, HL403: 403, HL404: 404, HL409: 409, HL410: 410, HL413: 413 };
 
 // Turns a Supabase error into an ApiError.
 function fail(error, status) {
@@ -41,6 +41,8 @@ function fail(error, status) {
     return new ApiError(0, 'You appear to be offline.');
   }
   const code = error?.code ?? '';
+  // A sharing rule said no; body.reason is which one: blocked, daily, limit or links.
+  if (code === 'HL403') return new ApiError(403, error.message, { reason: error.details ?? '' });
   if (OUR_CODES[code]) {
     let current;
     try {
@@ -341,6 +343,26 @@ export const api = {
   async unshareDoc(id) {
     await currentUser();
     await run(supabase.from('documents').update({ share_token: null }).eq('id', id));
+    return { ok: true };
+  },
+
+  /**
+   * How far this account may share: 'trusted' (reviewed), 'new' (not reviewed yet: a few
+   * documents, links shown as text) or 'blocked'. null when that can't be found out.
+   */
+  async shareStatus() {
+    try {
+      await currentUser();
+      return await run(supabase.rpc('share_status'));
+    } catch {
+      return null;
+    }
+  },
+
+  /** Asks for this account to be reviewed, so its shared links become clickable. */
+  async requestShareReview() {
+    await currentUser();
+    await run(supabase.rpc('request_share_review'));
     return { ok: true };
   },
 

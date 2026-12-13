@@ -10,16 +10,26 @@ function readEnv(file) {
 }
 const env = { ...readEnv(new URL('../.env', import.meta.url)), ...readEnv(new URL('../.env.test.local', import.meta.url)), ...process.env };
 
-export const TEST_EMAIL = (env.E2E_USERS ?? 'e2e-1@hashlite.test').split(',')[0];
+const USERS = (env.E2E_USERS ?? 'e2e-1@hashlite.test').split(',');
+// What each account may share is set in the database (see supabase/test-users.sql).
+export const TEST_EMAIL = USERS[0]; // not reviewed, like any new account
+export const TRUSTED_EMAIL = USERS[1]; // reviewed
+export const BLOCKED_EMAIL = USERS[2]; // sharing switched off
 export const TEST_PASSWORD = env.E2E_PASSWORD;
 
-/** Deletes every document, folder and image of the test account and forgets the welcome document. */
-export async function resetTestAccount(email = TEST_EMAIL) {
+/** A Supabase client signed in as a test account, with its user id. */
+export async function signedIn(email = TEST_EMAIL) {
   if (!TEST_PASSWORD) throw new Error('Set E2E_PASSWORD (in .env.test.local) for the Supabase test users.');
+  if (!email) throw new Error('Set E2E_USERS (in .env.test.local) to the three Supabase test users.');
   const sb = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
   const { data, error } = await sb.auth.signInWithPassword({ email, password: TEST_PASSWORD });
   if (error) throw error;
-  const uid = data.user.id;
+  return { sb, uid: data.user.id };
+}
+
+/** Deletes every document, folder and image of the test account and forgets the welcome document. */
+export async function resetTestAccount(email = TEST_EMAIL) {
+  const { sb, uid } = await signedIn(email);
   await sb.from('documents').delete().eq('user_id', uid);
   await sb.from('folders').delete().eq('user_id', uid);
   const { data: files } = await sb.storage.from('images').list(uid, { limit: 1000 });

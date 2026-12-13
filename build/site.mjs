@@ -16,6 +16,7 @@ export const PUBLIC_PAGES = [
     path: `/learn/${slug}`, file: `learn/${slug}/index.html`, priority: '0.7',
   })),
   { path: '/privacy', file: 'privacy/index.html', priority: '0.3' },
+  { path: '/acceptable-use', file: 'acceptable-use/index.html', priority: '0.3' },
 ];
 
 /**
@@ -93,8 +94,11 @@ ${TOOLS.map((t) => `- [${t.h1}](${link(`/${t.slug}`)}): ${t.description}`).join(
 `;
 }
 
+// The app, shared documents and the sign-in pages are kept out of search results with
+// "noindex" (see vercel.json). They are not disallowed here: a crawler that may not
+// fetch a page never sees its noindex, and can still list the bare address.
 export function robotsTxt(base) {
-  const lines = ['User-agent: *', 'Allow: /', 'Disallow: /app', 'Disallow: /s/', 'Disallow: /oauth/'];
+  const lines = ['User-agent: *', 'Allow: /'];
   if (base) lines.push('', `Sitemap: ${base}/sitemap.xml`);
   return `${lines.join('\n')}\n`;
 }

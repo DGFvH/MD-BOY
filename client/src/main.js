@@ -1326,29 +1326,74 @@ function createApp() {
       title: 'Share a read-only link',
       render: (close) => {
         const body = h('div', { class: 'stack' });
+        // How far this account may share: 'new' (not reviewed), 'trusted', 'blocked',
+        // or null while that is not known.
+        let status = null;
+        let refusal = null; // the rule that refused a link: { message, reason }
+        let asked = false;
+
+        const rules = () => h('a', { href: '/acceptable-use', target: '_blank', rel: 'noopener' }, 'Sharing rules');
+        const askReview = () => (asked
+          ? h('span', {}, 'Your request was sent. Reviews are usually done within a week.')
+          : h('button', {
+            type: 'button', class: 'link-btn',
+            onClick: async (e) => {
+              const btn = e.currentTarget;
+              btn.disabled = true;
+              try {
+                await api.requestShareReview();
+                asked = true;
+                draw();
+              } catch (err) {
+                btn.disabled = false;
+                toast(err.message, { type: 'error' });
+              }
+            },
+          }, 'Ask for a review'));
+        // Shown to accounts that have not been reviewed: what that means for the link.
+        const reviewNote = () => (status === 'new'
+          ? h('p', { class: 'muted share-rule' },
+            'Your account has not been reviewed yet: links in the shared page are shown as text, and you can share up to 3 documents. ',
+            askReview(), ' · ', rules())
+          : null);
+
         const draw = () => {
           const token = target.share_token;
           if (!token) {
+            const blocked = status === 'blocked' || refusal?.reason === 'blocked';
+            const message = refusal?.message ?? (blocked ? 'Sharing is switched off for this account under our rules against link spam.' : null);
             body.replaceChildren(
               h('p', {}, 'Anyone with the link can read this document (not edit it). Search engines are asked not to index it. You can stop sharing at any time.'),
+              message
+                ? h('p', { class: 'share-rule share-refusal', role: 'alert' }, message, ' ',
+                  refusal?.reason === 'daily' ? null : [askReview(), ' · '], rules())
+                : reviewNote(),
               h('div', { class: 'modal-actions' },
-                h('button', { type: 'button', class: 'btn', onClick: () => close() }, 'Cancel'),
-                h('button', {
+                h('button', { type: 'button', class: 'btn', onClick: () => close() }, blocked ? 'Close' : 'Cancel'),
+                blocked ? null : h('button', {
                   type: 'button', class: 'btn btn-primary', autofocus: true,
                   onClick: async (e) => {
-                    e.currentTarget.disabled = true;
+                    const btn = e.currentTarget;
+                    btn.disabled = true;
                     try {
                       await flush();
                       const { token: t } = await api.shareDoc(target.id);
                       setShareToken(target.id, t);
+                      refusal = null;
                       draw();
                     } catch (err) {
+                      if (err.status === 403 && err.body?.reason) {
+                        refusal = { message: err.message, reason: err.body.reason };
+                        draw();
+                        return;
+                      }
                       toast(err.message, { type: 'error' });
                       close();
                     }
                   },
                 }, 'Create link')),
             );
+            queueMicrotask(() => body.querySelector('[autofocus]')?.focus());
             return;
           }
           const url = shareUrl(token);
@@ -1356,6 +1401,7 @@ function createApp() {
           body.replaceChildren(
             h('p', {}, 'Anyone with this link can read the latest saved version:'),
             input,
+            reviewNote(),
             h('div', { class: 'modal-actions' },
               h('button', {
                 type: 'button', class: 'btn btn-danger',
@@ -1387,6 +1433,12 @@ function createApp() {
           queueMicrotask(() => body.querySelector('[autofocus]')?.focus());
         };
         draw();
+        api.shareStatus().then((value) => {
+          if (!value || !body.isConnected) return;
+          status = value;
+          // Redraw only when it changes what is shown, so focus stays where it is.
+          if (value !== 'trusted') draw();
+        });
         return body;
       },
     });

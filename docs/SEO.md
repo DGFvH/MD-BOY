@@ -60,7 +60,7 @@ ChatGPT, Perplexity, Claude and Google AI Overviews (GEO).
   - **Without it:** the `<link>` and `<meta>` lines that use it are dropped, and inside JSON-LD it becomes empty.
 - **Canonical URLs:** `/`, `/guide`, `/privacy`, `/learn` and `/learn/<slug>`, with no trailing slash and no `index.html`.
 - **`robots.txt`**, **`sitemap.xml`** and **`llms.txt`:** generated at build time from `PUBLIC_PAGES` in `build/site.mjs`. When you add a public page, add it there and as a Vite input.
-  - `robots.txt` disallows `/app` and `/s/`.
+  - `robots.txt` disallows nothing. `/app`, `/s/` and `/oauth/` are kept out of search results with `noindex` (header in `vercel.json`, meta tag in the pages); a crawler has to be able to fetch a page to see that.
 - **noindex:** `/app` and shared documents at `/s/…`, by meta tag and by `X-Robots-Tag` in the host config (`_headers`, `vercel.json`).
 - **Real 404s:** static hosts serve `404.html` with status 404 for unknown paths.
 - **Compression and caching:** the host compresses files itself. Hashed files in `/assets/` are cached for a year.

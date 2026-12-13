@@ -258,5 +258,17 @@ button.btn { font: inherit; font-weight: var(--fw-bold); cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Shared, read-only document (/s/<token>) */
-.share-page { max-width: 860px; padding-top: 48px; padding-bottom: 48px; }
-.share-foot { margin-top: 32px; font-size: var(--fs-sm); }
+.share-bar { border-bottom: 1px solid var(--border); }
+.share-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.share-bar .btn { padding: 8px 14px; font-size: var(--fs-sm); }
+.share-bar .btn { white-space: nowrap; }
+@media (max-width: 559px) { .share-bar .share-more { display: none; } }
+.share-page { max-width: 860px; padding-top: 32px; padding-bottom: 48px; }
+.share-note { margin: 0 0 24px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: var(--fs-sm); }
+.share-foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: var(--fs-sm); }
+.share-foot p { margin: 0 0 8px; }
+.share-foot .link-btn { border: 0; padding: 0; background: none; font: inherit; color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.share-foot .link-btn:hover { color: var(--text); }
+.share-report { display: grid; gap: 8px; max-width: 480px; color: var(--text); }
+.share-report textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); resize: vertical; }
+.plain-link { overflow-wrap: anywhere; }
