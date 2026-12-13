@@ -135,9 +135,13 @@ begin
       raise exception using errcode = 'HL403', detail = 'limit',
         message = 'Until your account has been reviewed you can share up to 3 documents. Stop sharing one of them, or ask for a review.';
     end if;
-    if private.looks_like_spam(new.title, new.content) then
+    if private.external_links(new.content) >= 5 then
       raise exception using errcode = 'HL403', detail = 'links',
         message = 'To keep link spam out, documents with 5 or more links to other sites can only be shared from a reviewed account.';
+    end if;
+    if private.looks_like_spam(new.title, new.content) then
+      raise exception using errcode = 'HL403', detail = 'terms',
+        message = 'This document matches our automatic check for link spam, so it can only be shared from a reviewed account.';
     end if;
   end if;
   new.shared_at := now();

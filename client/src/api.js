@@ -41,7 +41,7 @@ function fail(error, status) {
     return new ApiError(0, 'You appear to be offline.');
   }
   const code = error?.code ?? '';
-  // A sharing rule said no; body.reason is which one: blocked, daily, limit or links.
+  // A sharing rule said no; body.reason is which one: blocked, daily, limit, links or terms.
   if (code === 'HL403') return new ApiError(403, error.message, { reason: error.details ?? '' });
   if (OUR_CODES[code]) {
     let current;
