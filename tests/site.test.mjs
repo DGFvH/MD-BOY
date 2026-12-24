@@ -116,11 +116,15 @@ test('tools and guides link to each other, and no page is nearly unlinked', () =
 
 test('the old vercel.app address redirects to hashlite.io', () => {
   const { redirects } = JSON.parse(readFileSync(`${ROOT}vercel.json`, 'utf8'));
-  const rule = redirects.find((r) => r.has?.some((h) => h.type === 'host'));
-  assert.ok(rule && rule.permanent);
-  assert.equal(rule.source, '/:path*');
-  assert.equal(rule.destination, 'https://hashlite.io/:path*');
-  const host = new RegExp(`^${rule.has[0].value}$`);
-  assert.ok(host.test('md-boy.vercel.app'));
-  assert.ok(!host.test('hashlite.io') && !host.test('md-boy-git-some-branch.vercel.app'));
+  const rules = redirects.filter((r) => r.has?.some((h) => h.type === 'host'));
+  // Two rules: on Vercel "/:path*" does not match the home page itself.
+  assert.deepEqual(rules.map((r) => [r.source, r.destination, r.permanent]), [
+    ['/', 'https://hashlite.io/', true],
+    ['/:path*', 'https://hashlite.io/:path*', true],
+  ]);
+  for (const rule of rules) {
+    const host = new RegExp(`^${rule.has[0].value}$`);
+    assert.ok(host.test('md-boy.vercel.app'));
+    assert.ok(!host.test('hashlite.io') && !host.test('md-boy-git-some-branch.vercel.app'));
+  }
 });
