@@ -112,6 +112,7 @@
         <p>Both connectors are standard remote MCP servers (Streamable HTTP). <code>%PUBLIC_URL%/api/mcp</code> needs no authentication; <code>%PUBLIC_URL%/api/account-mcp</code> uses OAuth 2.1 with PKCE and dynamic client registration. In Claude Code, for example:</p>
         <pre><code>claude mcp add --transport http hashlite %PUBLIC_URL%/api/mcp
 claude mcp add --transport http hashlite-docs %PUBLIC_URL%/api/account-mcp</code></pre>
+        <p>The link connector is listed in the official <a href="https://registry.modelcontextprotocol.io/" rel="noopener">MCP Registry</a> as <code>io.hashlite/hashlite</code>, for apps and directories that read their list of servers from it.</p>
 
         <h2 id="privacy">Privacy</h2>
         <p>The link connector doesn't store anything and needs no account. The text of a document is sent to it only to build the link, and it is not kept or logged. When you open the link, the text stays in your browser.</p>

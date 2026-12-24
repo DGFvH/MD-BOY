@@ -19,6 +19,7 @@ Hashlite is a simple, capable **online Markdown editor**. Write in the browser, 
 - **Connectors for AI assistants** (see `/connect`):
   - `https://hashlite.io/api/mcp`, public: an assistant such as Claude can hand you a link that opens its document in the editor
   - `https://hashlite.io/api/account-mcp`, with your permission (OAuth 2.1 + PKCE): it can search, read, create, update and share your documents; disconnect under Account › Connected apps
+  - The public connector is listed in the MCP Registry as `io.hashlite/hashlite` (`server.json`); `docs/LAUNCH.md` says how to publish a new version
 
 **Editor**
 - CodeMirror 6 editor with Markdown syntax highlighting, search and replace, multiple cursors, and automatic list continuation
@@ -170,6 +171,7 @@ api/mcp.js              Vercel function: the public MCP endpoint (Streamable HTT
 api/account-mcp.js      Vercel function: the account MCP endpoint (OAuth bearer token)
 api/oauth/              OAuth: client registration, token endpoint, discovery metadata
 mcp/                    the MCP tools (server.js public, account.js per user) and the database helper
+server.json             the public connector's entry in the MCP Registry (see docs/LAUNCH.md)
 tests/                  Playwright tests, a static server like the hosts, test-account helper
 docs/                   review, SEO plan, LLM research
 ```

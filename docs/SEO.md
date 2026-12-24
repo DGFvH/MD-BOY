@@ -115,10 +115,26 @@ Each item ships and is measured on its own. Ordered by strength of evidence.
 Held until the week-12 numbers: Word to Markdown, a small translation pilot, a page about
 sharing by link, a browser button for chat pages.
 
-### Step 5. Mentions and listings
+### Step 5. Mentions and listings (the repository's part done on 2026-12-24)
 
 Small and honest; see [LAUNCH.md](LAUNCH.md). No paid listings, no extra accounts, no planted
 reviews.
+
+- **MCP Registry (published 2026-12-24):** the public connector is listed as
+  `io.hashlite/hashlite`, version 1.0.0, from `server.json`. The registry checked that the
+  publisher controls `hashlite.io` by reading `/.well-known/mcp-registry-auth`. Other MCP
+  directories copy from this registry on their own schedule; none of them says how often, so a
+  listing elsewhere is not promised. Expect little direct traffic: the registry holds about
+  90,000 servers.
+- **`/connect` (live since 2026-12-24):** an "Add Hashlite to Claude" button and one for the
+  documents connector. They use Claude's documented install link, which opens the "Add custom
+  connector" window with the name and address filled in; the visitor confirms. The by-hand
+  steps were brought in line with Claude's current documentation.
+- **Left to the owner, all optional:** an AlternativeTo listing, the Claude connector directory
+  and one Show HN post. The texts are ready in [LAUNCH.md](LAUNCH.md).
+- **How to tell whether it did anything:** calls to the connector itself are not counted. The
+  signs are visits to `/connect`, and documents opened from a connector link, which arrive as
+  `open` / `link` in the daily totals (see "How to measure").
 
 ### Step 6. Review at fixed points (targets, not forecasts)
 
