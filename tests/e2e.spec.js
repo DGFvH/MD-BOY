@@ -472,10 +472,63 @@ test('tool pages keep their own text, and Save hands it to the app', async ({ pa
   expect(handed).toEqual({ content: '# Diagram notes', pending: true });
 });
 
+const mdFile = (name, text) => ({ name, mimeType: 'text/markdown', buffer: Buffer.from(text) });
+
+test('the viewer shows a file that is picked, dropped or pasted, and keeps it after a reload', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const res = await page.goto('/markdown-viewer');
+  expect(await res.text()).toContain('<h2>Open or drop an .md file</h2>'); // the box is in the page as served
+  await expect(page.locator('.home-editor.ready')).toBeVisible();
+  const box = page.locator('.he-drop');
+  await expect(box.getByRole('heading', { name: 'Open or drop an .md file' })).toBeVisible();
+  await expect(page.locator('.he-editor')).toBeHidden();
+  await expect(page.locator('.he-tools')).toBeHidden(); // nothing to format while reading
+
+  // Picked with the button in the box.
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), box.getByRole('button', { name: 'Open .md file' }).click()]);
+  await chooser.setFiles(mdFile('meeting-notes.md', '# Meeting notes\n\n- [x] Budget approved\n'));
+  await expect(page.locator('.he-preview h1')).toHaveText('Meeting notes');
+  await expect(box).toBeHidden();
+  await expect(page.locator('.he-doc-name')).toHaveText('meeting-notes.md');
+
+  // Dropped anywhere on the page, also below the viewer.
+  await page.evaluate(() => {
+    const data = new DataTransfer();
+    data.items.add(new File(['# Dropped\n\nFrom a folder.'], 'dropped.md', { type: 'text/markdown' }));
+    document.querySelector('footer').dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true }));
+  });
+  await expect(page.locator('.he-preview h1')).toHaveText('Dropped');
+  await expect(page.locator('.he-doc-name')).toHaveText('dropped.md');
+
+  // Pasted, with nothing on screen to type in.
+  await page.evaluate(() => navigator.clipboard.writeText('# Pasted\n\nFrom the clipboard.'));
+  await page.locator('.he-preview').click();
+  await page.keyboard.press('ControlOrMeta+V');
+  await expect(page.locator('.he-preview h1')).toHaveText('Pasted');
+  await expect(page.locator('.he-doc-name')).toHaveText('Pasted');
+
+  // The text is kept in this browser.
+  await page.reload();
+  await expect(page.locator('.he-preview h1')).toHaveText('Pasted');
+  await expect(page.locator('.he-drop')).toBeHidden();
+
+  // The pencil turns the viewer into the editor, and a new document brings the box back.
+  await page.getByRole('button', { name: /^Editor only/ }).click();
+  await expect(page.locator('.he-tools')).toBeVisible();
+  await expect(page.locator('.home-editor .cm-content')).toContainText('From the clipboard.');
+  await page.getByRole('button', { name: 'Preview only' }).click();
+  await page.getByRole('button', { name: 'More actions' }).click();
+  await page.getByRole('menuitem', { name: 'New document' }).click();
+  await expect(page.locator('.he-drop')).toBeVisible();
+  await expect(page.locator('.he-doc-name')).toHaveText('');
+});
+
 test('the viewer opens in preview, and HTML downloads carry an optional credit', async ({ page }) => {
   await page.goto('/markdown-viewer');
   await expect(page.locator('.he-editor')).toBeHidden();
-  await expect(page.locator('.he-preview h1')).toHaveText('Drop a Markdown file here');
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Open .md file' }).first().click()]);
+  await chooser.setFiles(mdFile('notes.md', '# Notes\n\nSome text.'));
+  await expect(page.locator('.he-preview h1')).toHaveText('Notes');
 
   const download = async () => {
     await page.getByRole('button', { name: 'More actions' }).click();
@@ -680,7 +733,7 @@ test.describe('cookie banner', () => {
 });
 
 test('the /learn articles are crawlable pages with valid structured data', async ({ page }) => {
-  for (const path of ['/learn', '/learn/ai-chat-to-document', '/learn/markdown-to-pdf', '/learn/markdown-tables', '/learn/markdown-math-and-diagrams', '/learn/markdown-vs-rich-text']) {
+  for (const path of ['/learn', '/learn/ai-chat-to-document', '/learn/how-to-open-md-file', '/learn/markdown-to-pdf', '/learn/markdown-tables', '/learn/markdown-math-and-diagrams', '/learn/markdown-vs-rich-text']) {
     const res = await page.goto(path);
     expect(res.status(), path).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
@@ -690,7 +743,7 @@ test('the /learn articles are crawlable pages with valid structured data', async
 
 test('article pages fit a phone screen without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/guide', '/learn', '/learn/markdown-tables', '/tools', '/connect', '/privacy', '/acceptable-use', '/markdown-to-word']) {
+  for (const path of ['/guide', '/learn', '/learn/markdown-tables', '/learn/how-to-open-md-file', '/tools', '/connect', '/privacy', '/acceptable-use', '/markdown-to-word', '/markdown-viewer']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
   }

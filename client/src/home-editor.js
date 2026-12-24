@@ -50,12 +50,15 @@ function signedIn() {
  *   data-page     keeps this page's text separately (tool pages); none on the home page
  *   data-view     the first view: edit, split or preview
  *   data-action   a highlighted button for the page's main job: copy, docx, pdf, html or open
+ *   data-viewer   the Markdown viewer page: an "open a file" box until there is a document,
+ *                 then the document alone, with its file name in place of the formatting buttons
  * Returns { editor, setText }.
  */
 export function mountHomeEditor(root) {
   const staticInput = root.querySelector('textarea');
   const sample = staticInput?.defaultValue ?? '';
   const page = root.dataset.page || undefined;
+  const viewer = 'viewer' in root.dataset;
   const viewPref = page ? `view:${page}` : 'homeView';
   const draft = loadGuestDraft(page);
 
@@ -64,7 +67,12 @@ export function mountHomeEditor(root) {
   // ---- Layout ----
   const editorPane = h('div', { class: 'he-pane he-editor' });
   const content = h('article', { class: 'markdown-body' });
-  const previewPane = h('div', { class: 'he-pane he-preview', tabindex: '-1', 'aria-label': 'Preview' }, content);
+  // The same box is in the viewer page's HTML (build/gen-pages.mjs), so it is there before this runs.
+  const dropBox = viewer && h('div', { class: 'he-drop' },
+    h('h2', {}, 'Open or drop an .md file'),
+    h('button', { type: 'button', class: 'he-drop-btn', onClick: () => run(openFile) }, 'Open .md file'),
+    h('p', {}, 'Or paste Markdown from the clipboard. The file is read in your browser and is not uploaded.'));
+  const previewPane = h('div', { class: 'he-pane he-preview', tabindex: '-1', 'aria-label': 'Preview' }, dropBox, content);
   const panes = h('div', { class: 'he-panes' }, editorPane, previewPane);
 
   const tb = (icon, label, cmd) => iconButton(icon, label, () => editor.run(cmd));
@@ -107,8 +115,10 @@ export function mountHomeEditor(root) {
   };
   const action = actions[root.dataset.action];
   const actionBtn = action && h('button', { type: 'button', class: 'he-action', onClick: action[1] }, action[0]);
+  const docName = viewer && h('span', { class: 'he-doc-name' });
+  let fileName = ''; // of the file that was opened, until the text is replaced by something else
   const bar = h('div', { class: 'he-bar' },
-    tools,
+    tools, docName,
     h('div', { class: 'segmented', role: 'group', 'aria-label': 'View' }, viewButtons.edit, viewButtons.split, viewButtons.preview),
     moreBtn, actionBtn, saveBtn);
 
@@ -132,6 +142,11 @@ export function mountHomeEditor(root) {
     preview.update(text);
     const s = documentStats(text);
     words.textContent = `${s.words.toLocaleString()} words${s.minutes ? ` · ${s.minutes} min read` : ''}`;
+    if (viewer) {
+      const empty = !text.trim();
+      root.classList.toggle('he-empty', empty);
+      docName.textContent = empty ? '' : fileName || titleFromMarkdown(text);
+    }
   }
   const refresh = debounce(refreshNow, 120);
 
@@ -181,6 +196,7 @@ export function mountHomeEditor(root) {
     if (view) setPref(viewPref, view);
     const shown = shownView();
     panes.dataset.view = shown;
+    bar.dataset.view = shown;
     for (const [k, b] of Object.entries(viewButtons)) {
       b.classList.toggle('active', k === shown);
       b.setAttribute('aria-pressed', String(k === shown));
@@ -211,15 +227,22 @@ export function mountHomeEditor(root) {
   const text = () => editor.getValue();
   const title = () => titleFromMarkdown(text());
 
-  /** Replaces the text; Undo (or Ctrl+Z) brings the old text back. */
-  function replaceText(next, message) {
-    if (next === text()) return;
+  /** Replaces the text; Undo (or Ctrl+Z) brings the old text back. `name` is the file it came from, if any. */
+  function replaceText(next, message, name = '') {
+    fileName = name;
+    if (next === text()) return refreshNow();
     editor.replace(next); // doesn't fire onChange
     saveGuestDraft(next, { page });
     refreshNow();
     editor.focus();
-    toast(message, { timeout: 8000, action: { label: 'Undo', onClick: () => editor.run(undo) } });
+    if (viewer) previewPane.scrollTop = 0;
+    const undoIt = () => {
+      fileName = '';
+      editor.run(undo);
+    };
+    toast(message, { timeout: 8000, action: { label: 'Undo', onClick: undoIt } });
   }
+  const openedFile = (file) => replaceText(file.content, `Opened “${file.title}”.`, file.name);
 
   async function standalone(options) {
     return preview.renderStandalone(text(), options);
@@ -235,7 +258,7 @@ export function mountHomeEditor(root) {
 
   async function openFile() {
     const [file] = await pickMarkdownFiles();
-    if (file) replaceText(file.content, `Opened “${file.title}”.`);
+    if (file) openedFile(file);
   }
 
   async function copyFormatted() {
@@ -265,18 +288,38 @@ export function mountHomeEditor(root) {
   }
 
   // Dropping a Markdown file anywhere on the editor box opens it (the editor pane itself
-  // inserts dropped text, as editors do).
-  root.addEventListener('dragover', (e) => {
-    if (e.dataTransfer?.types.includes('Files')) e.preventDefault();
+  // inserts dropped text, as editors do). On the viewer page, anywhere on the page does.
+  const dropZone = viewer ? window : root;
+  const dropArea = viewer ? document.documentElement : root;
+  dropZone.addEventListener('dragover', (e) => {
+    if (!e.dataTransfer?.types.includes('Files')) return;
+    e.preventDefault();
+    root.classList.add('he-dragging');
   });
-  root.addEventListener('drop', async (e) => {
-    if (!e.dataTransfer?.files.length || e.target.closest('.cm-editor')) return;
+  dropZone.addEventListener('dragleave', (e) => {
+    if (!dropArea.contains(e.relatedTarget)) root.classList.remove('he-dragging');
+  });
+  dropZone.addEventListener('drop', async (e) => {
+    root.classList.remove('he-dragging');
+    if (!e.dataTransfer?.files.length || e.target.closest?.('.cm-editor')) return;
     e.preventDefault();
     const [file] = await readMarkdownFiles([...e.dataTransfer.files]);
     if (file) count('open', 'drop');
-    if (file) replaceText(file.content, `Opened “${file.title}”.`);
+    if (file) openedFile(file);
     else toast('Only Markdown or text files can be opened here.', { type: 'error' });
   });
+
+  // On the viewer page, with the editor out of sight, pasting opens the pasted Markdown.
+  if (viewer) {
+    addEventListener('paste', (e) => {
+      if (shownView() !== 'preview' || e.target.closest?.('input, textarea, [contenteditable="true"]')) return;
+      const pasted = e.clipboardData?.getData('text/plain') ?? '';
+      if (!pasted.trim()) return;
+      e.preventDefault();
+      count('open', 'paste');
+      replaceText(pasted, 'Opened the pasted Markdown.');
+    });
+  }
 
   function menuItems() {
     return [

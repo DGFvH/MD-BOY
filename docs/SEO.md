@@ -88,9 +88,11 @@ Each item ships and is measured on its own. Ordered by strength of evidence.
    styles; tables, footnotes, task lists and math are Word's own; diagrams and images are
    placed as pictures. An image on a site that does not allow copying stays a link, and the
    page says so. Each download adds one to the `export` / `docx` total.
-2. **Viewer:** `/markdown-viewer` opens in reading layout with a visible "Open or drop an .md
-   file" box, and covers "MD viewer", ".md file viewer" and "Markdown reader". One new guide:
-   how to open an .md file.
+2. **Viewer (live since 2026-12-24):** `/markdown-viewer` shows an "Open or drop an .md file"
+   box until a file is open, then the document alone in a reading layout, with its file name
+   in the bar. A file can be picked, dropped anywhere on the page, or pasted. The page's
+   wording covers "MD viewer", ".md file viewer" and "Markdown reader". New guide:
+   `/learn/how-to-open-md-file`. Opens are counted as `open` / `file`, `drop` or `paste`.
 3. **PDF:** page size, margins, page numbers and an optional contents list.
 4. **Converter pages:** a different example on each page, one plain how-to paragraph at the top,
    the "md" spellings, an honest "last updated" date, shorter titles. The Mermaid and LaTeX
@@ -138,7 +140,7 @@ reviews.
 | `/tools` | the list of tools |
 | `/guide` | Markdown cheat sheet, Markdown syntax |
 | `/learn/ai-chat-to-document` | an AI answer into PDF, Word or Google Docs |
-| `/learn/markdown-to-pdf`, `/learn/markdown-tables`, `/learn/markdown-math-and-diagrams`, `/learn/markdown-vs-rich-text` | how-to and syntax questions |
+| `/learn/how-to-open-md-file`, `/learn/markdown-to-pdf`, `/learn/markdown-tables`, `/learn/markdown-math-and-diagrams`, `/learn/markdown-vs-rich-text` | how-to and syntax questions |
 | `/connect` | connecting Hashlite to an AI assistant (MCP) |
 | `/privacy`, `/acceptable-use` | trust |
 | `/app`, `/s/…`, `/oauth/…`, `/404` | not indexed |

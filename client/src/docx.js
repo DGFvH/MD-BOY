@@ -206,7 +206,7 @@ export async function prepareHtml(html) {
       img.setAttribute('src', src);
       img.setAttribute('width', String(Math.round(width)));
       img.setAttribute('height', String(Math.round(height)));
-      img.setAttribute('alt', svg.getAttribute('aria-roledescription') ? `Diagram (${svg.getAttribute('aria-roledescription')})` : 'Diagram');
+      img.setAttribute('alt', 'Diagram');
       const p = page.createElement('p');
       p.append(img);
       block.replaceWith(p);

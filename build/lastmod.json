@@ -1,10 +1,10 @@
 {
   "/": {
-    "hash": "e1ebe63d122387f9",
+    "hash": "f9a4d8f5a106c956",
     "date": "2026-12-24"
   },
   "/tools": {
-    "hash": "128703f987d3a9b9",
+    "hash": "57b948387a37757e",
     "date": "2026-12-24"
   },
   "/connect": {
@@ -28,7 +28,7 @@
     "date": "2026-12-24"
   },
   "/markdown-viewer": {
-    "hash": "82796948cab5a817",
+    "hash": "de6d305e0d22f84a",
     "date": "2026-12-24"
   },
   "/csv-to-markdown-table": {
@@ -56,11 +56,15 @@
     "date": "2026-12-24"
   },
   "/learn": {
-    "hash": "d592cad88244e375",
+    "hash": "2e530e3d5df9ff68",
     "date": "2026-12-24"
   },
   "/learn/ai-chat-to-document": {
-    "hash": "5a48604aad5bd96e",
+    "hash": "ccc53c43b1baf558",
+    "date": "2026-12-24"
+  },
+  "/learn/how-to-open-md-file": {
+    "hash": "3277c8387dd8e8f3",
     "date": "2026-12-24"
   },
   "/learn/markdown-to-pdf": {

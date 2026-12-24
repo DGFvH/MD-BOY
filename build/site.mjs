@@ -13,7 +13,7 @@ export const PUBLIC_PAGES = [
   ...TOOLS.map((t) => ({ path: `/${t.slug}`, file: `${t.slug}/index.html` })),
   { path: '/guide', file: 'guide/index.html' },
   { path: '/learn', file: 'learn/index.html' },
-  ...['ai-chat-to-document', 'markdown-to-pdf', 'markdown-tables', 'markdown-math-and-diagrams', 'markdown-vs-rich-text'].map((slug) => ({
+  ...['ai-chat-to-document', 'how-to-open-md-file', 'markdown-to-pdf', 'markdown-tables', 'markdown-math-and-diagrams', 'markdown-vs-rich-text'].map((slug) => ({
     path: `/learn/${slug}`, file: `learn/${slug}/index.html`,
   })),
   { path: '/privacy', file: 'privacy/index.html' },
@@ -75,7 +75,7 @@ A second server at \`${base || 'https://hashlite.io'}/api/account-mcp\` (OAuth 2
 - Editor with toolbar and keyboard shortcuts; split view, editor-only and preview-only
 - GitHub-flavoured Markdown: tables, task lists, footnotes, autolinks, callouts (> [!NOTE]), ==highlight==, :emoji:
 - Syntax highlighting, KaTeX math ($...$ and $$...$$), Mermaid diagrams, YAML front matter
-- Open .md files; download .md or standalone .html; print or save as PDF; copy as formatted text
+- Open .md files; download .md, Word (.docx) or standalone .html; print or save as PDF; copy as formatted text
 - Colour themes: light, dark, sepia, high contrast
 
 ## Free tools (each opens the editor set up for one job, no sign-up)
@@ -86,6 +86,7 @@ ${TOOLS.map((t) => `- [${t.h1}](${link(`/${t.slug}`)}): ${t.description}`).join(
 
 - [Editor and overview](${link('/')}): the editor, features and FAQ
 - [How to turn an AI chat answer into a document](${link('/learn/ai-chat-to-document')})
+- [How to open an .md file](${link('/learn/how-to-open-md-file')}): in the browser, on Windows, Mac and phones
 - [Markdown cheat sheet](${link('/guide')}): Markdown syntax from headings to tables, math and diagrams
 - [How to convert Markdown to PDF](${link('/learn/markdown-to-pdf')})
 - [Markdown tables](${link('/learn/markdown-tables')})

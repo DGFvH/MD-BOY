@@ -101,6 +101,28 @@ test('editing, pasting and exports are counted, each use of the editor once', as
   expect(JSON.stringify(sent)).not.toMatch(/Some text|pasted/);
 });
 
+test('the viewer counts how a document was opened: picked, dropped or pasted', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const sent = await counted(page);
+  await page.goto('/markdown-viewer');
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.he-drop-btn').click()]);
+  await chooser.setFiles({ name: 'a.md', mimeType: 'text/markdown', buffer: Buffer.from('# Picked') });
+  await expect(page.locator('.he-preview h1')).toHaveText('Picked');
+  await page.evaluate(() => {
+    const data = new DataTransfer();
+    data.items.add(new File(['# Dropped'], 'b.md', { type: 'text/markdown' }));
+    document.body.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true }));
+  });
+  await expect(page.locator('.he-preview h1')).toHaveText('Dropped');
+  await page.evaluate(() => navigator.clipboard.writeText('# Pasted'));
+  await page.locator('.he-preview').click();
+  await page.keyboard.press('ControlOrMeta+V');
+  await expect(page.locator('.he-preview h1')).toHaveText('Pasted');
+  const open = (detail) => entry('open', '/markdown-viewer', detail);
+  await expect.poll(() => of(sent, 'open')).toEqual([open('file'), open('drop'), open('paste')]);
+  expect(JSON.stringify(sent)).not.toMatch(/Picked|Dropped|Pasted|a\.md|b\.md/); // no text and no file name leaves the page
+});
+
 test('a document handed over in a link, and the table tool, are counted', async ({ page }) => {
   const sent = await counted(page);
   await page.goto(`/#text=${encodeURIComponent('# From a link')}`);

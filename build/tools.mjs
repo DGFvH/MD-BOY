@@ -174,37 +174,29 @@ npm install my-package
     slug: 'markdown-viewer',
     name: 'Markdown viewer',
     h1: 'Online Markdown viewer',
-    title: 'Online Markdown Viewer – Open .md Files in Your Browser | Hashlite',
-    description: 'View Markdown files online. Drop a .md file or paste Markdown to see it rendered, with tables, code, math and diagrams. Free, private, no sign-up.',
+    title: 'Markdown Viewer – Open .md Files Online, Free | Hashlite',
+    description: 'Free online MD viewer. Open or drop an .md file, or paste Markdown, and read it formatted, with tables, code, math and diagrams. Private, no sign-up.',
     action: 'open',
     view: 'preview',
-    sample: `# Drop a Markdown file here
-
-Or click **Open .md file** above, or paste Markdown into the editor.
-
-This viewer shows:
-
-- Headings, lists, **bold** and *italic*
-- Tables and task lists
-- Code with syntax highlighting
-- Math like $a^2 + b^2 = c^2$
-- Mermaid diagrams
-
-Switch to the editor with the pencil button to make changes.
-`,
-    intro: 'Open a <code>.md</code> file, drop it on the page, or paste Markdown, and read it rendered. The file is read in your browser and never uploaded.',
+    viewer: true,
+    sample: '',
+    intro: 'This Markdown viewer opens <code>.md</code> files in your browser. Click <strong>Open .md file</strong>, drop a file on the page, or paste Markdown, and read it formatted: headings, tables, task lists, coloured code, math and Mermaid diagrams. It works as an MD file viewer and Markdown reader on Windows, Mac, Linux, Chromebooks and phones, with nothing to install. The file is read in your browser and is not uploaded.',
     steps: [
-      ['Open a file', 'Click Open .md file, or drag a file onto the page.'],
-      ['Read it', 'The document is shown rendered. Use the pencil button to see or edit the Markdown.'],
-      ['Export if you like', 'Save as PDF, download HTML, or copy it into Word or Google Docs from the ⋯ menu.'],
+      ['Open an .md file', 'Click Open .md file and choose the file, or drag it from a folder onto the page. You can also paste Markdown from the clipboard.'],
+      ['Read it', 'The document is shown formatted, in one column made for reading. Links work, and task lists show as checkboxes.'],
+      ['Edit or export if you like', 'The pencil button shows the Markdown, so you can change it. From the ⋯ menu, save it as a PDF, a Word file or a web page.'],
     ],
     faq: [
-      ['Is the file uploaded?', 'No. The file is opened by your browser, and nothing is sent to a server.'],
+      ['What is an .md file?', 'A plain text file written in Markdown: text with simple marks such as # for a heading and ** for bold. README files, notes and the answers of AI assistants are often .md files. Any text editor can open one; a Markdown viewer shows it formatted.'],
+      ['How do I open an .md file?', 'Click Open .md file above and choose the file, or drag it onto this page. That works the same on Windows, Mac, Linux and Chromebooks. On a phone, tap Open .md file and choose the file in your files app.'],
+      ['Is the file uploaded?', 'No. The file is read by your browser, and nothing is sent to a server. The text is kept in this browser, so it is still there after a reload; choose New document in the ⋯ menu to clear it.'],
       ['Which files can I open?', '.md, .markdown, .mdown, .mkd and plain .txt files up to 5 MB.'],
+      ['Does a README look the way it does on GitHub?', 'Very nearly. The viewer reads the same Markdown as GitHub: tables, task lists, footnotes, callouts such as > [!NOTE], coloured code, math and Mermaid diagrams.'],
       ['Are images in the file shown?', 'Images with a full web address (https://…) are shown. Images stored next to the file on your computer can’t be reached from a web page.'],
+      ['Can I edit the file, or save it as PDF or Word?', 'Yes. The pencil button opens the editor. The ⋯ menu has Print / Save as PDF, Download Word (.docx), Download HTML and Download Markdown.'],
     ],
-    related: ['readme-editor', 'markdown-to-pdf-converter', 'markdown-to-html'],
-    guides: [['/learn/ai-chat-to-document', 'How to turn an AI chat answer into a document'], ['/guide', 'Markdown cheat sheet']],
+    related: ['readme-editor', 'markdown-to-pdf-converter', 'markdown-to-word'],
+    guides: [['/learn/how-to-open-md-file', 'How to open an .md file'], ['/learn/ai-chat-to-document', 'How to turn an AI chat answer into a document'], ['/guide', 'Markdown cheat sheet']],
   },
   {
     slug: 'csv-to-markdown-table',

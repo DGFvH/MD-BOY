@@ -121,6 +121,14 @@ function toolPanel(tool) {
   return '';
 }
 
+// What the viewer shows until a file is open. client/src/home-editor.js builds the same box.
+const VIEWER_BOX = `            <div class="he-drop">
+              <h2>Open or drop an .md file</h2>
+              <button type="button" class="he-drop-btn">Open .md file</button>
+              <p>Or paste Markdown from the clipboard. The file is read in your browser and is not uploaded.</p>
+            </div>
+`;
+
 function toolPage(tool) {
   const path = `/${tool.slug}`;
   // The questions are on the page as text only. FAQ markup no longer has an effect in search results.
@@ -155,7 +163,7 @@ function toolPage(tool) {
 ${header(tool.h1)}
 
     <main id="main">
-${toolPanel(tool)}      <section class="home-editor${tool.tool ? ' with-tool' : ''}" id="try" aria-label="Markdown editor" tabindex="-1" data-page="${tool.slug}" data-view="${view}" data-action="${tool.action}">
+${toolPanel(tool)}      <section class="home-editor${tool.tool ? ' with-tool' : ''}${tool.viewer ? ' he-empty' : ''}" id="try" aria-label="${tool.viewer ? 'Markdown viewer' : 'Markdown editor'}" tabindex="-1" data-page="${tool.slug}" data-view="${view}" data-action="${tool.action}"${tool.viewer ? ' data-viewer' : ''}>
         <div class="he-bar">
           <span class="he-loading">Loading the editor…</span>
         </div>
@@ -165,7 +173,7 @@ ${toolPanel(tool)}      <section class="home-editor${tool.tool ? ' with-tool' : 
 ${esc(tool.sample)}</textarea>
           </div>
           <div class="he-pane he-preview" id="try-preview">
-            <article class="markdown-body">
+${tool.viewer ? VIEWER_BOX : ''}            <article class="markdown-body">
 ${md.render(tool.sample)}            </article>
           </div>
         </div>

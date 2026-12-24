@@ -90,13 +90,13 @@ function isMarkdownFile(file) {
   return MD_EXT.test(file.name) || file.type === 'text/markdown' || file.type === 'text/plain';
 }
 
-/** Reads files and returns [{ title, content }]. Skips files that are not text/Markdown or too large. */
+/** Reads files and returns [{ title, name, content }]. Skips files that are not text/Markdown or too large. */
 export async function readMarkdownFiles(files) {
   const out = [];
   for (const file of files) {
     if (!isMarkdownFile(file) || file.size > 5 * 1024 * 1024) continue;
     const content = await file.text();
-    out.push({ title: frontMatterTitle(content) || file.name.replace(MD_EXT, '') || 'Imported', content });
+    out.push({ title: frontMatterTitle(content) || file.name.replace(MD_EXT, '') || 'Imported', name: file.name, content });
   }
   return out;
 }
