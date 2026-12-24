@@ -415,7 +415,7 @@ test('saving from the home editor asks for an account, then keeps the document',
 test('every tool page is an indexable page with a working editor', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
-  const slugs = ['markdown-to-word', 'markdown-to-google-docs', 'markdown-to-pdf-converter', 'markdown-to-html', 'markdown-viewer',
+  const slugs = ['markdown-to-word', 'markdown-to-google-docs', 'markdown-to-pdf-converter', 'markdown-to-html', 'paste-to-markdown', 'markdown-viewer',
     'csv-to-markdown-table', 'markdown-table-generator', 'mermaid-editor', 'latex-math-editor', 'readme-editor'];
   for (const slug of slugs) {
     const res = await page.goto(`/${slug}`);
@@ -768,7 +768,7 @@ test('the /learn articles are crawlable pages with valid structured data', async
 
 test('article pages fit a phone screen without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/guide', '/learn', '/learn/markdown-tables', '/learn/how-to-open-md-file', '/tools', '/connect', '/privacy', '/acceptable-use', '/markdown-to-word', '/markdown-viewer']) {
+  for (const path of ['/guide', '/learn', '/learn/markdown-tables', '/learn/how-to-open-md-file', '/tools', '/connect', '/privacy', '/acceptable-use', '/markdown-to-word', '/markdown-viewer', '/paste-to-markdown']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
   }

@@ -213,6 +213,23 @@
   resize: vertical;
 }
 .tt-label { display: block; margin: 0 0 6px; font-weight: var(--fw-bold); }
+/* The paste converter's box: it takes a paste or a drop, and stays empty. */
+.pt-box {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  margin: 6px 0 8px;
+  padding: 10px 12px;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-muted);
+  text-align: center;
+  cursor: text;
+  caret-color: transparent;
+}
+.pt-box::before { content: attr(data-placeholder); }
+.pt-box:focus { outline: none; border-color: var(--accent); color: var(--text); }
 .tt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .tt-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .tt-options label { display: inline-flex; align-items: center; gap: 6px; }

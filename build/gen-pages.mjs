@@ -113,6 +113,12 @@ function toolPanel(tool) {
         <textarea id="tt-input" spellcheck="false">${esc(tool.toolSample)}</textarea>
       </section>\n`;
   }
+  if (tool.tool === 'paste') {
+    return `      <section class="table-tool" data-mode="paste" aria-label="Paste formatted text">
+        <p class="tt-label">Paste formatted text from Google Docs, Word, an email or a web page. HTML source works too.</p>
+        <div class="pt-box" data-placeholder="Click here and press Ctrl+V to paste"></div>
+      </section>\n`;
+  }
   if (tool.tool === 'grid') {
     return `      <section class="table-tool" data-mode="grid" aria-label="Table grid">
         <p class="tt-label">Type in the grid, or paste cells from a spreadsheet. The Markdown appears below.</p>

@@ -79,7 +79,7 @@ want, then seek mentions. Search traffic builds over months, not weeks.
 - **Titles:** eleven were longer than 60 characters. They were shortened with the page rewrites
   of step 4, so each title changed only once; `tests/site.test.mjs` now fails on a longer one.
 
-### Step 4. Build what searchers want (in progress)
+### Step 4. Build what searchers want (done; all five items live since 2026-12-24)
 
 Each item ships and is measured on its own. Ordered by strength of evidence.
 
@@ -103,7 +103,14 @@ Each item ships and is measured on its own. Ordered by strength of evidence.
    date filled in from `build/lastmod.json`. Every page title is 60 characters or fewer (also
    tested). The Mermaid and LaTeX pages are named for what they do, "Mermaid diagrams in
    Markdown" and "LaTeX math in Markdown", and say what they do not do; their addresses stay.
-5. **One new tool:** paste formatted text (from Google Docs, Word or a web page) and get Markdown.
+5. **One new tool (live since 2026-12-24):** `/paste-to-markdown`. Paste formatted text from
+   Google Docs, Word, an email, a spreadsheet or a web page, or HTML source, and the Markdown
+   appears in the editor (`client/src/paste-md.js`, with turndown, MIT). Headings, bold, italic,
+   lists, checklists, links, tables and code are kept; pictures that exist only inside the
+   document are left out and counted for the visitor. Each use adds one to `tool` /
+   `paste-gdocs`, `paste-word`, `paste-sheet`, `paste-web`, `paste-html` or `paste-text`, which
+   shows where people paste from. It was tested with LibreOffice's real output and with samples
+   modelled on Google Docs and Word clipboard content (`tests/paste/`), not with those apps.
 
 Held until the week-12 numbers: Word to Markdown, a small translation pilot, a page about
 sharing by link, a browser button for chat pages.
@@ -141,6 +148,7 @@ reviews.
 | `/` | online Markdown editor, Markdown editor with live preview |
 | `/markdown-viewer` | Markdown viewer, .md file viewer, open an .md file |
 | `/markdown-to-word`, `/markdown-to-google-docs`, `/markdown-to-pdf-converter`, `/markdown-to-html` | Markdown to Word / Google Docs / PDF / HTML |
+| `/paste-to-markdown` | Formatted text (Google Docs, Word, web page) or HTML source to Markdown |
 | `/csv-to-markdown-table`, `/markdown-table-generator` | CSV to Markdown table, Markdown table generator |
 | `/mermaid-editor`, `/latex-math-editor`, `/readme-editor` | Mermaid diagrams and LaTeX math in a Markdown document, and README editing, with a live preview |
 | `/tools` | the list of tools |

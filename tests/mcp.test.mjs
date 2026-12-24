@@ -7,6 +7,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { handle } from '../api/mcp.js';
 import { MAX_LINK_LENGTH } from '../mcp/server.js';
+import { TOOLS } from '../build/tools.mjs';
 
 let http;
 let url;
@@ -78,8 +79,10 @@ test('csv_to_markdown_table converts CSV and spreadsheet cells', async () => {
 test('list_hashlite_tools links every tool page', async () => {
   const client = await connect();
   const res = await client.callTool({ name: 'list_hashlite_tools', arguments: {} });
-  assert.equal(res.structuredContent.tools.length, 10);
+  assert.equal(res.structuredContent.tools.length, TOOLS.length);
+  assert.ok(res.structuredContent.tools.length >= 11);
   assert.ok(res.structuredContent.tools.every((t) => t.url.startsWith('https://hashlite.io/')));
+  assert.ok(res.structuredContent.tools.some((t) => t.url === 'https://hashlite.io/paste-to-markdown'));
   await client.close();
 });
 

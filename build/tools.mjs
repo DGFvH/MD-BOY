@@ -94,6 +94,31 @@ $$
 - [ ] Write up the workshop notes
 `;
 
+const WELCOME = `# Welcome pack for new colleagues
+
+Paste formatted text in the box above and it is written as Markdown, like this example.
+
+## Your first week
+
+1. Collect your laptop from **IT** on the second floor
+2. Read the *staff handbook*
+   - Working hours
+   - Holidays and sick leave
+3. Meet your team lead
+
+## Who to ask
+
+| Question | Person | Where |
+| --- | --- | --- |
+| Laptop and accounts | Sam | [IT desk](https://example.com/it) |
+| Pay and holidays | Noor | [HR page](https://example.com/hr) |
+
+## Before you start
+
+- [x] Sign your contract
+- [ ] Add your photo to the staff page
+`;
+
 export const TOOLS = [
   {
     slug: 'markdown-to-word',
@@ -141,7 +166,7 @@ export const TOOLS = [
       ['Does the same copy work in Word or in an email?', 'Yes. It is formatted text, so it pastes into Word, into an email and into most other editors that accept formatting.'],
       ['Do I need an account?', 'No. Everything on this page works without signing up.'],
     ],
-    related: ['markdown-to-word', 'markdown-to-pdf-converter', 'markdown-viewer'],
+    related: ['markdown-to-word', 'paste-to-markdown', 'markdown-to-pdf-converter'],
     guides: [['/learn/ai-chat-to-document', 'How to turn an AI chat answer into a document'], ['/learn/markdown-vs-rich-text', 'Markdown vs rich text']],
   },
   {
@@ -207,8 +232,34 @@ npm install my-package
       ['Is raw HTML in the Markdown kept?', 'Safe HTML is kept; scripts, event handlers and forms are removed.'],
       ['Does the copied HTML include styles?', 'Copy HTML gives the document’s HTML without a stylesheet. Download HTML includes the styles in the file.'],
     ],
-    related: ['markdown-to-pdf-converter', 'markdown-viewer', 'readme-editor'],
+    related: ['paste-to-markdown', 'markdown-to-pdf-converter', 'markdown-viewer'],
     guides: [['/guide', 'Markdown cheat sheet']],
+  },
+  {
+    slug: 'paste-to-markdown',
+    name: 'Paste to Markdown',
+    h1: 'Paste to Markdown converter',
+    title: 'Paste to Markdown – HTML, Google Docs, Word to MD | Hashlite',
+    description: 'Paste formatted text from Google Docs, Word, an email or a web page, or HTML source, and get clean Markdown. Free, in your browser, nothing uploaded.',
+    action: 'copymd',
+    tool: 'paste',
+    sample: WELCOME,
+    intro: 'Copy text in Google Docs, Word, an email or a web page, click in the box at the top and paste. The Markdown appears in the editor with a preview next to it: headings, bold and italic, lists, links and tables are kept. Pasting HTML source works the same way, so this is an HTML to Markdown converter too. Then click <strong>Copy Markdown</strong>, or download an .md file from the ⋯ menu.',
+    steps: [
+      ['Copy the formatted text', 'Select it in Google Docs, Word, your mail app or on a web page, and copy it.'],
+      ['Paste it in the box', 'Click in the box above the editor and press Ctrl+V (⌘V on a Mac).'],
+      ['Copy the Markdown', 'Check the preview, tidy up in the editor if you like, and click Copy Markdown.'],
+    ],
+    faq: [
+      ['How do I convert a Google Doc to Markdown?', 'Select the text in Google Docs, copy it and paste it in the box. Headings, bold, italic, lists, links and tables are converted. Google Docs can also save a document as Markdown itself: File › Download › Markdown (.md).'],
+      ['How do I convert a Word document to Markdown?', 'Open it in Word, select the text, copy it and paste it in the box. Headings, lists and tables keep their structure. A .docx file cannot be opened here directly.'],
+      ['Can it convert HTML to Markdown?', 'Yes. Paste the HTML source, or copy part of a web page and paste that. Both are written as Markdown.'],
+      ['What happens to images?', 'Images that are on the web keep their address. Pictures that are stored inside the document, as in Word, are left out, and the page tells you how many. An image address from Google Docs may stop working later, so check those.'],
+      ['What is not converted?', 'Colours, fonts, text sizes, underlining and page layout: Markdown has no way to write them. Merged table cells become ordinary cells.'],
+      ['Is my text uploaded?', 'No. The conversion happens in your browser. Nothing is sent anywhere unless you choose Save to keep it in an account.'],
+    ],
+    related: ['markdown-to-google-docs', 'markdown-to-word', 'csv-to-markdown-table'],
+    guides: [['/learn/markdown-vs-rich-text', 'Markdown vs rich text'], ['/guide', 'Markdown cheat sheet']],
   },
   {
     slug: 'markdown-viewer',

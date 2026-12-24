@@ -14,7 +14,7 @@ Hashlite is a simple, capable **online Markdown editor**. Write in the browser, 
 - Open `.md` files; download `.md`, `.html` or a real Word `.docx` file; print or save as PDF (A4 or Letter, margins, page numbers, a contents list); **copy as formatted text** for Google Docs, Word or email
 - The text is kept in the browser; **Save** moves it into an account
 - `https://hashlite.io/#text=<URL-encoded Markdown>` opens that text in the editor
-- Free tool pages built on the same editor (`/tools`): Markdown to Word, Google Docs, PDF and HTML, a Markdown viewer, CSV to Markdown table, a table generator, and Mermaid, LaTeX math and README editors
+- Free tool pages built on the same editor (`/tools`): Markdown to Word, Google Docs, PDF and HTML, paste to Markdown (formatted text from Google Docs, Word or a web page, or HTML source, in; Markdown out), a Markdown viewer, CSV to Markdown table, a table generator, and pages for Mermaid diagrams, LaTeX math and READMEs
 - Installable as an app (PWA): opens offline, and "Share → Hashlite" on a phone opens shared text in the editor
 - **Connectors for AI assistants** (see `/connect`):
   - `https://hashlite.io/api/mcp`, public: an assistant such as Claude can hand you a link that opens its document in the editor
@@ -154,6 +154,7 @@ client/                 Vite frontend (vanilla JS, no framework)
   src/export.js         downloads: Markdown, HTML, Word, print to PDF, copy as formatted text
   src/docx.js           the Word (.docx) file, built in the browser; loaded on first use
   src/pdf.js            page options for "Print / Save as PDF": paper, margins, page numbers, contents list
+  src/paste-md.js       formatted text (clipboard HTML) to Markdown, for /paste-to-markdown; src/paste-tool.js is its panel
   src/zip.js            "download all" as a zip, built in the browser
   src/home-editor.js    the editor on the home page (src/guest.js keeps its text)
   src/consent.js        the one-time storage notice

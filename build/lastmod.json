@@ -1,10 +1,10 @@
 {
   "/": {
-    "hash": "81f9f52d2494604b",
+    "hash": "26d174e311458ff7",
     "date": "2026-12-24"
   },
   "/tools": {
-    "hash": "887564ee9f97ee81",
+    "hash": "f6fc4bbcd98d310d",
     "date": "2026-12-24"
   },
   "/connect": {
@@ -16,7 +16,7 @@
     "date": "2026-12-24"
   },
   "/markdown-to-google-docs": {
-    "hash": "311985418e8ccf01",
+    "hash": "417ec6b6a2aa0874",
     "date": "2026-12-24"
   },
   "/markdown-to-pdf-converter": {
@@ -24,7 +24,11 @@
     "date": "2026-12-24"
   },
   "/markdown-to-html": {
-    "hash": "f15252e532d1d92a",
+    "hash": "844d7e631bd31704",
+    "date": "2026-12-24"
+  },
+  "/paste-to-markdown": {
+    "hash": "a1af6b8b7c2f264c",
     "date": "2026-12-24"
   },
   "/markdown-viewer": {
@@ -80,7 +84,7 @@
     "date": "2026-12-24"
   },
   "/learn/markdown-vs-rich-text": {
-    "hash": "05e250865e7cfeb2",
+    "hash": "e4eb852d6ad91b4a",
     "date": "2026-12-24"
   },
   "/privacy": {
