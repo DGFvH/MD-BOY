@@ -38,6 +38,7 @@
               "price": "0",
               "priceCurrency": "USD"
             },
+            "dateModified": "%LASTMOD%",
             "isPartOf": {
               "@type": "WebSite",
               "name": "Hashlite",
@@ -185,6 +186,7 @@ $$
         <div class="container intro">
           <h2 id="about">Markdown to PDF converter, free and in your browser</h2>
           <p class="lead">Paste Markdown, or open an .md file, and click <strong>Save as PDF</strong>. Choose the paper size (A4 or Letter) and the margins, add page numbers or a contents list, and save the PDF from your browser’s print dialog. It is free, with no watermark and no page limit. Tables, coloured code, math, diagrams and images are in the PDF as you see them in the preview.</p>
+          <p class="updated">Last updated <time datetime="%LASTMOD%">%LASTMOD_TEXT%</time></p>
         </div>
       </section>
 
@@ -220,6 +222,10 @@ $$
             <div class="answer"><p>Yes. Tick Contents list, and a list of the document’s headings is placed after the title. In a PDF saved from Chrome or Edge, each entry is a link to its heading.</p></div>
           </details>
           <details>
+            <summary><h3>How do I convert an .md file to PDF?</h3></summary>
+            <div class="answer"><p>Open the file from the ⋯ menu, or drop it on the editor, then click Save as PDF. The file is read in your browser and is not uploaded.</p></div>
+          </details>
+          <details>
             <summary><h3>Are images, diagrams and math included?</h3></summary>
             <div class="answer"><p>Yes. Images, Mermaid diagrams and math are printed in the PDF as they look in the preview.</p></div>
           </details>
@@ -237,7 +243,7 @@ $$
           </details>
           <nav class="related" aria-labelledby="related-h">
             <h2 id="related-h">More free tools</h2>
-            <ul><li><a href="/markdown-to-word">Markdown to Word converter</a></li><li><a href="/markdown-to-html">Markdown to HTML converter</a></li><li><a href="/latex-math-editor">Online LaTeX math editor</a></li><li><a href="/tools">All tools</a></li></ul>
+            <ul><li><a href="/markdown-to-word">Markdown to Word converter</a></li><li><a href="/markdown-to-html">Markdown to HTML converter</a></li><li><a href="/latex-math-editor">LaTeX math in Markdown</a></li><li><a href="/tools">All tools</a></li></ul>
           </nav>
         </div>
       </section>

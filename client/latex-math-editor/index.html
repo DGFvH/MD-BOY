@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Online LaTeX Math Editor – Equations in Markdown with KaTeX | Hashlite</title>
-    <meta name="description" content="Write LaTeX math with a live preview, inline or as display equations, inside Markdown. Rendered with KaTeX. Export to PDF or HTML. Free, no sign-up." />
+    <title>LaTeX Math in Markdown – Live Equation Preview | Hashlite</title>
+    <meta name="description" content="Write equations in LaTeX syntax inside a Markdown document, with a live preview by KaTeX. Save as PDF, Word or HTML. Not a full LaTeX compiler. Free." />
     <meta name="theme-color" content="#4f46e5" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="%PUBLIC_URL%/latex-math-editor" />
@@ -14,8 +14,8 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hashlite" />
-    <meta property="og:title" content="Online LaTeX Math Editor – Equations in Markdown with KaTeX" />
-    <meta property="og:description" content="Write LaTeX math with a live preview, inline or as display equations, inside Markdown. Rendered with KaTeX. Export to PDF or HTML. Free, no sign-up." />
+    <meta property="og:title" content="LaTeX Math in Markdown – Live Equation Preview" />
+    <meta property="og:description" content="Write equations in LaTeX syntax inside a Markdown document, with a live preview by KaTeX. Save as PDF, Word or HTML. Not a full LaTeX compiler. Free." />
     <meta property="og:url" content="%PUBLIC_URL%/latex-math-editor" />
     <meta property="og:image" content="%PUBLIC_URL%/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -27,9 +27,9 @@
         "@graph": [
           {
             "@type": "WebApplication",
-            "name": "LaTeX math editor – Hashlite",
+            "name": "LaTeX math in Markdown – Hashlite",
             "url": "%PUBLIC_URL%/latex-math-editor",
-            "description": "Write LaTeX math with a live preview, inline or as display equations, inside Markdown. Rendered with KaTeX. Export to PDF or HTML. Free, no sign-up.",
+            "description": "Write equations in LaTeX syntax inside a Markdown document, with a live preview by KaTeX. Save as PDF, Word or HTML. Not a full LaTeX compiler. Free.",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any (web browser)",
             "isAccessibleForFree": true,
@@ -38,6 +38,7 @@
               "price": "0",
               "priceCurrency": "USD"
             },
+            "dateModified": "%LASTMOD%",
             "isPartOf": {
               "@type": "WebSite",
               "name": "Hashlite",
@@ -62,7 +63,7 @@
               {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "LaTeX math editor",
+                "name": "LaTeX math in Markdown",
                 "item": "%PUBLIC_URL%/latex-math-editor"
               }
             ]
@@ -76,7 +77,7 @@
     <header class="site-header home-header">
       <div class="container wide">
         <a class="brand" href="/" aria-label="Hashlite home"><img src="/favicon.svg" alt="" width="32" height="32" /><span class="brand-name">Hashlite</span></a>
-        <h1 class="home-title">Online LaTeX math editor</h1>
+        <h1 class="home-title">LaTeX math in Markdown</h1>
         <nav class="site-nav" aria-label="Main">
           <ul>
             <li class="hide-sm"><a href="/tools">Tools</a></li>
@@ -143,8 +144,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
       <section class="section" aria-labelledby="about">
         <div class="container intro">
-          <h2 id="about">Online LaTeX math editor, free and in your browser</h2>
-          <p class="lead">Type LaTeX between <code>$…$</code> for inline math or <code>$$…$$</code> for display equations, and see it typeset as you type. Mix it with normal Markdown text, then save as PDF.</p>
+          <h2 id="about">LaTeX math in Markdown, free and in your browser</h2>
+          <p class="lead">Type LaTeX between <code>$…$</code> for inline math or <code>$$…$$</code> for display equations, and see it typeset as you type, inside a normal Markdown document. Then save the document as a PDF, a Word file or a web page. This page is for math in Markdown; it does not compile whole LaTeX documents.</p>
+          <p class="updated">Last updated <time datetime="%LASTMOD%">%LASTMOD_TEXT%</time></p>
         </div>
       </section>
 
@@ -154,7 +156,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
           <ol class="steps">
             <li><h3>Write your equations</h3><p>Use $…$ inline and $$…$$ on their own lines for display math.</p></li>
             <li><h3>Check the preview</h3><p>Equations are typeset with KaTeX as you type. Errors are shown in red.</p></li>
-            <li><h3>Save or share</h3><p>Save as PDF, or download HTML with the math as MathML.</p></li>
+            <li><h3>Save the document</h3><p>Save as PDF, download a Word file with the equations as Word equations, or download HTML with the math as MathML.</p></li>
           </ol>
           <p class="guides">Guide: <a href="/learn/markdown-math-and-diagrams">Math and diagrams in Markdown</a></p>
         </div>
@@ -173,11 +175,11 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
           </details>
           <details>
             <summary><h3>Does the math work in exports?</h3></summary>
-            <div class="answer"><p>Yes. PDF shows it as typeset, and HTML downloads include it as MathML, which browsers display without extra files.</p></div>
+            <div class="answer"><p>Yes. The PDF shows it as typeset, the Word file has equations you can edit in Word, and HTML downloads include it as MathML, which browsers display without extra files.</p></div>
           </details>
           <nav class="related" aria-labelledby="related-h">
             <h2 id="related-h">More free tools</h2>
-            <ul><li><a href="/mermaid-editor">Mermaid diagram editor</a></li><li><a href="/markdown-to-pdf-converter">Markdown to PDF converter</a></li><li><a href="/markdown-to-html">Markdown to HTML converter</a></li><li><a href="/tools">All tools</a></li></ul>
+            <ul><li><a href="/mermaid-editor">Mermaid diagrams in Markdown</a></li><li><a href="/markdown-to-pdf-converter">Markdown to PDF converter</a></li><li><a href="/markdown-to-html">Markdown to HTML converter</a></li><li><a href="/tools">All tools</a></li></ul>
           </nav>
         </div>
       </section>

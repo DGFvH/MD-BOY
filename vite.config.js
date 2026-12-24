@@ -19,10 +19,15 @@ function singleKatex() {
   };
 }
 
-// Fills %PUBLIC_URL% and %LASTMOD% in every page and writes robots.txt, sitemap.xml and llms.txt.
-// The dates (the sitemap's and %LASTMOD%, used for "dateModified") come from build/lastmod.json:
+// Fills %PUBLIC_URL%, %LASTMOD% and %LASTMOD_TEXT% in every page and writes robots.txt,
+// sitemap.xml and llms.txt. The dates (the sitemap's, %LASTMOD% for "dateModified", and
+// %LASTMOD_TEXT% for the "Last updated" line people read) come from build/lastmod.json:
 // the day each page's content last changed. Without a public URL, tags that need an absolute
 // address are left out.
+// "2026-12-24" as "24 December 2026".
+const dayInWords = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 function publicSite(publicUrl) {
   const base = normalizePublicUrl(publicUrl);
   const dates = sitemapDates();
@@ -32,7 +37,10 @@ function publicSite(publicUrl) {
     name: 'hashlite:public-site',
     transformIndexHtml: {
       order: 'post',
-      handler: (html, ctx) => applyPublicUrl(html, base).replaceAll('%LASTMOD%', dates[pathOf.get(ctx.path)] ?? today),
+      handler: (html, ctx) => {
+        const day = dates[pathOf.get(ctx.path)] ?? today;
+        return applyPublicUrl(html, base).replaceAll('%LASTMOD%', day).replaceAll('%LASTMOD_TEXT%', dayInWords(day));
+      },
     },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt(base) });

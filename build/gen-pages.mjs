@@ -132,6 +132,7 @@ const VIEWER_BOX = `            <div class="he-drop">
 function toolPage(tool) {
   const path = `/${tool.slug}`;
   // The questions are on the page as text only. FAQ markup no longer has an effect in search results.
+  // %LASTMOD% and %LASTMOD_TEXT% become the day this page's content last changed (vite.config.js).
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -144,6 +145,7 @@ function toolPage(tool) {
         operatingSystem: 'Any (web browser)',
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        dateModified: '%LASTMOD%',
         isPartOf: { '@type': 'WebSite', name: 'Hashlite', url: '%PUBLIC_URL%/' },
       },
       {
@@ -183,6 +185,7 @@ ${md.render(tool.sample)}            </article>
         <div class="container intro">
           <h2 id="about">${esc(tool.h1)}, free and in your browser</h2>
           <p class="lead">${tool.intro}</p>
+          <p class="updated">Last updated <time datetime="%LASTMOD%">%LASTMOD_TEXT%</time></p>
         </div>
       </section>
 
@@ -224,7 +227,7 @@ export const BOOKMARKLET = "javascript:(()=>{const s=String(getSelection()).trim
 
 function hubPage() {
   const path = '/tools';
-  const description = 'Free Markdown tools that work in your browser with no sign-up: convert Markdown to Word, Google Docs, PDF or HTML, CSV to Markdown tables, Mermaid and LaTeX editors, and more.';
+  const description = 'Free Markdown tools that run in your browser with no sign-up: Markdown to Word, PDF, HTML or Google Docs, an .md viewer, table tools, diagrams and math.';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -244,7 +247,7 @@ function hubPage() {
       },
     ],
   };
-  return `${head({ path, title: 'Free Markdown Tools – Convert, View and Edit Online | Hashlite', description, jsonLd })}
+  return `${head({ path, title: 'Free Markdown Tools – Convert, View, Edit Online | Hashlite', description, jsonLd })}
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">

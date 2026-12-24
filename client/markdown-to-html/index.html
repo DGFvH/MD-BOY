@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Markdown to HTML Converter – Free and Online | Hashlite</title>
-    <meta name="description" content="Convert Markdown to clean HTML. Copy the HTML source or download a standalone HTML page that works offline. Tables, code, math and diagrams included." />
+    <meta name="description" content="Convert Markdown (.md) to clean HTML, free. Copy the HTML source, or download a standalone page that works offline. Tables, code, math and diagrams included." />
     <meta name="theme-color" content="#4f46e5" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="%PUBLIC_URL%/markdown-to-html" />
@@ -15,7 +15,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hashlite" />
     <meta property="og:title" content="Markdown to HTML Converter – Free and Online" />
-    <meta property="og:description" content="Convert Markdown to clean HTML. Copy the HTML source or download a standalone HTML page that works offline. Tables, code, math and diagrams included." />
+    <meta property="og:description" content="Convert Markdown (.md) to clean HTML, free. Copy the HTML source, or download a standalone page that works offline. Tables, code, math and diagrams included." />
     <meta property="og:url" content="%PUBLIC_URL%/markdown-to-html" />
     <meta property="og:image" content="%PUBLIC_URL%/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -29,7 +29,7 @@
             "@type": "WebApplication",
             "name": "Markdown to HTML – Hashlite",
             "url": "%PUBLIC_URL%/markdown-to-html",
-            "description": "Convert Markdown to clean HTML. Copy the HTML source or download a standalone HTML page that works offline. Tables, code, math and diagrams included.",
+            "description": "Convert Markdown (.md) to clean HTML, free. Copy the HTML source, or download a standalone page that works offline. Tables, code, math and diagrams included.",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any (web browser)",
             "isAccessibleForFree": true,
@@ -38,6 +38,7 @@
               "price": "0",
               "priceCurrency": "USD"
             },
+            "dateModified": "%LASTMOD%",
             "isPartOf": {
               "@type": "WebSite",
               "name": "Hashlite",
@@ -146,7 +147,8 @@ npm install my-package
       <section class="section" aria-labelledby="about">
         <div class="container intro">
           <h2 id="about">Markdown to HTML converter, free and in your browser</h2>
-          <p class="lead">Paste Markdown and click <strong>Copy HTML</strong> for the HTML source, or choose <strong>Download HTML</strong> in the ⋯ menu for a standalone page with styles included. The HTML is sanitized, so scripts in the Markdown are removed.</p>
+          <p class="lead">Paste Markdown, or open an .md file, and click <strong>Copy HTML</strong> for the HTML source. Or choose <strong>Download HTML</strong> in the ⋯ menu for a standalone page with the styles included. The HTML is sanitized, so scripts in the Markdown are removed.</p>
+          <p class="updated">Last updated <time datetime="%LASTMOD%">%LASTMOD_TEXT%</time></p>
         </div>
       </section>
 
@@ -165,6 +167,10 @@ npm install my-package
       <section class="section" aria-labelledby="faq">
         <div class="container faq">
           <h2 id="faq">Questions</h2>
+          <details>
+            <summary><h3>How do I convert an .md file to HTML?</h3></summary>
+            <div class="answer"><p>Open the file from the ⋯ menu, or drop it on the editor. Then click Copy HTML, or download the page from the ⋯ menu.</p></div>
+          </details>
           <details>
             <summary><h3>Which Markdown flavour is supported?</h3></summary>
             <div class="answer"><p>GitHub-flavoured Markdown: tables, task lists, footnotes, autolinks and callouts, plus math and Mermaid diagrams.</p></div>

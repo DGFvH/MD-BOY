@@ -76,8 +76,8 @@ want, then seek mentions. Search traffic builds over months, not weeks.
 - **Internal links:** every tool page links to its guide and every guide to its tools;
   `/learn/ai-chat-to-document` and `/connect` are linked from many more pages. `tests/site.test.mjs`
   checks this, and that no internal link is broken.
-- **Titles:** eleven are longer than 60 characters. They are shortened when those pages are
-  rewritten in step 4, so each title changes only once.
+- **Titles:** eleven were longer than 60 characters. They were shortened with the page rewrites
+  of step 4, so each title changed only once; `tests/site.test.mjs` now fails on a longer one.
 
 ### Step 4. Build what searchers want (in progress)
 
@@ -97,9 +97,12 @@ Each item ships and is measured on its own. Ordered by strength of evidence.
    page numbers and a contents list, and remembers them (`client/src/pdf.js`). The browser
    still makes the PDF, so page numbers need Chrome or Edge; the dialog and the page say so.
    `/markdown-to-pdf-converter` states what sets it apart: free, no watermark, images included.
-4. **Converter pages:** a different example on each page, one plain how-to paragraph at the top,
-   the "md" spellings, an honest "last updated" date, shorter titles. The Mermaid and LaTeX
-   pages are retitled to what they do.
+4. **Converter pages (live since 2026-12-24):** every tool page has its own example (a test
+   keeps it that way; the three main pages now share about 6% of their text, down from about
+   30%), a how-to paragraph that names the button and the `.md` spelling, and a "Last updated"
+   date filled in from `build/lastmod.json`. Every page title is 60 characters or fewer (also
+   tested). The Mermaid and LaTeX pages are named for what they do, "Mermaid diagrams in
+   Markdown" and "LaTeX math in Markdown", and say what they do not do; their addresses stay.
 5. **One new tool:** paste formatted text (from Google Docs, Word or a web page) and get Markdown.
 
 Held until the week-12 numbers: Word to Markdown, a small translation pilot, a page about
@@ -139,7 +142,7 @@ reviews.
 | `/markdown-viewer` | Markdown viewer, .md file viewer, open an .md file |
 | `/markdown-to-word`, `/markdown-to-google-docs`, `/markdown-to-pdf-converter`, `/markdown-to-html` | Markdown to Word / Google Docs / PDF / HTML |
 | `/csv-to-markdown-table`, `/markdown-table-generator` | CSV to Markdown table, Markdown table generator |
-| `/mermaid-editor`, `/latex-math-editor`, `/readme-editor` | Mermaid, LaTeX math and README editing with a live preview |
+| `/mermaid-editor`, `/latex-math-editor`, `/readme-editor` | Mermaid diagrams and LaTeX math in a Markdown document, and README editing, with a live preview |
 | `/tools` | the list of tools |
 | `/guide` | Markdown cheat sheet, Markdown syntax |
 | `/learn/ai-chat-to-document` | an AI answer into PDF, Word or Google Docs |

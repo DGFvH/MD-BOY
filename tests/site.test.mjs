@@ -84,6 +84,24 @@ test('structured data parses, and has no FAQ or HowTo markup', () => {
   }
 });
 
+test('titles fit in search results, and each tool page has its own example and date', () => {
+  const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  for (const page of PAGES) {
+    const title = decode(page.html.match(/<title>([^<]*)<\/title>/)[1]);
+    assert.ok(title.length <= 60, `${page.path}: the title has ${title.length} characters: ${title}`);
+  }
+  assert.equal(new Set(PAGES.map((page) => page.html.match(/<title>([^<]*)<\/title>/)[1])).size, PAGES.length, 'no two pages share a title');
+  // A page that only repeats another page's example adds nothing for a searcher.
+  const samples = TOOLS.map((tool) => tool.sample).filter(Boolean);
+  assert.equal(new Set(samples).size, samples.length, 'no two tool pages share an example');
+  // The date people read is the same one the sitemap gives: filled in when the site is built.
+  for (const tool of TOOLS) {
+    const html = byPath.get(`/${tool.slug}`).html;
+    assert.ok(mainOf(html).includes('<p class="updated">Last updated <time datetime="%LASTMOD%">%LASTMOD_TEXT%</time></p>'), tool.slug);
+    assert.ok(tool.title.includes(' | Hashlite') && tool.intro.length > 150, tool.slug);
+  }
+});
+
 test('internal links point to pages that exist', () => {
   const known = new Set([...byPath.keys(), '/app']);
   for (const page of PAGES) {

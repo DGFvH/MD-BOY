@@ -335,6 +335,13 @@ test('the home page is crawlable HTML that opens into a working editor', async (
   const tablesPage = await (await request.get('/learn/markdown-tables')).text();
   expect(tablesPage).toContain(`"dateModified": "${tablesDay}"`);
   expect(tablesPage).not.toContain('%LASTMOD%');
+  // A tool page shows that day to people too, in words.
+  const htmlDay = sitemap.match(/\/markdown-to-html<\/loc><lastmod>([^<]+)/)[1];
+  const inWords = new Date(`${htmlDay}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const htmlPage = await (await request.get('/markdown-to-html')).text();
+  expect(htmlPage).toContain(`Last updated <time datetime="${htmlDay}">${inWords}</time>`);
+  expect(htmlPage).toContain(`"dateModified": "${htmlDay}"`);
+  expect(htmlPage).not.toContain('%LASTMOD');
   expect(errors).toEqual([]);
 });
 
@@ -416,11 +423,29 @@ test('every tool page is an indexable page with a working editor', async ({ page
     expect((await res.text()).match(/<h1[\s>]/g), slug).toHaveLength(1); // the served HTML has one h1: the tool's name
     for (const block of await page.locator('script[type="application/ld+json"]').allTextContents()) JSON.parse(block);
     await expect(page.locator('.home-editor.ready .cm-content'), slug).toBeAttached(); // hidden on the viewer, which opens in preview
+    await expect(page.locator('.updated time'), slug).toHaveText(/^\d{1,2} [A-Z][a-z]+ \d{4}$/);
+    expect((await page.title()).length, slug).toBeLessThanOrEqual(60);
   }
   await page.goto('/tools');
   await expect(page.locator('.hub a')).toHaveCount(slugs.length);
   await expect(page.getByRole('link', { name: 'Open in Hashlite' })).toHaveAttribute('href', /^javascript:.*hashlite\.io\/#text=/);
   expect(errors).toEqual([]);
+});
+
+test('the Google Docs page copies the document as formatted text', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/markdown-to-google-docs');
+  await expect(page.locator('.he-preview h1')).toHaveText('Team meeting notes');
+  await page.getByRole('button', { name: 'Copy for Google Docs' }).click();
+  await expect(page.getByText('Copied. Paste it into Word, Google Docs or an email.')).toBeVisible();
+  const copied = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read();
+    return { html: await (await item.getType('text/html')).text(), text: await (await item.getType('text/plain')).text() };
+  });
+  expect(copied.html).toMatch(/<h1[^>]*>Team meeting notes<\/h1>/);
+  expect(copied.html).toContain('<table>');
+  expect(copied.html).toContain('<a href="https://example.com/pricing"');
+  expect(copied.text).toContain('# Team meeting notes'); // plain-text apps get the Markdown
 });
 
 test('CSV and spreadsheet cells become a Markdown table', async ({ page, context }) => {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>README Editor – Write a GitHub README with Live Preview | Hashlite</title>
+    <title>README.md Editor – Live GitHub-Style Preview | Hashlite</title>
     <meta name="description" content="Write a README.md with a live, GitHub-style preview: tables, task lists, code, callouts, math and Mermaid diagrams. Start from a template. Free, no sign-up." />
     <meta name="theme-color" content="#4f46e5" />
     <meta name="color-scheme" content="light dark" />
@@ -14,7 +14,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hashlite" />
-    <meta property="og:title" content="README Editor – Write a GitHub README with Live Preview" />
+    <meta property="og:title" content="README.md Editor – Live GitHub-Style Preview" />
     <meta property="og:description" content="Write a README.md with a live, GitHub-style preview: tables, task lists, code, callouts, math and Mermaid diagrams. Start from a template. Free, no sign-up." />
     <meta property="og:url" content="%PUBLIC_URL%/readme-editor" />
     <meta property="og:image" content="%PUBLIC_URL%/og.png" />
@@ -38,6 +38,7 @@
               "price": "0",
               "priceCurrency": "USD"
             },
+            "dateModified": "%LASTMOD%",
             "isPartOf": {
               "@type": "WebSite",
               "name": "Hashlite",
@@ -155,7 +156,8 @@ hello('world');
       <section class="section" aria-labelledby="about">
         <div class="container intro">
           <h2 id="about">README editor with live preview, free and in your browser</h2>
-          <p class="lead">Start from the README template, or paste your own. The preview follows GitHub-flavoured Markdown: tables, task lists, fenced code with highlighting, callouts, math and Mermaid diagrams.</p>
+          <p class="lead">Start from the README template, paste your own, or open your README.md from the ⋯ menu. The preview follows GitHub-flavoured Markdown: tables, task lists, fenced code with highlighting, callouts, math and Mermaid diagrams.</p>
+          <p class="updated">Last updated <time datetime="%LASTMOD%">%LASTMOD_TEXT%</time></p>
         </div>
       </section>
 
@@ -188,7 +190,7 @@ hello('world');
           </details>
           <nav class="related" aria-labelledby="related-h">
             <h2 id="related-h">More free tools</h2>
-            <ul><li><a href="/markdown-table-generator">Markdown table generator</a></li><li><a href="/markdown-viewer">Online Markdown viewer</a></li><li><a href="/mermaid-editor">Mermaid diagram editor</a></li><li><a href="/tools">All tools</a></li></ul>
+            <ul><li><a href="/markdown-table-generator">Markdown table generator</a></li><li><a href="/markdown-viewer">Online Markdown viewer</a></li><li><a href="/mermaid-editor">Mermaid diagrams in Markdown</a></li><li><a href="/tools">All tools</a></li></ul>
           </nav>
         </div>
       </section>

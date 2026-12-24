@@ -50,7 +50,8 @@ function signedIn() {
  * attributes, so each tool page can tune it in its HTML:
  *   data-page     keeps this page's text separately (tool pages); none on the home page
  *   data-view     the first view: edit, split or preview
- *   data-action   a highlighted button for the page's main job: copy, docx, pdf, html or open
+ *   data-action   a highlighted button for the page's main job: copy, docs, docx, pdf, html,
+ *                 open or copymd
  *   data-viewer   the Markdown viewer page: an "open a file" box until there is a document,
  *                 then the document alone, with its file name in place of the formatting buttons
  * Returns { editor, setText }.
@@ -104,6 +105,7 @@ export function mountHomeEditor(root) {
   }, signedIn() ? 'Save to my documents' : 'Save');
   const actions = {
     copy: ['Copy for Word / Docs', () => run(copyFormatted)],
+    docs: ['Copy for Google Docs', () => run(copyFormatted)],
     docx: ['Download .docx', () => run(downloadDocx)],
     pdf: ['Save as PDF', () => run(() => printDoc({ ask: true }))],
     html: ['Copy HTML', () => run(copyHtmlSource)],

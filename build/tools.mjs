@@ -2,28 +2,29 @@
 // with its own starting text and main button, plus a short how-to and FAQ. Pages are written
 // by build/gen-pages.mjs (npm run gen:pages); edit this file, then run it.
 
-const REPORT = `# Quarterly report
+const MINUTES = `# Team meeting notes
 
-## Summary
+**Date:** 3 March · **Present:** Priya, Tom and Mei
 
-Revenue grew **12%** this quarter, driven by the new *self-serve* plan.
+## Decisions
 
-- Three new enterprise customers
-- Support response time down to 4 hours
-- [x] Launched the mobile app
-- [ ] Localise the help centre
+1. The spring release moves to **14 April**
+2. Support hours stay as they are until June
 
-| Region | Revenue | Change |
-| ------ | ------: | -----: |
-| Europe | €1.2M   | +15%   |
-| US     | $2.4M   | +9%    |
+## Actions
 
-> [!NOTE]
-> Figures are unaudited.
+| Who | What | By |
+| :-- | :--- | :-- |
+| Priya | Send the release plan to sales | 7 March |
+| Tom | Book the usability tests | 10 March |
+| Mei | Update the [pricing page](https://example.com/pricing) | 14 March |
 
-\`\`\`python
-growth = (this_quarter - last_quarter) / last_quarter
-\`\`\`
+## Notes
+
+- Customers ask for a *dark theme* more than for any other feature
+- The next meeting is on 17 March
+
+> Agenda items for next time go in the shared document.
 `;
 
 const PROPOSAL = `# Project proposal: customer help centre
@@ -123,19 +124,21 @@ export const TOOLS = [
     slug: 'markdown-to-google-docs',
     name: 'Markdown to Google Docs',
     h1: 'Markdown to Google Docs',
-    title: 'Markdown to Google Docs – Paste Markdown with Formatting | Hashlite',
-    description: 'Get Markdown into Google Docs with headings, lists, tables and code intact. Paste Markdown, copy it as formatted text, paste into Docs. Free, no sign-up.',
-    action: 'copy',
-    sample: REPORT,
-    intro: 'Paste Markdown here, click <strong>Copy for Word / Docs</strong>, and paste into Google Docs. Headings, lists, tables, links and code keep their formatting, instead of arriving as # and ** symbols.',
+    title: 'Markdown to Google Docs – Keep the Formatting | Hashlite',
+    description: 'Get Markdown into Google Docs with headings, lists, tables and code intact: copy it as formatted text here, then paste into a Doc. Free, no sign-up.',
+    action: 'docs',
+    sample: MINUTES,
+    intro: 'Paste Markdown, or open an .md file, and click <strong>Copy for Google Docs</strong>. Then paste into a Google Doc with Ctrl+V (⌘V on a Mac). Headings, lists, tables, links and code keep their formatting, instead of arriving as # and ** symbols.',
     steps: [
-      ['Paste your Markdown', 'For example an AI assistant’s answer, a README or your notes. The preview shows the result.'],
-      ['Click Copy for Word / Docs', 'The formatted version goes to your clipboard.'],
+      ['Paste your Markdown', 'For example an AI assistant’s answer, meeting notes or a README. The preview shows the result.'],
+      ['Click Copy for Google Docs', 'The formatted version goes to your clipboard.'],
       ['Paste into Google Docs', 'Press Ctrl+V (⌘V on a Mac). Headings become Docs headings, so they show up in the document outline.'],
     ],
     faq: [
-      ['Doesn’t Google Docs read Markdown itself?', 'It can: turn on Tools › Preferences › Enable Markdown, then use Edit › Paste from Markdown. Tables and code blocks usually come through better with Copy for Word / Docs.'],
+      ['Doesn’t Google Docs read Markdown itself?', 'It can: turn on Tools › Preferences › Enable Markdown, then use Edit › Paste from Markdown. Tables and code blocks usually come through better with Copy for Google Docs.'],
+      ['How do I turn an .md file into a Google Doc?', 'Open the file here from the ⋯ menu, click Copy for Google Docs and paste into a new Doc. Or download a Word file on the Markdown to Word page and upload it to Google Drive: Docs opens .docx files.'],
       ['What about math?', 'Math may paste as plain text. For documents with a lot of math, save a PDF from the ⋯ menu instead.'],
+      ['Does the same copy work in Word or in an email?', 'Yes. It is formatted text, so it pastes into Word, into an email and into most other editors that accept formatting.'],
       ['Do I need an account?', 'No. Everything on this page works without signing up.'],
     ],
     related: ['markdown-to-word', 'markdown-to-pdf-converter', 'markdown-viewer'],
@@ -160,6 +163,7 @@ export const TOOLS = [
       ['Can I choose the paper size and the margins?', 'Yes. Save as PDF asks for A4 or Letter, and for narrow, normal or wide margins. Some browsers, such as Safari, take the paper size from their own print dialog instead.'],
       ['How do I add page numbers?', 'Tick Page numbers in the page options. Each page gets its number and the total at the bottom, such as 2 / 8. This works in Chrome and Edge. In other browsers, turn on “Headers and footers” in the print dialog.'],
       ['Can it add a table of contents?', 'Yes. Tick Contents list, and a list of the document’s headings is placed after the title. In a PDF saved from Chrome or Edge, each entry is a link to its heading.'],
+      ['How do I convert an .md file to PDF?', 'Open the file from the ⋯ menu, or drop it on the editor, then click Save as PDF. The file is read in your browser and is not uploaded.'],
       ['Are images, diagrams and math included?', 'Yes. Images, Mermaid diagrams and math are printed in the PDF as they look in the preview.'],
       ['How do I remove the date and web address at the edges of the page?', 'The browser adds those. Turn off “Headers and footers” in the print dialog.'],
       ['Are code blocks and tables split across pages?', 'Hashlite asks the browser to keep code blocks, table rows and diagrams together where it can.'],
@@ -173,7 +177,7 @@ export const TOOLS = [
     name: 'Markdown to HTML',
     h1: 'Markdown to HTML converter',
     title: 'Markdown to HTML Converter – Free and Online | Hashlite',
-    description: 'Convert Markdown to clean HTML. Copy the HTML source or download a standalone HTML page that works offline. Tables, code, math and diagrams included.',
+    description: 'Convert Markdown (.md) to clean HTML, free. Copy the HTML source, or download a standalone page that works offline. Tables, code, math and diagrams included.',
     action: 'html',
     sample: `## Getting started
 
@@ -191,13 +195,14 @@ npm install my-package
 | ------- | ------- |
 | \`debug\` | \`false\` |
 `,
-    intro: 'Paste Markdown and click <strong>Copy HTML</strong> for the HTML source, or choose <strong>Download HTML</strong> in the ⋯ menu for a standalone page with styles included. The HTML is sanitized, so scripts in the Markdown are removed.',
+    intro: 'Paste Markdown, or open an .md file, and click <strong>Copy HTML</strong> for the HTML source. Or choose <strong>Download HTML</strong> in the ⋯ menu for a standalone page with the styles included. The HTML is sanitized, so scripts in the Markdown are removed.',
     steps: [
       ['Paste your Markdown', 'The preview shows the rendered HTML.'],
       ['Click Copy HTML', 'The HTML source goes to your clipboard, ready for a CMS, an email template or your own page.'],
       ['Or download a page', '⋯ › Download HTML gives a single .html file that works offline, with math as MathML and diagrams inlined.'],
     ],
     faq: [
+      ['How do I convert an .md file to HTML?', 'Open the file from the ⋯ menu, or drop it on the editor. Then click Copy HTML, or download the page from the ⋯ menu.'],
       ['Which Markdown flavour is supported?', 'GitHub-flavoured Markdown: tables, task lists, footnotes, autolinks and callouts, plus math and Mermaid diagrams.'],
       ['Is raw HTML in the Markdown kept?', 'Safe HTML is kept; scripts, event handlers and forms are removed.'],
       ['Does the copied HTML include styles?', 'Copy HTML gives the document’s HTML without a stylesheet. Download HTML includes the styles in the file.'],
@@ -237,7 +242,7 @@ npm install my-package
     slug: 'csv-to-markdown-table',
     name: 'CSV to Markdown table',
     h1: 'CSV to Markdown table converter',
-    title: 'CSV to Markdown Table Converter – Also Excel and Google Sheets | Hashlite',
+    title: 'CSV to Markdown Table – Excel and Google Sheets | Hashlite',
     description: 'Convert CSV, TSV or cells copied from Excel or Google Sheets into a Markdown table. Choose alignment and header row, then copy. Free, instant, private.',
     action: 'copymd',
     tool: 'csv',
@@ -291,10 +296,10 @@ npm install my-package
   },
   {
     slug: 'mermaid-editor',
-    name: 'Mermaid editor',
-    h1: 'Mermaid diagram editor',
-    title: 'Mermaid Live Editor – Flowcharts and Diagrams in Markdown | Hashlite',
-    description: 'Write Mermaid diagrams with a live preview: flowcharts, sequence diagrams, Gantt charts and more, inside Markdown. Export as PDF or HTML. Free, no sign-up.',
+    name: 'Mermaid diagrams in Markdown',
+    h1: 'Mermaid diagrams in Markdown',
+    title: 'Mermaid Diagrams in Markdown – Live Preview | Hashlite',
+    description: 'Write Mermaid diagrams inside a Markdown document and see them as you type: flowcharts, sequence diagrams, Gantt charts. Save as PDF, Word or HTML. Free.',
     action: 'pdf',
     sample: `# Diagrams with Mermaid
 
@@ -313,14 +318,15 @@ sequenceDiagram
   Hashlite-->>You: Live preview
 \`\`\`
 `,
-    intro: 'Write Mermaid code in a <code>```mermaid</code> block and see the diagram as you type, next to the rest of your document. Flowcharts, sequence diagrams, class and state diagrams, Gantt charts and more.',
+    intro: 'Write Mermaid code in a <code>```mermaid</code> block and the diagram is drawn as you type, inside a normal Markdown document with your text around it. Then save the document as a PDF, a Word file or a web page. This page is for documents that contain diagrams; it does not export one diagram as an image file.',
     steps: [
       ['Write a mermaid block', 'Start a code block with ```mermaid and describe the diagram.'],
       ['Watch the preview', 'The diagram redraws as you type. Syntax errors are shown instead of the diagram.'],
-      ['Export it', 'Save as PDF, or download HTML with the diagram inlined as SVG.'],
+      ['Save the document', 'Save as PDF, download a Word file with the diagrams as pictures, or download HTML with the diagrams inlined as SVG.'],
     ],
     faq: [
       ['Which diagram types work?', 'All Mermaid types, including flowchart, sequence, class, state, entity-relationship, Gantt, pie and mindmap.'],
+      ['Can I download one diagram as an SVG or PNG file?', 'Not as a file of its own. Diagrams are saved as part of the document: in the PDF, in the Word file as pictures, and in the HTML download as SVG.'],
       ['Can I mix diagrams with text?', 'Yes. Diagrams sit in a normal Markdown document, with headings, lists and tables around them.'],
       ['Does it work in dark mode?', 'Yes. Diagrams follow the colour theme, and printing always uses a light version.'],
     ],
@@ -329,10 +335,10 @@ sequenceDiagram
   },
   {
     slug: 'latex-math-editor',
-    name: 'LaTeX math editor',
-    h1: 'Online LaTeX math editor',
-    title: 'Online LaTeX Math Editor – Equations in Markdown with KaTeX | Hashlite',
-    description: 'Write LaTeX math with a live preview, inline or as display equations, inside Markdown. Rendered with KaTeX. Export to PDF or HTML. Free, no sign-up.',
+    name: 'LaTeX math in Markdown',
+    h1: 'LaTeX math in Markdown',
+    title: 'LaTeX Math in Markdown – Live Equation Preview | Hashlite',
+    description: 'Write equations in LaTeX syntax inside a Markdown document, with a live preview by KaTeX. Save as PDF, Word or HTML. Not a full LaTeX compiler. Free.',
     action: 'pdf',
     sample: `# Math with KaTeX
 
@@ -351,16 +357,16 @@ $$
 \\begin{pmatrix} ax + by \\\\ cx + dy \\end{pmatrix}
 $$
 `,
-    intro: 'Type LaTeX between <code>$…$</code> for inline math or <code>$$…$$</code> for display equations, and see it typeset as you type. Mix it with normal Markdown text, then save as PDF.',
+    intro: 'Type LaTeX between <code>$…$</code> for inline math or <code>$$…$$</code> for display equations, and see it typeset as you type, inside a normal Markdown document. Then save the document as a PDF, a Word file or a web page. This page is for math in Markdown; it does not compile whole LaTeX documents.',
     steps: [
       ['Write your equations', 'Use $…$ inline and $$…$$ on their own lines for display math.'],
       ['Check the preview', 'Equations are typeset with KaTeX as you type. Errors are shown in red.'],
-      ['Save or share', 'Save as PDF, or download HTML with the math as MathML.'],
+      ['Save the document', 'Save as PDF, download a Word file with the equations as Word equations, or download HTML with the math as MathML.'],
     ],
     faq: [
       ['Which LaTeX commands are supported?', 'Most math-mode commands: fractions, roots, sums, integrals, matrices, aligned equations, Greek letters and more. KaTeX’s documentation lists them all.'],
       ['Can I write whole LaTeX documents?', 'No. This is Markdown with LaTeX math, not a full LaTeX compiler. Packages and document classes aren’t supported.'],
-      ['Does the math work in exports?', 'Yes. PDF shows it as typeset, and HTML downloads include it as MathML, which browsers display without extra files.'],
+      ['Does the math work in exports?', 'Yes. The PDF shows it as typeset, the Word file has equations you can edit in Word, and HTML downloads include it as MathML, which browsers display without extra files.'],
     ],
     related: ['mermaid-editor', 'markdown-to-pdf-converter', 'markdown-to-html'],
     guides: [['/learn/markdown-math-and-diagrams', 'Math and diagrams in Markdown']],
@@ -369,7 +375,7 @@ $$
     slug: 'readme-editor',
     name: 'README editor',
     h1: 'README editor with live preview',
-    title: 'README Editor – Write a GitHub README with Live Preview | Hashlite',
+    title: 'README.md Editor – Live GitHub-Style Preview | Hashlite',
     description: 'Write a README.md with a live, GitHub-style preview: tables, task lists, code, callouts, math and Mermaid diagrams. Start from a template. Free, no sign-up.',
     action: 'copymd',
     sample: `# Project name
@@ -401,7 +407,7 @@ hello('world');
 
 MIT
 `,
-    intro: 'Start from the README template, or paste your own. The preview follows GitHub-flavoured Markdown: tables, task lists, fenced code with highlighting, callouts, math and Mermaid diagrams.',
+    intro: 'Start from the README template, paste your own, or open your README.md from the ⋯ menu. The preview follows GitHub-flavoured Markdown: tables, task lists, fenced code with highlighting, callouts, math and Mermaid diagrams.',
     steps: [
       ['Edit the template', 'Replace the placeholders with your project’s details.'],
       ['Check the preview', 'It renders the way GitHub does for the features most READMEs use.'],

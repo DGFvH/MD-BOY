@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Mermaid Live Editor – Flowcharts and Diagrams in Markdown | Hashlite</title>
-    <meta name="description" content="Write Mermaid diagrams with a live preview: flowcharts, sequence diagrams, Gantt charts and more, inside Markdown. Export as PDF or HTML. Free, no sign-up." />
+    <title>Mermaid Diagrams in Markdown – Live Preview | Hashlite</title>
+    <meta name="description" content="Write Mermaid diagrams inside a Markdown document and see them as you type: flowcharts, sequence diagrams, Gantt charts. Save as PDF, Word or HTML. Free." />
     <meta name="theme-color" content="#4f46e5" />
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href="%PUBLIC_URL%/mermaid-editor" />
@@ -14,8 +14,8 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hashlite" />
-    <meta property="og:title" content="Mermaid Live Editor – Flowcharts and Diagrams in Markdown" />
-    <meta property="og:description" content="Write Mermaid diagrams with a live preview: flowcharts, sequence diagrams, Gantt charts and more, inside Markdown. Export as PDF or HTML. Free, no sign-up." />
+    <meta property="og:title" content="Mermaid Diagrams in Markdown – Live Preview" />
+    <meta property="og:description" content="Write Mermaid diagrams inside a Markdown document and see them as you type: flowcharts, sequence diagrams, Gantt charts. Save as PDF, Word or HTML. Free." />
     <meta property="og:url" content="%PUBLIC_URL%/mermaid-editor" />
     <meta property="og:image" content="%PUBLIC_URL%/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -27,9 +27,9 @@
         "@graph": [
           {
             "@type": "WebApplication",
-            "name": "Mermaid editor – Hashlite",
+            "name": "Mermaid diagrams in Markdown – Hashlite",
             "url": "%PUBLIC_URL%/mermaid-editor",
-            "description": "Write Mermaid diagrams with a live preview: flowcharts, sequence diagrams, Gantt charts and more, inside Markdown. Export as PDF or HTML. Free, no sign-up.",
+            "description": "Write Mermaid diagrams inside a Markdown document and see them as you type: flowcharts, sequence diagrams, Gantt charts. Save as PDF, Word or HTML. Free.",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Any (web browser)",
             "isAccessibleForFree": true,
@@ -38,6 +38,7 @@
               "price": "0",
               "priceCurrency": "USD"
             },
+            "dateModified": "%LASTMOD%",
             "isPartOf": {
               "@type": "WebSite",
               "name": "Hashlite",
@@ -62,7 +63,7 @@
               {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Mermaid editor",
+                "name": "Mermaid diagrams in Markdown",
                 "item": "%PUBLIC_URL%/mermaid-editor"
               }
             ]
@@ -76,7 +77,7 @@
     <header class="site-header home-header">
       <div class="container wide">
         <a class="brand" href="/" aria-label="Hashlite home"><img src="/favicon.svg" alt="" width="32" height="32" /><span class="brand-name">Hashlite</span></a>
-        <h1 class="home-title">Mermaid diagram editor</h1>
+        <h1 class="home-title">Mermaid diagrams in Markdown</h1>
         <nav class="site-nav" aria-label="Main">
           <ul>
             <li class="hide-sm"><a href="/tools">Tools</a></li>
@@ -134,8 +135,9 @@ sequenceDiagram
 
       <section class="section" aria-labelledby="about">
         <div class="container intro">
-          <h2 id="about">Mermaid diagram editor, free and in your browser</h2>
-          <p class="lead">Write Mermaid code in a <code>```mermaid</code> block and see the diagram as you type, next to the rest of your document. Flowcharts, sequence diagrams, class and state diagrams, Gantt charts and more.</p>
+          <h2 id="about">Mermaid diagrams in Markdown, free and in your browser</h2>
+          <p class="lead">Write Mermaid code in a <code>```mermaid</code> block and the diagram is drawn as you type, inside a normal Markdown document with your text around it. Then save the document as a PDF, a Word file or a web page. This page is for documents that contain diagrams; it does not export one diagram as an image file.</p>
+          <p class="updated">Last updated <time datetime="%LASTMOD%">%LASTMOD_TEXT%</time></p>
         </div>
       </section>
 
@@ -145,7 +147,7 @@ sequenceDiagram
           <ol class="steps">
             <li><h3>Write a mermaid block</h3><p>Start a code block with ```mermaid and describe the diagram.</p></li>
             <li><h3>Watch the preview</h3><p>The diagram redraws as you type. Syntax errors are shown instead of the diagram.</p></li>
-            <li><h3>Export it</h3><p>Save as PDF, or download HTML with the diagram inlined as SVG.</p></li>
+            <li><h3>Save the document</h3><p>Save as PDF, download a Word file with the diagrams as pictures, or download HTML with the diagrams inlined as SVG.</p></li>
           </ol>
           <p class="guides">Guide: <a href="/learn/markdown-math-and-diagrams">Math and diagrams in Markdown</a></p>
         </div>
@@ -159,6 +161,10 @@ sequenceDiagram
             <div class="answer"><p>All Mermaid types, including flowchart, sequence, class, state, entity-relationship, Gantt, pie and mindmap.</p></div>
           </details>
           <details>
+            <summary><h3>Can I download one diagram as an SVG or PNG file?</h3></summary>
+            <div class="answer"><p>Not as a file of its own. Diagrams are saved as part of the document: in the PDF, in the Word file as pictures, and in the HTML download as SVG.</p></div>
+          </details>
+          <details>
             <summary><h3>Can I mix diagrams with text?</h3></summary>
             <div class="answer"><p>Yes. Diagrams sit in a normal Markdown document, with headings, lists and tables around them.</p></div>
           </details>
@@ -168,7 +174,7 @@ sequenceDiagram
           </details>
           <nav class="related" aria-labelledby="related-h">
             <h2 id="related-h">More free tools</h2>
-            <ul><li><a href="/latex-math-editor">Online LaTeX math editor</a></li><li><a href="/markdown-to-pdf-converter">Markdown to PDF converter</a></li><li><a href="/readme-editor">README editor with live preview</a></li><li><a href="/tools">All tools</a></li></ul>
+            <ul><li><a href="/latex-math-editor">LaTeX math in Markdown</a></li><li><a href="/markdown-to-pdf-converter">Markdown to PDF converter</a></li><li><a href="/readme-editor">README editor with live preview</a></li><li><a href="/tools">All tools</a></li></ul>
           </nav>
         </div>
       </section>
