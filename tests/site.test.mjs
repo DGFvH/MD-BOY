@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { PUBLIC_PAGES, pageFingerprint, sitemapXml } from '../build/site.mjs';
+import { PUBLIC_PAGES, applyPublicUrl, pageFingerprint, sitemapXml } from '../build/site.mjs';
 import { changedPaths, currentFingerprints, readLastmod, refreshed, sitemapDates } from '../build/lastmod.mjs';
 import { TOOLS } from '../build/tools.mjs';
 
@@ -145,4 +145,30 @@ test('the old vercel.app address redirects to hashlite.io', () => {
     assert.ok(host.test('md-boy.vercel.app'));
     assert.ok(!host.test('hashlite.io') && !host.test('md-boy-git-some-branch.vercel.app'));
   }
+});
+
+
+test('/connect has install links that fill in the name and address of each connector', () => {
+  const page = source(byPath.get('/connect'));
+  // The links that open the "Add custom connector" window, not the plain link to the Connectors page.
+  const links = (html) =>
+    [...html.matchAll(/href="(https:\/\/claude\.ai\/[^"]*)"/g)].map((m) => new URL(m[1].replaceAll('&amp;', '&'))).filter((url) => url.searchParams.has('modal'));
+  const found = links(applyPublicUrl(page, 'https://hashlite.io'));
+  assert.deepEqual(found.map((url) => [url.origin + url.pathname, ...['modal', 'connectorName', 'connectorUrl'].map((key) => url.searchParams.get(key))]), [
+    ['https://claude.ai/customize/connectors', 'add-custom-connector', 'Hashlite', 'https://hashlite.io/api/mcp'],
+    ['https://claude.ai/customize/connectors', 'add-custom-connector', 'Hashlite documents', 'https://hashlite.io/api/account-mcp'],
+  ]);
+  // A build without a public address has no address to put in the link, so it leaves the buttons out.
+  const bare = applyPublicUrl(page, '');
+  assert.equal(links(bare).length, 0);
+  assert.ok(!bare.includes('%PUBLIC_URL'));
+});
+
+test('the MCP Registry can read its proof file on this domain', () => {
+  // Only the public half of a signing key; the registry reads it when a new entry is published.
+  const proof = readFileSync(`${ROOT}client/public/.well-known/mcp-registry-auth`, 'utf8');
+  assert.match(proof, /^v=MCPv1; k=ed25519; p=[A-Za-z0-9+/]{43}=\n$/);
+  const { headers } = JSON.parse(readFileSync(`${ROOT}vercel.json`, 'utf8'));
+  const rule = headers.find((h) => h.source === '/.well-known/mcp-registry-auth');
+  assert.equal(rule.headers.find((h) => h.key === 'Content-Type').value, 'text/plain; charset=utf-8');
 });

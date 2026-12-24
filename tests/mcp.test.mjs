@@ -6,7 +6,8 @@ import { createServer } from 'node:http';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { handle } from '../api/mcp.js';
-import { MAX_LINK_LENGTH } from '../mcp/server.js';
+import { readFileSync } from 'node:fs';
+import { MAX_LINK_LENGTH, SITE } from '../mcp/server.js';
 import { TOOLS } from '../build/tools.mjs';
 
 let http;
@@ -47,6 +48,23 @@ test('lists three read-only tools', async () => {
   assert.deepEqual(tools.map((t) => t.name).sort(), ['csv_to_markdown_table', 'list_hashlite_tools', 'open_in_hashlite']);
   for (const t of tools) assert.equal(t.annotations.readOnlyHint, true, t.name);
   await client.close();
+});
+
+// server.json is what the MCP Registry lists (docs/LAUNCH.md says how it is published).
+test('the registry entry (server.json) describes this connector', async () => {
+  const entry = JSON.parse(readFileSync(new URL('../server.json', import.meta.url), 'utf8'));
+  const client = await connect();
+  const served = client.getServerVersion();
+  await client.close();
+  // The name's first part is hashlite.io reversed: the registry lets only that domain's owner publish it.
+  assert.equal(entry.name, 'io.hashlite/hashlite');
+  assert.equal(entry.title, served.title);
+  assert.equal(entry.version, served.version, 'a new version in mcp/server.js needs the same one in server.json');
+  assert.ok(entry.description.length <= 100, `the registry allows 100 characters, not ${entry.description.length}`);
+  assert.deepEqual(entry.remotes, [{ type: 'streamable-http', url: `${SITE}/api/mcp` }]);
+  assert.equal(entry.websiteUrl, `${SITE}/connect`);
+  assert.ok(entry.icons.every((icon) => icon.src.startsWith(`${SITE}/`)));
+  assert.equal(entry.packages, undefined);
 });
 
 test('open_in_hashlite returns an editor link carrying the text', async () => {

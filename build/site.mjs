@@ -21,14 +21,19 @@ export const PUBLIC_PAGES = [
 ];
 
 /**
- * Fills in the %PUBLIC_URL% placeholder. Without a public URL, <link> and <meta>
- * tags that need an absolute address (canonical, og:url, og:image) are dropped
- * rather than written wrong, and other uses become relative.
+ * Fills in the %PUBLIC_URL% placeholder, and %PUBLIC_URL_ENC% (the same address
+ * percent-encoded, for use inside another link's query). Without a public URL, <link>
+ * and <meta> tags that need an absolute address (canonical, og:url, og:image) and any
+ * line with %PUBLIC_URL_ENC% are dropped rather than written wrong, and other uses
+ * become relative.
  */
 export function applyPublicUrl(html, publicUrl) {
-  if (publicUrl) return html.replaceAll('%PUBLIC_URL%', publicUrl);
+  if (publicUrl) {
+    return html.replaceAll('%PUBLIC_URL_ENC%', encodeURIComponent(publicUrl)).replaceAll('%PUBLIC_URL%', publicUrl);
+  }
   return html
     .replace(/^[ \t]*<(?:link|meta)\b[^>]*%PUBLIC_URL%[^>]*>[ \t]*\r?\n?/gm, '')
+    .replace(/^.*%PUBLIC_URL_ENC%.*\r?\n?/gm, '')
     .replaceAll('%PUBLIC_URL%', '');
 }
 

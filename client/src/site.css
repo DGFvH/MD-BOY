@@ -74,6 +74,8 @@ code, kbd, pre { font-family: var(--font-mono); }
 .btn-secondary { background: var(--bg); color: var(--text); border-color: var(--border); }
 .btn-secondary:hover { background: var(--surface); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+/* A one-click install button with its explanation (the /connect page). */
+.install .btn { margin: 4px 0; }
 
 /* ---- Hero --------------------------------------------------------------- */
 .hero {

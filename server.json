@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.hashlite/hashlite",
+  "title": "Hashlite",
+  "description": "Opens Markdown in a free online editor to save as PDF, Word or HTML. Turns CSV into tables.",
+  "version": "1.0.0",
+  "websiteUrl": "https://hashlite.io/connect",
+  "icons": [
+    {
+      "src": "https://hashlite.io/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hashlite.io/api/mcp"
+    }
+  ]
+}

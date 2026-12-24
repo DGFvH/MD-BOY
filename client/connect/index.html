@@ -76,22 +76,23 @@
 
         <h2 id="what">What it does</h2>
         <ul>
-          <li><strong>Open in Hashlite:</strong> the assistant gives you a link that opens its document in the editor, with the live preview next to it. From there: save as PDF, download HTML or .md, or copy it as formatted text.</li>
+          <li><strong>Open in Hashlite:</strong> the assistant gives you a link that opens its document in the editor, with the live preview next to it. From there: save as PDF, download a Word (.docx), HTML or .md file, or copy it as formatted text.</li>
           <li><strong>CSV to Markdown table:</strong> it can turn spreadsheet data into a clean Markdown table.</li>
           <li><strong>Find the right tool:</strong> it can point you to Hashlite's free tools, such as Markdown to Word.</li>
         </ul>
         <p>No account is needed and nothing is stored: the document travels inside the link, after the <code>#</code>, which your browser never sends to a server.</p>
 
         <h2 id="claude">Add it to Claude</h2>
+        <div class="install"><p><a class="btn btn-primary" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Hashlite&amp;connectorUrl=%PUBLIC_URL_ENC%%2Fapi%2Fmcp" rel="noopener">Add Hashlite to Claude</a></p><p>The button opens Claude's <strong>Add custom connector</strong> window with the name and the address already filled in. You check them and confirm; nothing is added before that. If you are not signed in to Claude, it asks you to sign in first.</p><p>Or add it by hand:</p></div>
         <ol>
-          <li>In Claude (web or desktop), open <strong>Settings › Connectors</strong>.</li>
-          <li>Choose <strong>Add custom connector</strong>.</li>
-          <li>Name it <strong>Hashlite</strong> and enter this URL:
+          <li>In Claude (web or desktop), open the <a href="https://claude.ai/customize/connectors" rel="noopener">Connectors page</a>.</li>
+          <li>Choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
+          <li>Enter this URL, and the name <strong>Hashlite</strong> if it asks for one:
             <pre><code>%PUBLIC_URL%/api/mcp</code></pre>
           </li>
-          <li>Save. There is nothing to sign in to.</li>
+          <li>Continue, then choose <strong>Add</strong>. There is nothing to sign in to.</li>
         </ol>
-        <p>Then ask, for example: <em>“Write a one-page project plan and open it in Hashlite.”</em> Custom connectors depend on your Claude plan and your organisation's settings; Claude's help centre has the current details.</p>
+        <p>Then ask, for example: <em>“Write a one-page project plan and open it in Hashlite.”</em> On Claude's Free plan you can add one custom connector; on Team and Enterprise plans an Owner adds it for the organisation. <a href="https://claude.com/docs/connectors/custom/add-unlisted" rel="noopener">Claude's documentation</a> has the current details.</p>
 
         <h2 id="account">Your documents in Claude</h2>
         <p>
@@ -100,6 +101,7 @@
           when you ask. Add it the same way, with this URL:
         </p>
         <pre><code>%PUBLIC_URL%/api/account-mcp</code></pre>
+        <p class="install"><a class="btn btn-secondary" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Hashlite%20documents&amp;connectorUrl=%PUBLIC_URL_ENC%%2Fapi%2Faccount-mcp" rel="noopener">Add Hashlite documents to Claude</a></p>
         <p>
           Claude then asks you to sign in to Hashlite and to allow access. You can disconnect at any time in Hashlite, under
           <strong>Account › Connected apps</strong>. Claude never sees your password: it gets a key that only works for your
