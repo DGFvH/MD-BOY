@@ -18,6 +18,7 @@ import { h, iconButton, toast, showMenu, debounce } from './ui.js';
 import { loadGuestDraft, saveGuestDraft } from './guest.js';
 import { THEMES, currentTheme, isDark, applyTheme, setTheme, onSystemThemeChange, themeMenuItems } from './theme.js';
 import { getPrefs, setPref } from './storage.js';
+import { count, countOnce } from './track.js';
 
 const MOD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl';
 const mobileQuery = window.matchMedia('(max-width: 700px)');
@@ -99,6 +100,7 @@ export function mountHomeEditor(root) {
     open: ['Open .md file', () => run(openFile)],
     copymd: ['Copy Markdown', () => run(async () => {
       await navigator.clipboard.writeText(text());
+      count('export', 'copy-md');
       toast('Markdown copied.');
     })],
   };
@@ -134,6 +136,7 @@ export function mountHomeEditor(root) {
 
   const editor = createEditor(editorPane, {
     onChange: () => {
+      countOnce('tool', 'edit');
       stored.textContent = 'Saving…';
       store();
       refresh();
@@ -154,6 +157,8 @@ export function mountHomeEditor(root) {
 
   root.replaceChildren(bar, panes, status);
   root.classList.add('ready');
+  // Pasting is the main way in (an AI answer, a README): counted once per visit, never the text.
+  root.addEventListener('paste', () => countOnce('tool', 'paste'), { capture: true });
 
   // Keep the text when leaving within the pause after typing.
   addEventListener('pagehide', () => {
@@ -162,6 +167,7 @@ export function mountHomeEditor(root) {
 
   function saveToAccount() {
     saveGuestDraft(editor.getValue(), { pending: true }); // the app picks it up from the main key
+    count('tool', 'save');
     location.href = '/app';
   }
 
@@ -238,6 +244,7 @@ export function mountHomeEditor(root) {
 
   async function copyHtmlSource() {
     await navigator.clipboard.writeText(await standalone());
+    count('export', 'html-source');
     toast('HTML copied.');
   }
 
@@ -250,6 +257,7 @@ export function mountHomeEditor(root) {
     if (!e.dataTransfer?.files.length || e.target.closest('.cm-editor')) return;
     e.preventDefault();
     const [file] = await readMarkdownFiles([...e.dataTransfer.files]);
+    if (file) count('open', 'drop');
     if (file) replaceText(file.content, `Opened “${file.title}”.`);
     else toast('Only Markdown or text files can be opened here.', { type: 'error' });
   });
@@ -295,6 +303,7 @@ export function mountHomeEditor(root) {
   function openLinked() {
     const linked = linkedText();
     if (linked === null) return;
+    countOnce('open', 'link'); // how the connector for AI assistants hands over a document
     if (text() === sample || !text().trim()) {
       editor.load(linked);
       saveGuestDraft(linked, { page });

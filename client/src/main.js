@@ -21,6 +21,7 @@ import { pendingGuestDraft, clearGuestDraft } from './guest.js';
 import { showStorageNotice, openCookieSettings } from './consent.js';
 import { GA_ID } from './analytics.js';
 import { registerServiceWorker } from './pwa.js';
+import { count, countView } from './track.js';
 import { THEMES, currentTheme, isDark, applyTheme, setTheme as storeTheme, onSystemThemeChange, themeMenuItems } from './theme.js';
 
 const root = document.getElementById('app');
@@ -95,6 +96,7 @@ async function afterSignIn(u) {
 api.onPasswordRecovery(() => showNewPassword());
 showStorageNotice();
 registerServiceWorker();
+countView();
 
 async function boot() {
   try {
@@ -1263,7 +1265,9 @@ function createApp() {
     e.preventDefault();
     dragDepth = 0;
     dropOverlay.hidden = true;
-    importDocs(await readMarkdownFiles([...e.dataTransfer.files]));
+    const files = await readMarkdownFiles([...e.dataTransfer.files]);
+    if (files.length) count('open', 'drop');
+    importDocs(files);
   }, { capture: true });
 
   async function downloadHtml() {
@@ -1299,6 +1303,7 @@ function createApp() {
       // Print what is there.
     }
     if (destroyed) return;
+    count('export', 'pdf');
     window.print();
   }
 
@@ -1378,6 +1383,7 @@ function createApp() {
                     try {
                       await flush();
                       const { token: t } = await api.shareDoc(target.id);
+                      count('share_created');
                       setShareToken(target.id, t);
                       refusal = null;
                       draw();

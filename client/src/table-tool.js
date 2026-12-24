@@ -3,6 +3,7 @@
 // Either way the Markdown table goes into the editor below, with its preview.
 import { h } from './ui.js';
 import { parseDelimited, toMarkdownTable } from './table-md.js';
+import { countOnce } from './track.js';
 
 // ---- UI ---------------------------------------------------------------------
 
@@ -31,6 +32,7 @@ function mountCsv(panel, api) {
     const md = toMarkdownTable(rows, opts.get());
     if (!md) return;
     api.setText(`${md}\n`);
+    countOnce('tool', 'csv');
     const cols = Math.max(...rows.map((r) => r.length));
     status.textContent = `${rows.length} rows × ${cols} columns converted.`;
   }
@@ -48,6 +50,7 @@ function mountGrid(panel, api) {
 
   function emit() {
     api.setText(`${toMarkdownTable(data, opts.get())}\n`);
+    countOnce('tool', 'grid');
   }
 
   function render(focus) {

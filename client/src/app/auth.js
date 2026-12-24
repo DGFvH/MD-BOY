@@ -4,6 +4,7 @@ import { h, modal, toast } from '../ui.js';
 import { getPrefs, setPref } from '../storage.js';
 import { APP_NAME } from '../brand.js';
 import { pendingGuestDraft } from '../guest.js';
+import { countOnce } from '../track.js';
 
 let configPromise = null;
 let screenSeq = 0;
@@ -31,6 +32,8 @@ export async function showAuth(root, { mode, notice = '', email: emailValue = ''
   const saving = Boolean(pendingGuestDraft());
   if (!registration || !mode) mode = registration && (saving || !getPrefs().hasAccount) ? 'register' : 'login';
   const isLogin = mode === 'login';
+  // The sign-up form is on screen; "save" when it follows Save in the editor on the home page.
+  if (!isLogin) countOnce('signup_start', saving ? 'save' : '');
   const again = (next) => showAuth(root, { mode: next, email: email.value, onSignedIn });
 
   const error = h('div', { class: 'auth-error', role: 'alert' }, notice);

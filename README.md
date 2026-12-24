@@ -146,6 +146,7 @@ client/                 Vite frontend (vanilla JS, no framework)
   src/zip.js            "download all" as a zip, built in the browser
   src/home-editor.js    the editor on the home page (src/guest.js keeps its text)
   src/consent.js        the one-time storage notice
+  src/track.js          anonymous daily totals (no cookies); see docs/SEO.md, "How to measure"
 build/site.mjs          public page list, PUBLIC_URL, robots/sitemap/llms.txt
 supabase/migrations/    database schema, RLS policies, functions, storage bucket
 supabase/templates/     styled Auth emails to paste into the dashboard

@@ -4,6 +4,7 @@ import { APP_NAME } from './brand.js';
 import { downloadFile, escapeHtml, h } from './ui.js';
 import { getPrefs } from './storage.js';
 import { frontMatterTitle } from './render/front-matter.js';
+import { count } from './track.js';
 
 export function safeFileName(title) {
   return (title || 'Untitled').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 100) || 'Untitled';
@@ -17,6 +18,7 @@ export function titleFromMarkdown(src) {
 
 export function exportMarkdown(title, content) {
   downloadFile(`${safeFileName(title)}.md`, content, 'text/markdown;charset=utf-8');
+  count('export', 'md');
 }
 
 /**
@@ -57,6 +59,7 @@ ${credit ? CREDIT : ''}
 
 export function exportHtml(title, bodyHtml) {
   downloadFile(`${safeFileName(title)}.html`, buildStandaloneHtml(title, bodyHtml, { credit: exportCredit() }), 'text/html;charset=utf-8');
+  count('export', 'html');
 }
 
 const MD_EXT = /\.(md|markdown|mdown|mkd|txt)$/i;
@@ -80,7 +83,9 @@ export function pickMarkdownFiles() {
   return new Promise((resolve) => {
     const input = h('input', { type: 'file', accept: '.md,.markdown,.mdown,.mkd,.txt,text/markdown,text/plain', multiple: true, style: 'display:none' });
     input.addEventListener('change', async () => {
-      resolve(await readMarkdownFiles([...input.files]));
+      const files = await readMarkdownFiles([...input.files]);
+      if (files.length) count('open', 'file');
+      resolve(files);
       input.remove();
     });
     // Closing the file chooser without picking anything.
@@ -104,6 +109,7 @@ export async function copyRichText(html, markdown) {
         'text/html': new Blob([html], { type: 'text/html' }),
         'text/plain': new Blob([markdown], { type: 'text/plain' }),
       })]);
+      count('export', 'formatted');
       return;
     } catch {
       // Not allowed here: try the older way.
@@ -123,6 +129,7 @@ export async function copyRichText(html, markdown) {
     document.removeEventListener('copy', onCopy);
   }
   if (!copied) throw new Error('Your browser did not allow copying.');
+  count('export', 'formatted');
 }
 
 /** Prints a standalone page (see buildStandaloneHtml) from a hidden frame, so the page itself stays as it is. */
@@ -136,6 +143,7 @@ export function printStandalone(html) {
     win.addEventListener('afterprint', remove);
     setTimeout(() => frame.isConnected && frame.remove(), 5 * 60 * 1000); // browsers that never fire afterprint
     win.focus();
+    count('export', 'pdf');
     win.print();
   }, { once: true });
   document.body.append(frame);

@@ -130,13 +130,63 @@ examples, `TechArticle` (or `HowTo`) + `BreadcrumbList`, Related list.
 
 ## How to measure
 
-- **Search Console**: impressions, clicks and average position per query and page; watch
-  "markdown cheat sheet" and "online markdown editor" queries; check the Page indexing and
-  Enhancements (FAQ, structured data) reports.
-- **Bing Webmaster Tools**: same, plus AI/Copilot referral data where available.
-- **AI visibility**: every month, ask ChatGPT, Perplexity, Gemini and Claude "free online Markdown
-  editor with live preview / math / diagrams" and note whether and how Hashlite is described.
-- **Sign-ups**: new accounts per week, from server data.
-- **Analytics**: Google Analytics 4 (`VITE_GA_ID`), loaded only after the visitor chooses
-  "Allow" in the cookie banner. Page addresses are sent without query or fragment, share-link
-  tokens are removed, and Google signals and ad personalisation are off. See `/privacy`.
+### Daily totals (first-party, no cookies)
+
+`client/src/track.js` sends them and `public.track` adds them up in `private.daily_counts`
+(`day, event, page, detail, n`; migration `20261224100000_counters.sql`). A row is a number
+per day: no visitor id, no IP address, no referring address. Counting runs on hashlite.io
+only, and not for crawlers or automated browsers.
+
+| Event | Detail | Counted when |
+|---|---|---|
+| `view` | `search`, `ai`, `share`, `internal`, `direct`, `other` | a page is loaded; the detail is the kind of place the visit came from |
+| `tool` | `edit`, `paste`, `save`, `csv`, `grid` | once per page load: the editor was typed in or pasted into, Save was chosen, a table tool was used |
+| `export` | `md`, `html`, `pdf`, `formatted`, `html-source`, `copy-md` | each export |
+| `open` | `file`, `drop`, `link` | a Markdown file was opened, or a `#text=` link (how the connector hands over a document) |
+| `signup_start` | empty, or `save` after Save in the home editor | the sign-up form is shown |
+| `share_created` | | a share link is created |
+
+Limits to keep in mind when reading the numbers:
+
+- Views are page loads, not visitors. A reload counts again.
+- An AI answer inside a search engine (AI Overviews, Copilot in Bing) counts as `search`.
+  Apps that send no referrer and no `utm_source` count as `direct`.
+- `internal` is a move from one Hashlite page to another, so landings are all views minus `internal`.
+- Anyone who calls the function on purpose can push a total up. Sudden jumps are suspect.
+
+Landings per source and week:
+
+```sql
+select date_trunc('week', day)::date as week, detail as source, sum(n) as views
+from private.daily_counts
+where event = 'view' and detail <> 'internal'
+group by 1, 2 order by 1, 3 desc;
+```
+
+Per page, from view to use to export:
+
+```sql
+select page,
+       sum(n) filter (where event = 'view' and detail <> 'internal') as landings,
+       sum(n) filter (where event = 'view') as views,
+       sum(n) filter (where event = 'tool' and detail = 'edit') as used_editor,
+       sum(n) filter (where event = 'export') as exports
+from private.daily_counts
+where day > current_date - 28
+group by 1 order by 3 desc nulls last;
+```
+
+Baseline on 2026-12-12, before counting started: 34 sign-ups since launch, of which about
+4 to 6 looked genuine; search clicks and AI referrals unknown.
+
+### Other sources
+
+- **Search Console**: pages indexed and not indexed with reasons, impressions, clicks and
+  average position per query and page, Manual actions.
+- **Bing Webmaster Tools**: the same, plus its AI performance report.
+- **AI visibility**: only the `ai` views above and the AI reports of the two tools. Answers
+  of an assistant change from run to run, so asking it by hand measures noise.
+- **Sign-ups and sharing**: from the database; the weekly sharing check reports them.
+- **Google Analytics 4** (`VITE_GA_ID`), loaded only after the visitor chooses "Allow" in
+  the cookie banner. Page addresses are sent without query or fragment, share-link tokens
+  are removed, and Google signals and ad personalisation are off. See `/privacy`.

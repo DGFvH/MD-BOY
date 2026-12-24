@@ -5,12 +5,15 @@ import { supabase } from './supabase.js';
 import { renderMarkdown } from './preview.js';
 import { renderDiagrams } from './render/mermaid.js';
 import { h } from './ui.js';
+import { countView } from './track.js';
 
 const article = document.getElementById('doc');
 const note = document.getElementById('note');
 const foot = document.getElementById('foot');
 const token = location.pathname.split('/').filter(Boolean)[1] ?? location.hash.slice(1);
 const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+
+countView(); // as "/s": the token is not sent
 
 function show(message) {
   article.replaceChildren(h('h1', {}, 'Not available'), h('p', {}, message), h('p', {}, h('a', { href: '/' }, 'Go to Hashlite')));

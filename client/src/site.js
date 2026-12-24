@@ -2,9 +2,11 @@
 // the guide's Markdown examples. Content never depends on this file.
 import { showStorageNotice } from './consent.js';
 import { registerServiceWorker } from './pwa.js';
+import { countView } from './track.js';
 
 showStorageNotice();
 registerServiceWorker();
+countView();
 
 if (navigator.clipboard) {
   for (const fig of document.querySelectorAll('.pair figure:first-child')) {
