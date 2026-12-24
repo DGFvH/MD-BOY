@@ -323,6 +323,15 @@
 .markdown-body .front-matter summary { font-weight: var(--fw-normal); }
 .markdown-body .front-matter pre { margin: 6px 0 4px; padding: 0; border: 0; background: none; font-size: var(--fs-xs); white-space: pre-wrap; }
 
+/* The contents list "Print / Save as PDF" can add (client/src/pdf.js). */
+.markdown-body .pdf-contents { margin: 0 0 1.6em; padding-bottom: 1em; border-bottom: 1px solid var(--border); break-inside: avoid; }
+.markdown-body .pdf-contents-title { margin: 0 0 0.4em; font-weight: var(--fw-bold); }
+.markdown-body .pdf-contents ul { margin: 0; padding: 0; list-style: none; }
+.markdown-body .pdf-contents li { margin: 0.15em 0; }
+.markdown-body .pdf-contents .pdf-l2 { padding-left: 1.4em; }
+.markdown-body .pdf-contents .pdf-l3 { padding-left: 2.8em; }
+.markdown-body .pdf-contents a { color: inherit; text-decoration: none; }
+
 @media print {
   .markdown-body { contain: none; overflow: visible; }
   .markdown-body .table-wrap { overflow: visible; }

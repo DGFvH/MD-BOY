@@ -10,6 +10,7 @@ import { renderDiagrams } from './render/mermaid.js';
 import { createSidebar } from './sidebar.js';
 import { saveDraft, loadDraft, clearDraft, clearAllDrafts, draftIds, getPrefs, setPref } from './storage.js';
 import { exportMarkdown, exportHtml, exportDocx, pickMarkdownFiles, readMarkdownFiles, titleFromMarkdown, copyRichText } from './export.js';
+import { askPdfOptions, pdfOptions, pageCss, insertContents } from './pdf.js';
 import {
   h, icons, iconButton, toast, modal, promptDialog, confirmDialog, choiceDialog, showMenu, debounce, timeAgo,
 } from './ui.js';
@@ -1308,9 +1309,14 @@ function createApp() {
     }
   }
 
-  // Print in the light theme, with diagrams re-rendered for it first.
-  async function printDoc() {
+  // Print in the light theme, with diagrams re-rendered for it first. The menu asks for the
+  // page options first; Ctrl/⌘+P uses the last ones.
+  let printContents = null; // the contents list, in the preview only while printing
+  const printPageStyle = h('style');
+  async function printDoc({ ask = false } = {}) {
     if (!doc || printing) return;
+    const options = ask ? await askPdfOptions() : pdfOptions();
+    if (!options || !doc || printing || destroyed) return;
     printing = true;
     document.documentElement.dataset.theme = 'light';
     preview.update(doc.content);
@@ -1321,6 +1327,9 @@ function createApp() {
       // Print what is there.
     }
     if (destroyed) return;
+    printPageStyle.textContent = `@media print { ${pageCss(options)} }`;
+    document.head.append(printPageStyle); // after the app's own print rules
+    printContents = options.contents ? insertContents(previewContent) : null;
     count('export', 'pdf');
     window.print();
   }
@@ -1328,6 +1337,8 @@ function createApp() {
   function endPrint() {
     if (!printing) return;
     printing = false;
+    printContents?.remove();
+    printContents = null;
     applyTheme();
     preview.setThemeOverride(null)?.catch(() => {});
     preview.setVisible(shownView() !== 'edit');
@@ -1517,7 +1528,7 @@ function createApp() {
         { label: 'Download Markdown (.md)', icon: 'download', onClick: () => exportMarkdown(cleanTitle(doc.title), doc.content) },
         { label: 'Download HTML (.html)', icon: 'download', onClick: downloadHtml },
         { label: 'Download Word (.docx)', icon: 'download', onClick: downloadDocx },
-        { label: 'Print / Save as PDF', icon: 'printer', onClick: printDoc },
+        { label: 'Print / Save as PDF', icon: 'printer', onClick: () => printDoc({ ask: true }) },
         { label: 'Copy as formatted text', icon: 'copy', onClick: copyFormatted },
         'separator',
         { label: doc.share_token ? 'Shared link…' : 'Share read-only link…', icon: 'link', onClick: () => openShare(doc) },

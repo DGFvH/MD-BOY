@@ -88,3 +88,47 @@
 /* The home page has no global button reset, so these carry their own. */
 .icon-btn, .menu-item, .toast-action { font: inherit; cursor: pointer; }
 .menu-item { color: inherit; }
+
+/* ---- Dialogs ---- */
+.modal {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.modal-wide { width: min(880px, calc(100vw - 32px)); }
+.modal::backdrop { background: rgba(10, 10, 20, 0.45); backdrop-filter: blur(2px); }
+.modal-head { display: flex; align-items: center; padding: 14px 12px 6px 20px; }
+.modal-head h2 { flex: 1; margin: 0; font-size: var(--fs-md); }
+.modal-body { padding: 8px 20px 20px; }
+.modal-body p { margin: 0; line-height: 1.5; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+/* Three or more choices (e.g. the conflict dialog): one full-width button per row, main choice last. */
+.modal-actions:has(> .btn:nth-child(3)) { flex-direction: column; align-items: stretch; }
+.modal-actions:has(> .btn:nth-child(3)) > .btn { width: 100%; }
+
+/* The page options of "Print / Save as PDF". */
+.pdf-options { display: flex; flex-direction: column; gap: 14px; font-size: var(--fs-sm); line-height: 1.5; }
+.pdf-options fieldset { display: flex; flex-wrap: wrap; gap: 6px 18px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pdf-options legend { width: 100%; margin-bottom: 4px; padding: 0; font-weight: var(--fw-bold); }
+.pdf-options label { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-size: inherit; cursor: pointer; }
+.pdf-options label:has(:disabled) { color: var(--text-muted); cursor: default; }
+.pdf-options input { width: auto; height: auto; margin: 0; accent-color: var(--accent); }
+.pdf-note { margin: 0; color: var(--text-muted); }
+.pdf-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.pdf-actions button {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.pdf-actions button[type='submit'] { border-color: var(--accent); background: var(--accent); color: var(--accent-contrast); font-weight: var(--fw-bold); }

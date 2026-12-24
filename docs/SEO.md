@@ -93,7 +93,10 @@ Each item ships and is measured on its own. Ordered by strength of evidence.
    in the bar. A file can be picked, dropped anywhere on the page, or pasted. The page's
    wording covers "MD viewer", ".md file viewer" and "Markdown reader". New guide:
    `/learn/how-to-open-md-file`. Opens are counted as `open` / `file`, `drop` or `paste`.
-3. **PDF:** page size, margins, page numbers and an optional contents list.
+3. **PDF (live since 2026-12-24):** "Print / Save as PDF" asks for A4 or Letter, the margins,
+   page numbers and a contents list, and remembers them (`client/src/pdf.js`). The browser
+   still makes the PDF, so page numbers need Chrome or Edge; the dialog and the page say so.
+   `/markdown-to-pdf-converter` states what sets it apart: free, no watermark, images included.
 4. **Converter pages:** a different example on each page, one plain how-to paragraph at the top,
    the "md" spellings, an honest "last updated" date, shorter titles. The Mermaid and LaTeX
    pages are retitled to what they do.

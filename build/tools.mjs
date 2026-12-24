@@ -59,6 +59,40 @@ We propose a searchable help centre, so customers can find answers without waiti
 [^1]: At an average handling cost of €20 per ticket.
 `;
 
+const TRIP = `# Trip report: Lisbon conference
+
+**Dates:** 12–14 May · **Author:** Sam Rivera
+
+## Summary
+
+Three days, fourteen talks and two workshops. The main points are below.
+
+## Costs
+
+| Item | Cost |
+| :--- | ---: |
+| Flights | €310 |
+| Hotel, 3 nights | €420 |
+| Ticket | €595 |
+| **Total** | **€1,325** |
+
+Average cost per day:
+
+$$
+\\frac{1325}{3} \\approx 442
+$$
+
+## Notes
+
+> [!TIP]
+> Book the workshops early: both sold out within a week.
+
+## Follow-up
+
+- [x] Share the slides with the team
+- [ ] Write up the workshop notes
+`;
+
 export const TOOLS = [
   {
     slug: 'markdown-to-word',
@@ -111,24 +145,25 @@ export const TOOLS = [
     slug: 'markdown-to-pdf-converter',
     name: 'Markdown to PDF',
     h1: 'Markdown to PDF converter',
-    title: 'Markdown to PDF Converter – Free, Online, No Sign-up | Hashlite',
-    description: 'Convert Markdown to PDF in your browser. Tables, code, math and Mermaid diagrams are rendered. Free, no sign-up, nothing to install.',
+    title: 'Markdown to PDF Converter – Free, No Watermark | Hashlite',
+    description: 'Convert Markdown to PDF for free, with no watermark. Choose A4 or Letter, margins, page numbers and a contents list. Tables, code, math and images are included.',
     action: 'pdf',
-    sample: `${REPORT}
-$$
-\\text{growth} = \\frac{q_2 - q_1}{q_1}
-$$
-`,
-    intro: 'Paste Markdown and click <strong>Save as PDF</strong>. The PDF is printed from the preview in a clean, light layout, with tables, highlighted code, math and diagrams as you see them.',
+    sample: TRIP,
+    intro: 'Paste Markdown, or open an .md file, and click <strong>Save as PDF</strong>. Choose the paper size (A4 or Letter) and the margins, add page numbers or a contents list, and save the PDF from your browser’s print dialog. It is free, with no watermark and no page limit. Tables, coloured code, math, diagrams and images are in the PDF as you see them in the preview.',
     steps: [
-      ['Paste or open your Markdown', 'Paste it into the editor, or open a .md file from the ⋯ menu.'],
-      ['Click Save as PDF', 'Your browser’s print dialog opens with just the document.'],
-      ['Choose Save as PDF', 'Pick “Save as PDF” as the destination. Turn off “Headers and footers” to remove the date and address.'],
+      ['Paste or open your Markdown', 'Paste it into the editor, or open an .md file from the ⋯ menu. The preview shows what the PDF will contain.'],
+      ['Click Save as PDF and set the page', 'Pick A4 or Letter and the margins, and tick page numbers or a contents list if you want them. Your choices are remembered.'],
+      ['Save the PDF', 'Your browser’s print dialog opens with just the document. Choose “Save as PDF” as the destination and save.'],
     ],
     faq: [
+      ['Is it really free? Is there a watermark?', 'It is free, with no sign-up, no watermark and no page limit. Your own browser makes the PDF, so your text is not uploaded.'],
+      ['Can I choose the paper size and the margins?', 'Yes. Save as PDF asks for A4 or Letter, and for narrow, normal or wide margins. Some browsers, such as Safari, take the paper size from their own print dialog instead.'],
+      ['How do I add page numbers?', 'Tick Page numbers in the page options. Each page gets its number and the total at the bottom, such as 2 / 8. This works in Chrome and Edge. In other browsers, turn on “Headers and footers” in the print dialog.'],
+      ['Can it add a table of contents?', 'Yes. Tick Contents list, and a list of the document’s headings is placed after the title. In a PDF saved from Chrome or Edge, each entry is a link to its heading.'],
+      ['Are images, diagrams and math included?', 'Yes. Images, Mermaid diagrams and math are printed in the PDF as they look in the preview.'],
+      ['How do I remove the date and web address at the edges of the page?', 'The browser adds those. Turn off “Headers and footers” in the print dialog.'],
       ['Are code blocks and tables split across pages?', 'Hashlite asks the browser to keep code blocks, table rows and diagrams together where it can.'],
       ['Can I convert many files at once?', 'This page converts one document at a time. For batch jobs, see the pandoc section in the Markdown to PDF guide.'],
-      ['Is it really free?', 'Yes, with no sign-up, watermark or page limit.'],
     ],
     related: ['markdown-to-word', 'markdown-to-html', 'latex-math-editor'],
     guides: [['/learn/markdown-to-pdf', 'How to convert Markdown to PDF'], ['/learn/ai-chat-to-document', 'How to turn an AI chat answer into a document']],

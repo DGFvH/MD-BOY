@@ -18,6 +18,7 @@ import { h, iconButton, toast, showMenu, debounce } from './ui.js';
 import { loadGuestDraft, saveGuestDraft } from './guest.js';
 import { THEMES, currentTheme, isDark, applyTheme, setTheme, onSystemThemeChange, themeMenuItems } from './theme.js';
 import { getPrefs, setPref } from './storage.js';
+import { askPdfOptions, pdfOptions, pageCss, withContents } from './pdf.js';
 import { count, countOnce } from './track.js';
 
 const MOD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl';
@@ -104,7 +105,7 @@ export function mountHomeEditor(root) {
   const actions = {
     copy: ['Copy for Word / Docs', () => run(copyFormatted)],
     docx: ['Download .docx', () => run(downloadDocx)],
-    pdf: ['Save as PDF', () => run(printDoc)],
+    pdf: ['Save as PDF', () => run(() => printDoc({ ask: true }))],
     html: ['Copy HTML', () => run(copyHtmlSource)],
     open: ['Open .md file', () => run(openFile)],
     copymd: ['Copy Markdown', () => run(async () => {
@@ -329,7 +330,7 @@ export function mountHomeEditor(root) {
       { label: 'Download Markdown (.md)', icon: 'download', onClick: () => exportMarkdown(title(), text()) },
       { label: 'Download HTML (.html)', icon: 'download', onClick: () => run(async () => exportHtml(title(), await standalone())) },
       { label: 'Download Word (.docx)', icon: 'download', onClick: () => run(downloadDocx) },
-      { label: 'Print / Save as PDF', icon: 'printer', onClick: () => run(printDoc) },
+      { label: 'Print / Save as PDF', icon: 'printer', onClick: () => run(() => printDoc({ ask: true })) },
       { label: 'Copy as formatted text', icon: 'copy', onClick: () => run(copyFormatted) },
       { label: 'Copy HTML source', icon: 'code', onClick: () => run(copyHtmlSource) },
       'separator',
@@ -348,14 +349,18 @@ export function mountHomeEditor(root) {
     preview.rerender();
   });
 
-  async function printDoc() {
-    printStandalone(buildStandaloneHtml(title(), await standalone()));
+  // The button and the menu ask for the page options first; Ctrl/⌘+P uses the last ones.
+  async function printDoc({ ask = false } = {}) {
+    const options = ask ? await askPdfOptions() : pdfOptions();
+    if (!options) return;
+    const body = await standalone();
+    printStandalone(buildStandaloneHtml(title(), options.contents ? withContents(body) : body, { pageCss: pageCss(options) }));
   }
   // Ctrl/⌘+P prints the document, not the page around it.
   addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'p') {
       e.preventDefault();
-      run(printDoc);
+      run(() => printDoc());
     }
   });
 

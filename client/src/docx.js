@@ -3,6 +3,7 @@
 // (preview.renderStandalone), so a Word file has what the preview shows.
 import { Document, Packer } from 'docx';
 import { htmlToContent } from 'docx/html';
+import { usesLetter } from './paper.js';
 
 export const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
@@ -77,8 +78,6 @@ const STYLES = {
   },
 };
 
-// Letter paper where it is the standard; A4 everywhere else.
-const usesLetter = (locale = '') => /-(US|CA|MX|PH|CL|CO|VE|PR)\b/i.test(locale);
 const PAGE = {
   a4: { width: 11906, height: 16838 },
   letter: { width: 12240, height: 15840 },

@@ -11,7 +11,7 @@ Hashlite is a simple, capable **online Markdown editor**. Write in the browser, 
 **Without an account** (the editor on the home page)
 - Opens straight into the editor, full screen: write or paste Markdown and see it formatted
 - Toolbar, shortcuts, split view, math, diagrams and colour themes, the same as the app
-- Open `.md` files; download `.md`, `.html` or a real Word `.docx` file; print or save as PDF; **copy as formatted text** for Google Docs, Word or email
+- Open `.md` files; download `.md`, `.html` or a real Word `.docx` file; print or save as PDF (A4 or Letter, margins, page numbers, a contents list); **copy as formatted text** for Google Docs, Word or email
 - The text is kept in the browser; **Save** moves it into an account
 - `https://hashlite.io/#text=<URL-encoded Markdown>` opens that text in the editor
 - Free tool pages built on the same editor (`/tools`): Markdown to Word, Google Docs, PDF and HTML, a Markdown viewer, CSV to Markdown table, a table generator, and Mermaid, LaTeX math and README editors
@@ -153,6 +153,7 @@ client/                 Vite frontend (vanilla JS, no framework)
   src/render/           block re-rendering, Mermaid, front matter, callouts
   src/export.js         downloads: Markdown, HTML, Word, print to PDF, copy as formatted text
   src/docx.js           the Word (.docx) file, built in the browser; loaded on first use
+  src/pdf.js            page options for "Print / Save as PDF": paper, margins, page numbers, contents list
   src/zip.js            "download all" as a zip, built in the browser
   src/home-editor.js    the editor on the home page (src/guest.js keeps its text)
   src/consent.js        the one-time storage notice

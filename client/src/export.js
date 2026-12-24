@@ -24,13 +24,14 @@ export function exportMarkdown(title, content) {
 /**
  * A self-contained page: no external CSS, fonts or scripts. Expects the body from
  * preview.renderStandalone() (math as MathML, light-theme diagrams), so it is always light.
+ * `pageCss` is the @page rule of a page that is made to be printed (see pdf.js).
  */
 /** Whether downloaded HTML ends with a small "Written with Hashlite" line (on unless switched off). */
 export const exportCredit = () => getPrefs().exportCredit !== false;
 
 const CREDIT = '<p class="hl-credit" style="max-width:860px;margin:0 auto;padding:0 24px 32px;font:12px system-ui,sans-serif;color:#6b6b78">Written with <a href="https://hashlite.io" style="color:inherit">Hashlite</a>, a free online Markdown editor.</p>';
 
-export function buildStandaloneHtml(title, bodyHtml, { credit = false } = {}) {
+export function buildStandaloneHtml(title, bodyHtml, { credit = false, pageCss = '' } = {}) {
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -45,6 +46,7 @@ ${markdownCss}
 .markdown-body .katex-html { display: none; } /* HTML math needs KaTeX's CSS; show the MathML copy */
 .markdown-body .katex-display { display: block; text-align: center; }
 .markdown-body math { font-size: 1.1em; }
+${pageCss ? `${pageCss}\n@media print { main.markdown-body { max-width: none !important; padding: 0 !important; } }` : ''}
 </style>
 </head>
 <body>
