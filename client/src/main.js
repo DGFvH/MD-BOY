@@ -9,7 +9,7 @@ import { stripFrontMatter } from './render/front-matter.js';
 import { renderDiagrams } from './render/mermaid.js';
 import { createSidebar } from './sidebar.js';
 import { saveDraft, loadDraft, clearDraft, clearAllDrafts, draftIds, getPrefs, setPref } from './storage.js';
-import { exportMarkdown, exportHtml, pickMarkdownFiles, readMarkdownFiles, titleFromMarkdown, copyRichText } from './export.js';
+import { exportMarkdown, exportHtml, exportDocx, pickMarkdownFiles, readMarkdownFiles, titleFromMarkdown, copyRichText } from './export.js';
 import {
   h, icons, iconButton, toast, modal, promptDialog, confirmDialog, choiceDialog, showMenu, debounce, timeAgo,
 } from './ui.js';
@@ -1279,6 +1279,24 @@ function createApp() {
     }
   }
 
+  // A real Word file. One at a time: a second click while it is being made would download it twice.
+  let makingDocx = false;
+  async function downloadDocx() {
+    if (makingDocx) return;
+    makingDocx = true;
+    const { title, content } = doc;
+    const busy = toast('Making the Word file…', { timeout: 60000 });
+    try {
+      const message = await exportDocx(cleanTitle(title), (options) => preview.renderStandalone(content, options));
+      toast(message, { timeout: message.length > 30 ? 9000 : 3500 });
+    } catch (err) {
+      toast(err.message, { type: 'error' });
+    } finally {
+      busy();
+      makingDocx = false;
+    }
+  }
+
   // For pasting into Word, Google Docs or an email.
   async function copyFormatted() {
     const { content } = doc;
@@ -1498,6 +1516,7 @@ function createApp() {
       items.push(
         { label: 'Download Markdown (.md)', icon: 'download', onClick: () => exportMarkdown(cleanTitle(doc.title), doc.content) },
         { label: 'Download HTML (.html)', icon: 'download', onClick: downloadHtml },
+        { label: 'Download Word (.docx)', icon: 'download', onClick: downloadDocx },
         { label: 'Print / Save as PDF', icon: 'printer', onClick: printDoc },
         { label: 'Copy as formatted text', icon: 'copy', onClick: copyFormatted },
         'separator',

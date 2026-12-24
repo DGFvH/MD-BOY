@@ -1,4 +1,4 @@
-// Import and export: Markdown files, standalone HTML and print-to-PDF.
+// Import and export: Markdown files, standalone HTML, Word files and print-to-PDF.
 import markdownCss from './markdown.css?raw';
 import { APP_NAME } from './brand.js';
 import { downloadFile, escapeHtml, h } from './ui.js';
@@ -60,6 +60,28 @@ ${credit ? CREDIT : ''}
 export function exportHtml(title, bodyHtml) {
   downloadFile(`${safeFileName(title)}.html`, buildStandaloneHtml(title, bodyHtml, { credit: exportCredit() }), 'text/html;charset=utf-8');
   count('export', 'html');
+}
+
+/**
+ * Downloads a document as a Word file. `render` is the preview's renderStandalone for the
+ * document. The converter is loaded on first use. Resolves to a sentence that says what was
+ * done, for a toast.
+ */
+export async function exportDocx(title, render) {
+  let converter;
+  try {
+    converter = await import('./docx.js');
+  } catch {
+    throw new Error('The Word converter could not be loaded. Check your connection and try again.');
+  }
+  const html = await render({ plainDiagrams: !(await converter.picturesHtmlLabels()) });
+  const { blob, notes } = await converter.buildDocx({ title, html });
+  downloadFile(`${safeFileName(title)}.docx`, blob, converter.DOCX_TYPE);
+  count('export', 'docx');
+  const left = [];
+  if (notes.linked) left.push(`${notes.linked === 1 ? 'One image' : `${notes.linked} images`} could not be copied into the file, so it links to ${notes.linked === 1 ? 'it' : 'them'}.`);
+  if (notes.diagrams) left.push(`${notes.diagrams === 1 ? 'One diagram' : `${notes.diagrams} diagrams`} could not be included; Print / Save as PDF keeps diagrams.`);
+  return ['Word file downloaded.', ...left].join(' ');
 }
 
 const MD_EXT = /\.(md|markdown|mdown|mkd|txt)$/i;

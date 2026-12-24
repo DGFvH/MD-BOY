@@ -26,25 +26,60 @@ growth = (this_quarter - last_quarter) / last_quarter
 \`\`\`
 `;
 
+const PROPOSAL = `# Project proposal: customer help centre
+
+**Prepared by:** Dana Lee
+
+## Summary
+
+We propose a searchable help centre, so customers can find answers without waiting for support. It should cut repeat tickets by a third within six months.
+
+## Scope
+
+1. Move the 40 most-read articles to the new site
+2. Add search and a feedback button to every article
+3. Train the support team to keep articles current
+
+## Budget
+
+| Item | Cost | When |
+| :--- | ---: | :--- |
+| Platform licence | €2,400 | Yearly |
+| Migration | €3,000 | Once |
+| Training | €600 | Once |
+
+> The help centre pays for itself once it prevents about 25 tickets a month.[^1]
+
+## Next steps
+
+- [x] Agree on the scope
+- [ ] Choose a platform
+- [ ] Plan the migration
+
+[^1]: At an average handling cost of €20 per ticket.
+`;
+
 export const TOOLS = [
   {
     slug: 'markdown-to-word',
     name: 'Markdown to Word',
     h1: 'Markdown to Word converter',
-    title: 'Markdown to Word Converter – Free, Online, No Sign-up | Hashlite',
-    description: 'Convert Markdown to Word for free. Paste Markdown, check the preview, and copy it into Word with headings, lists, tables and code intact. No sign-up.',
-    action: 'copy',
-    sample: REPORT,
-    intro: 'Paste Markdown on the left and it appears formatted on the right. Click <strong>Copy for Word / Docs</strong>, then paste into Microsoft Word: headings, bold and italic, lists, tables, links and code blocks keep their formatting.',
+    title: 'Markdown to Word (.docx) Converter – Free | Hashlite',
+    description: 'Convert Markdown to a Word .docx file, free and in your browser. Headings, tables, code, footnotes and math become real Word formatting. No sign-up.',
+    action: 'docx',
+    sample: PROPOSAL,
+    intro: 'Paste Markdown on the left, check the preview on the right, and click <strong>Download .docx</strong>. You get a real Word file: headings use Word’s heading styles, tables are Word tables, footnotes are Word footnotes and math becomes Word equations. The file is made in your browser, so your text is not uploaded. To convert an .md file to .docx, open it from the ⋯ menu first.',
     steps: [
-      ['Paste your Markdown', 'Paste it into the editor above, or open a .md file from the ⋯ menu. The preview shows what Word will get.'],
-      ['Click Copy for Word / Docs', 'The formatted document goes to your clipboard, with the Markdown as a plain-text fallback.'],
-      ['Paste into Word', 'Press Ctrl+V (⌘V on a Mac) in Word. Headings become Word headings, so the navigation pane and table of contents work.'],
+      ['Paste your Markdown', 'Paste it into the editor above, or open an .md file from the ⋯ menu. The preview shows what the Word file will contain.'],
+      ['Click Download .docx', 'The Word file is made in your browser and saved to your downloads folder, named after the document’s first heading.'],
+      ['Open it in Word', 'Headings are real Word headings, so the navigation pane and an automatic table of contents work. Change fonts and colours with Word’s styles.'],
     ],
     faq: [
+      ['Do I get a real .docx file?', 'Yes. Download .docx makes a Word file, not a web page with another name. It opens in Word and in other apps that read .docx files.'],
       ['Do headings become real Word headings?', 'Yes. # and ## become Heading 1 and Heading 2 in Word, so you can build a table of contents from them.'],
-      ['Do tables survive?', 'Yes. Markdown tables paste as Word tables, including column alignment.'],
-      ['Can I get a .docx file?', 'Paste into a new Word document and save it as .docx. For a file without Word, download HTML or save as PDF from the ⋯ menu.'],
+      ['What happens to tables, code and math?', 'Tables become Word tables with their column alignment. Code blocks keep a fixed-width font and their colours. Math between $ signs becomes Word equations you can edit, footnotes become Word footnotes and task lists become checkboxes.'],
+      ['What about images and diagrams?', 'Images are placed in the file when the site they are on allows copying; otherwise the file has a link to the image. Mermaid diagrams are placed in the file as pictures.'],
+      ['Can I paste into Word instead?', 'Yes. Choose Copy as formatted text in the ⋯ menu, then paste into an open Word document. Headings, lists, tables and links keep their formatting.'],
       ['Is my text uploaded?', 'No. Converting happens in your browser. Nothing is sent anywhere unless you choose Save to keep it in an account.'],
     ],
     related: ['markdown-to-google-docs', 'markdown-to-pdf-converter', 'markdown-to-html'],

@@ -12,7 +12,7 @@ import { undo } from '@codemirror/commands';
 import { createEditor, commands } from './editor.js';
 import { createPreview, documentStats } from './preview.js';
 import {
-  exportMarkdown, exportHtml, buildStandaloneHtml, pickMarkdownFiles, readMarkdownFiles, titleFromMarkdown, copyRichText, printStandalone, exportCredit,
+  exportMarkdown, exportHtml, exportDocx, buildStandaloneHtml, pickMarkdownFiles, readMarkdownFiles, titleFromMarkdown, copyRichText, printStandalone, exportCredit,
 } from './export.js';
 import { h, iconButton, toast, showMenu, debounce } from './ui.js';
 import { loadGuestDraft, saveGuestDraft } from './guest.js';
@@ -49,7 +49,7 @@ function signedIn() {
  * attributes, so each tool page can tune it in its HTML:
  *   data-page     keeps this page's text separately (tool pages); none on the home page
  *   data-view     the first view: edit, split or preview
- *   data-action   a highlighted button for the page's main job: copy, pdf, html or open
+ *   data-action   a highlighted button for the page's main job: copy, docx, pdf, html or open
  * Returns { editor, setText }.
  */
 export function mountHomeEditor(root) {
@@ -95,6 +95,7 @@ export function mountHomeEditor(root) {
   }, signedIn() ? 'Save to my documents' : 'Save');
   const actions = {
     copy: ['Copy for Word / Docs', () => run(copyFormatted)],
+    docx: ['Download .docx', () => run(downloadDocx)],
     pdf: ['Save as PDF', () => run(printDoc)],
     html: ['Copy HTML', () => run(copyHtmlSource)],
     open: ['Open .md file', () => run(openFile)],
@@ -220,8 +221,8 @@ export function mountHomeEditor(root) {
     toast(message, { timeout: 8000, action: { label: 'Undo', onClick: () => editor.run(undo) } });
   }
 
-  async function standalone() {
-    return preview.renderStandalone(text());
+  async function standalone(options) {
+    return preview.renderStandalone(text(), options);
   }
 
   async function run(action) {
@@ -240,6 +241,21 @@ export function mountHomeEditor(root) {
   async function copyFormatted() {
     await copyRichText(await standalone(), text());
     toast('Copied. Paste it into Word, Google Docs or an email.');
+  }
+
+  // One at a time: a second click while the file is being made would download it twice.
+  let makingDocx = false;
+  async function downloadDocx() {
+    if (makingDocx) return;
+    makingDocx = true;
+    const busy = toast('Making the Word file…', { timeout: 60000 });
+    try {
+      const message = await exportDocx(title(), standalone);
+      toast(message, { timeout: message.length > 30 ? 9000 : 3500 });
+    } finally {
+      busy();
+      makingDocx = false;
+    }
   }
 
   async function copyHtmlSource() {
@@ -269,6 +285,7 @@ export function mountHomeEditor(root) {
       'separator',
       { label: 'Download Markdown (.md)', icon: 'download', onClick: () => exportMarkdown(title(), text()) },
       { label: 'Download HTML (.html)', icon: 'download', onClick: () => run(async () => exportHtml(title(), await standalone())) },
+      { label: 'Download Word (.docx)', icon: 'download', onClick: () => run(downloadDocx) },
       { label: 'Print / Save as PDF', icon: 'printer', onClick: () => run(printDoc) },
       { label: 'Copy as formatted text', icon: 'copy', onClick: () => run(copyFormatted) },
       { label: 'Copy HTML source', icon: 'code', onClick: () => run(copyHtmlSource) },

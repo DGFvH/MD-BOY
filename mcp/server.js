@@ -46,7 +46,7 @@ export function registerPublicTools(server) {
     title: 'Open in Hashlite',
     description:
       'Creates a link that opens Markdown in the Hashlite editor (hashlite.io), with a live preview. From there the user can '
-      + 'edit it, save it as PDF, download HTML or .md, or copy it as formatted text into Word, Google Docs or an email. '
+      + 'edit it, save it as PDF, download a Word (.docx), HTML or .md file, or copy it as formatted text into Google Docs or an email. '
       + 'Use it when the user asks to open, edit, export, print or convert a Markdown document, or wants a document as a file. '
       + 'Supports GitHub-flavoured Markdown, tables, task lists, KaTeX math ($...$) and Mermaid diagrams. '
       + 'No account needed; the text is not uploaded (it is carried in the link). Documents up to about 20 KB of text.',
@@ -69,7 +69,7 @@ export function registerPublicTools(server) {
     }
     const name = title ? `“${title}”` : 'the document';
     return {
-      content: [text(`Open ${name} in Hashlite: ${url}\n\nIt opens in the editor with a live preview. From the ⋯ menu the user can save it as PDF, download HTML or .md, or copy it as formatted text for Word or Google Docs.`)],
+      content: [text(`Open ${name} in Hashlite: ${url}\n\nIt opens in the editor with a live preview. From the ⋯ menu the user can save it as PDF, download a Word (.docx), HTML or .md file, or copy it as formatted text for Google Docs.`)],
       structuredContent: { url },
     };
   });

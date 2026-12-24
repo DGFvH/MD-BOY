@@ -179,14 +179,17 @@ export function renderMarkdown(src) {
 
 const EMPTY = { html: '<p class="preview-empty">Nothing to preview yet.</p>', line: 0, key: 'empty' };
 
-/** Sanitized, self-contained HTML for "Download HTML": light diagrams inlined, math as MathML. */
-export async function renderStandalone(src) {
+/**
+ * Sanitized, self-contained HTML for "Download HTML": light diagrams inlined, math as MathML.
+ * `plainDiagrams` draws diagram labels as SVG text, for exports that turn diagrams into pictures.
+ */
+export async function renderStandalone(src, { plainDiagrams = false } = {}) {
   standaloneMd ??= createMarkdown({ standalone: true });
   const box = document.createElement('div');
   box.append(...renderNodes(standaloneMd, src));
   for (const input of box.querySelectorAll('input.task-list-item-checkbox')) input.setAttribute('disabled', '');
   for (const li of box.querySelectorAll('.task-list-item.enabled')) li.classList.remove('enabled');
-  await renderDiagrams(box, 'default');
+  await renderDiagrams(box, plainDiagrams ? 'default+plain' : 'default');
   return box.innerHTML;
 }
 

@@ -1,18 +1,18 @@
 {
   "/": {
-    "hash": "b03ac0b41c331e9f",
+    "hash": "e1ebe63d122387f9",
     "date": "2026-12-24"
   },
   "/tools": {
-    "hash": "87e359c6894f1b36",
-    "date": "2026-09-26"
+    "hash": "128703f987d3a9b9",
+    "date": "2026-12-24"
   },
   "/connect": {
-    "hash": "dd99764121762264",
-    "date": "2026-09-26"
+    "hash": "45eb11ad0bf10731",
+    "date": "2026-12-24"
   },
   "/markdown-to-word": {
-    "hash": "6b61f0f4452cfde6",
+    "hash": "6e17cb7ae0be919b",
     "date": "2026-12-24"
   },
   "/markdown-to-google-docs": {
@@ -60,7 +60,7 @@
     "date": "2026-12-24"
   },
   "/learn/ai-chat-to-document": {
-    "hash": "fc726cece49157fc",
+    "hash": "5a48604aad5bd96e",
     "date": "2026-12-24"
   },
   "/learn/markdown-to-pdf": {
@@ -76,11 +76,11 @@
     "date": "2026-12-24"
   },
   "/learn/markdown-vs-rich-text": {
-    "hash": "458681805e4fcaba",
+    "hash": "05e250865e7cfeb2",
     "date": "2026-12-24"
   },
   "/privacy": {
-    "hash": "089c7f99bb3c1c7f",
+    "hash": "fe804d0427e102f5",
     "date": "2026-12-24"
   },
   "/acceptable-use": {

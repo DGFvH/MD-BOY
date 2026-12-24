@@ -40,13 +40,15 @@ async function draw(mermaid, theme, src) {
   let result = results.get(key);
   if (result) return result;
   if (theme !== initializedTheme) {
+    const [name, plain] = theme.split('+');
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: 'strict',
-      theme,
+      theme: name,
       fontFamily: 'inherit',
       layout: 'dagre', // Mermaid defaults to ELK, a 1.4 MB download
       suppressErrorRendering: true, // otherwise error diagrams pile up in <body>
+      ...(plain ? { htmlLabels: false, flowchart: { htmlLabels: false } } : {}),
     });
     initializedTheme = theme;
   }
@@ -110,7 +112,9 @@ async function renderPending(container) {
 }
 
 /**
- * Draws the diagrams in container with a Mermaid theme ('default' or 'dark').
+ * Draws the diagrams in container with a Mermaid theme ('default' or 'dark'). With '+plain'
+ * after the name, labels are SVG text instead of HTML: such a drawing can be turned into a
+ * picture in every browser (Safari refuses to for a drawing with HTML in it).
  * Cached drawings are applied at once; the returned promise (which never rejects)
  * resolves when all diagrams are done.
  */

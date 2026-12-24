@@ -9,14 +9,14 @@ text in many places.
 ## What to say in one line
 
 > Hashlite: a free Markdown editor that opens straight into the editor. No sign-up. Paste
-> Markdown (for example from an AI chat), then save it as PDF or HTML, or copy it into Word or
+> Markdown (for example from an AI chat), then save it as PDF, Word or HTML, or copy it into
 > Google Docs.
 
 ## Worth doing
 
 | What | Effort | Notes |
 | --- | --- | --- |
-| **GitHub repository "About"** | 2 minutes | Website `https://hashlite.io`; description: `Hashlite: a free online Markdown editor with live preview. Save as PDF or HTML, or copy into Word and Google Docs.` |
+| **GitHub repository "About"** | 2 minutes | Website `https://hashlite.io`; description: `Hashlite: a free online Markdown editor with live preview. Save as PDF, Word or HTML, or copy into Google Docs.` |
 | **AlternativeTo** | 10 minutes | Text below. People look there for alternatives to StackEdit, Dillinger and HackMD |
 | **MCP registry** | Once | Publishing the connector there feeds the other MCP directories |
 | **`/connect`: one-click install link** | Small | For assistants that support adding a connector by link |
@@ -39,8 +39,8 @@ text in many places.
 - **Description:**
   > Hashlite is a free Markdown editor that runs in the browser and opens straight into the
   > editor. Write or paste Markdown and see it formatted instantly, with tables, task lists,
-  > code, math and diagrams. Export to PDF or HTML, or copy it as formatted text for Word and
-  > Google Docs. Nothing leaves your browser unless you save to a free account, which adds
+  > code, math and diagrams. Export to PDF, Word (.docx) or HTML, or copy it as formatted text
+  > for Google Docs. Nothing leaves your browser unless you save to a free account, which adds
   > folders, search, version history and share links. No ads.
 - **Licence and price:** free; proprietary.
 - **Platform:** online / web-based.
@@ -60,7 +60,7 @@ Best on a weekday morning, US Eastern time. Answer every comment.
 
 > I kept pasting Markdown from AI chats and READMEs into editors that wanted an account first,
 > so I built Hashlite. The home page is the editor: paste or type, see the preview, and export
-> to PDF or HTML, or copy it as formatted text into Word or Google Docs. Tables, task lists,
+> to PDF, Word (.docx) or HTML, or copy it as formatted text into Google Docs. Tables, task lists,
 > KaTeX math and Mermaid diagrams work. Nothing leaves your browser unless you choose to save
 > to an account (then you get folders, search, version history and share links).
 >

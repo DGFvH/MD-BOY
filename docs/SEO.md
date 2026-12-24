@@ -79,11 +79,15 @@ want, then seek mentions. Search traffic builds over months, not weeks.
 - **Titles:** eleven are longer than 60 characters. They are shortened when those pages are
   rewritten in step 4, so each title changes only once.
 
-### Step 4. Build what searchers want (next)
+### Step 4. Build what searchers want (in progress)
 
 Each item ships and is measured on its own. Ordered by strength of evidence.
 
-1. **Word:** a real `.docx` download on `/markdown-to-word` and in the export menu.
+1. **Word (live since 2026-12-24):** a real `.docx` download on `/markdown-to-word` and in the
+   export menus, made in the browser by `client/src/docx.js`. Headings use Word's heading
+   styles; tables, footnotes, task lists and math are Word's own; diagrams and images are
+   placed as pictures. An image on a site that does not allow copying stays a link, and the
+   page says so. Each download adds one to the `export` / `docx` total.
 2. **Viewer:** `/markdown-viewer` opens in reading layout with a visible "Open or drop an .md
    file" box, and covers "MD viewer", ".md file viewer" and "Markdown reader". One new guide:
    how to open an .md file.
