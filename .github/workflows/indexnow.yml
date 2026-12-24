@@ -1,25 +1,52 @@
-# Tells search engines that support IndexNow (Bing, Yandex, Seznam, Naver…) about every page
-# in the sitemap after a production deploy, so new and changed pages are crawled quickly.
+# After a production deploy, tells the search engines that support IndexNow (Bing, Yandex,
+# Seznam, Naver…) which pages changed, so they are crawled again soon. Only pages whose
+# content changed since the previous production deploy are submitted (build/lastmod.json
+# records that); a deploy that changes no page submits nothing. Google does not use IndexNow.
 # The key file is client/public/ad436353fe883c0341beda944d922d98.txt; the key is public by design.
 name: IndexNow
 
 on:
   deployment_status:
   workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every page, not only the changed ones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: read
 
 jobs:
   ping:
     if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     steps:
-      - name: Submit the sitemap's pages
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+      - name: Submit the pages that changed since the previous production deploy
         env:
-          SITE: https://hashlite.io
-          KEY: ad436353fe883c0341beda944d922d98
+          GH_TOKEN: ${{ github.token }}
+          SUBMIT_ALL: ${{ inputs.all }}
         run: |
-          urls=$(curl -fsSL "$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's#</loc>##' | jq -R . | jq -sc .)
-          echo "Submitting: $urls"
-          curl -fsS -X POST https://api.indexnow.org/indexnow \
-            -H 'Content-Type: application/json; charset=utf-8' \
-            -d "{\"host\":\"hashlite.io\",\"key\":\"$KEY\",\"keyLocation\":\"$SITE/$KEY.txt\",\"urlList\":$urls}" \
-            -w 'HTTP %{http_code}\n'
+          current=$(git rev-parse HEAD)
+          previous=""
+          if [ "$SUBMIT_ALL" != "true" ]; then
+            # Production deployments, newest first: take the first successful one before this commit's.
+            seen=""
+            while IFS=: read -r id sha; do
+              if [ "$sha" = "$current" ]; then seen=1; continue; fi
+              [ -n "$seen" ] || continue
+              ok=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=30" --jq 'any(.[]; .state == "success")')
+              if [ "$ok" = "true" ]; then previous="$sha"; break; fi
+            done < <(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=Production&per_page=30" --jq '.[] | "\(.id):\(.sha)"')
+          fi
+          if [ -n "$previous" ]; then
+            echo "Previous production deploy: $previous"
+            node build/indexnow.mjs --since "$previous"
+          else
+            node build/indexnow.mjs --all
+          fi

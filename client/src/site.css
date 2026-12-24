@@ -54,7 +54,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 .site-nav .nav-cta { background: var(--accent); color: var(--accent-contrast); font-weight: var(--fw-bold); }
 .site-nav .nav-cta:hover { background: var(--accent); filter: brightness(1.08); }
 @media (max-width: 479px) { .site-nav a { padding: 0 10px; } }
-@media (max-width: 339px) { .site-nav .hide-xs { display: none; } }
+@media (max-width: 419px) { .site-nav .hide-xs { display: none; } }
 
 /* ---- Buttons ------------------------------------------------------------ */
 .btn {

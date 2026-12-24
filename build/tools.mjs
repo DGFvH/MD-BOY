@@ -48,6 +48,7 @@ export const TOOLS = [
       ['Is my text uploaded?', 'No. Converting happens in your browser. Nothing is sent anywhere unless you choose Save to keep it in an account.'],
     ],
     related: ['markdown-to-google-docs', 'markdown-to-pdf-converter', 'markdown-to-html'],
+    guides: [['/learn/ai-chat-to-document', 'How to turn an AI chat answer into a document'], ['/learn/markdown-vs-rich-text', 'Markdown vs rich text']],
   },
   {
     slug: 'markdown-to-google-docs',
@@ -69,6 +70,7 @@ export const TOOLS = [
       ['Do I need an account?', 'No. Everything on this page works without signing up.'],
     ],
     related: ['markdown-to-word', 'markdown-to-pdf-converter', 'markdown-viewer'],
+    guides: [['/learn/ai-chat-to-document', 'How to turn an AI chat answer into a document'], ['/learn/markdown-vs-rich-text', 'Markdown vs rich text']],
   },
   {
     slug: 'markdown-to-pdf-converter',
@@ -94,7 +96,7 @@ $$
       ['Is it really free?', 'Yes, with no sign-up, watermark or page limit.'],
     ],
     related: ['markdown-to-word', 'markdown-to-html', 'latex-math-editor'],
-    guide: '/learn/markdown-to-pdf',
+    guides: [['/learn/markdown-to-pdf', 'How to convert Markdown to PDF'], ['/learn/ai-chat-to-document', 'How to turn an AI chat answer into a document']],
   },
   {
     slug: 'markdown-to-html',
@@ -131,6 +133,7 @@ npm install my-package
       ['Does the copied HTML include styles?', 'Copy HTML gives the document’s HTML without a stylesheet. Download HTML includes the styles in the file.'],
     ],
     related: ['markdown-to-pdf-converter', 'markdown-viewer', 'readme-editor'],
+    guides: [['/guide', 'Markdown cheat sheet']],
   },
   {
     slug: 'markdown-viewer',
@@ -166,6 +169,7 @@ Switch to the editor with the pencil button to make changes.
       ['Are images in the file shown?', 'Images with a full web address (https://…) are shown. Images stored next to the file on your computer can’t be reached from a web page.'],
     ],
     related: ['readme-editor', 'markdown-to-pdf-converter', 'markdown-to-html'],
+    guides: [['/learn/ai-chat-to-document', 'How to turn an AI chat answer into a document'], ['/guide', 'Markdown cheat sheet']],
   },
   {
     slug: 'csv-to-markdown-table',
@@ -194,7 +198,7 @@ Switch to the editor with the pencil button to make changes.
       ['Can Markdown tables merge cells?', 'No. Standard Markdown tables have no merged cells. See the Markdown tables guide for workarounds.'],
     ],
     related: ['markdown-table-generator', 'markdown-to-word', 'markdown-to-html'],
-    guide: '/learn/markdown-tables',
+    guides: [['/learn/markdown-tables', 'Markdown tables: syntax, alignment and escaping']],
   },
   {
     slug: 'markdown-table-generator',
@@ -221,7 +225,7 @@ Switch to the editor with the pencil button to make changes.
       ['Where do Markdown tables work?', 'On GitHub, GitLab, in most documentation tools and note apps, and in Hashlite.'],
     ],
     related: ['csv-to-markdown-table', 'readme-editor', 'markdown-to-word'],
-    guide: '/learn/markdown-tables',
+    guides: [['/learn/markdown-tables', 'Markdown tables: syntax, alignment and escaping']],
   },
   {
     slug: 'mermaid-editor',
@@ -259,7 +263,7 @@ sequenceDiagram
       ['Does it work in dark mode?', 'Yes. Diagrams follow the colour theme, and printing always uses a light version.'],
     ],
     related: ['latex-math-editor', 'markdown-to-pdf-converter', 'readme-editor'],
-    guide: '/learn/markdown-math-and-diagrams',
+    guides: [['/learn/markdown-math-and-diagrams', 'Math and diagrams in Markdown']],
   },
   {
     slug: 'latex-math-editor',
@@ -297,7 +301,7 @@ $$
       ['Does the math work in exports?', 'Yes. PDF shows it as typeset, and HTML downloads include it as MathML, which browsers display without extra files.'],
     ],
     related: ['mermaid-editor', 'markdown-to-pdf-converter', 'markdown-to-html'],
-    guide: '/learn/markdown-math-and-diagrams',
+    guides: [['/learn/markdown-math-and-diagrams', 'Math and diagrams in Markdown']],
   },
   {
     slug: 'readme-editor',
@@ -347,6 +351,7 @@ MIT
       ['What should a README contain?', 'What the project is, how to install it, how to use it, and how to contribute. Keep the first screen short.'],
     ],
     related: ['markdown-table-generator', 'markdown-viewer', 'mermaid-editor'],
+    guides: [['/guide', 'Markdown cheat sheet'], ['/learn/markdown-tables', 'Markdown tables: syntax, alignment and escaping']],
   },
 ];
 

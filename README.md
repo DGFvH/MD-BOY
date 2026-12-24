@@ -2,6 +2,8 @@
 
 **Write Markdown. See it live. Keep it safe.**
 
+**[hashlite.io](https://hashlite.io)**
+
 Hashlite is a simple, capable **online Markdown editor**. Write in the browser, see a live preview, and have everything saved to your account. It is a static website backed by **Supabase** (accounts, database and file storage).
 
 ## Features
@@ -117,12 +119,17 @@ They route `/app/*` and `/s/*` to their pages and set security headers. The Cont
 | `/s/<token>` | A shared, read-only document (not indexed). On Vercel, `middleware.js` answers 404 for a link that does not work |
 | `/robots.txt`, `/sitemap.xml`, `/llms.txt` | Generated at build time from `build/site.mjs` |
 
-See [docs/SEO.md](docs/SEO.md) for the SEO/GEO plan and [docs/LAUNCH.md](docs/LAUNCH.md) for the launch kit.
+- **Sitemap dates:** each page's date in the sitemap is the day its content last changed. After editing a public page, run `npm run gen:lastmod` and commit `build/lastmod.json`; `npm run test:site` fails while that file is out of date.
+- **IndexNow:** after a production deploy, `.github/workflows/indexnow.yml` tells Bing and a few other search engines which pages changed.
+
+See [docs/SEO.md](docs/SEO.md) for the SEO/GEO plan and [docs/LAUNCH.md](docs/LAUNCH.md) for listings and launch texts.
 
 ## Tests
 
 ```bash
 npm run test:e2e   # builds, serves dist/ and drives the app in Chromium against Supabase
+npm run test:site  # no browser: sitemap dates, structured data, internal links
+npm run test:mcp   # the connectors
 ```
 
 - **Test accounts:** the tests use three confirmed test accounts, so no email is sent. Their password and addresses go in `.env.test.local` (`E2E_PASSWORD=…`, `E2E_USERS=` the three addresses, comma-separated), and each test empties the account first.
@@ -148,6 +155,9 @@ client/                 Vite frontend (vanilla JS, no framework)
   src/consent.js        the one-time storage notice
   src/track.js          anonymous daily totals (no cookies); see docs/SEO.md, "How to measure"
 build/site.mjs          public page list, PUBLIC_URL, robots/sitemap/llms.txt
+build/tools.mjs         the tool pages' content; build/gen-pages.mjs writes the pages from it
+build/lastmod.mjs       keeps build/lastmod.json: the day each public page last changed
+build/indexnow.mjs      submits changed pages to IndexNow (run by the GitHub workflow)
 supabase/migrations/    database schema, RLS policies, functions, storage bucket
 supabase/templates/     styled Auth emails to paste into the dashboard
 middleware.js           Vercel: answers 404 for share links that do not work

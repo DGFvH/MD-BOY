@@ -1,132 +1,203 @@
 # SEO and GEO plan
 
-How Hashlite gets found by search engines (SEO) and cited by AI answer engines such as
-ChatGPT, Perplexity, Claude and Google AI Overviews (GEO).
+How Hashlite gets found by search engines (SEO) and named by AI assistants (GEO). This plan
+replaces the launch-day plan. It rests on what was measured on 2026-12-12, eleven weeks after
+launch: production data (totals only), the server logs, a crawl of the live site, live search
+results for the main queries, and published research on what does and does not work.
 
-## Goals
+## What the evidence said (2026-12-12)
 
-1. Rank for "online Markdown editor" style queries. The home page *is* the editor, so a
-   visitor can start typing or pasting at once, with no sign-up.
-2. Rank for Markdown syntax queries ("Markdown cheat sheet", "Markdown table") with `/guide`,
-   and turn some of that traffic into users.
-3. Be the tool AI assistants name, with correct facts, when someone asks for a free Markdown
-   editor with live preview, math or diagrams, and above all when someone asks what to do with
-   the Markdown an AI assistant just wrote (view it, fix it, turn it into a PDF or a Word/Docs
-   document).
+| # | Finding | Confidence |
+| --- | --- | --- |
+| 1 | **No real traction yet.** A few dozen sign-ups, of which a handful looked genuine. | High |
+| 2 | **Link spam used the share links.** Most accounts with documents posted pages of gambling links, by hand, a few a day. | High |
+| 3 | **Reputation was clean**, but hosts may suspend a project for user spam, and a search engine can penalise a whole site for it. | High |
+| 4 | **Nothing linked to or mentioned hashlite.io.** Whether Google and Bing had indexed the site was unknown: neither webmaster tool was set up. | High |
+| 5 | **Crawlers can read the site.** Search and AI crawlers all get the full static HTML. | High |
+| 6 | **Share pages leaked past `noindex`**: `robots.txt` blocked `/s/`, so crawlers never saw the `noindex`, and any `/s/…` address answered 200. | High |
+| 7 | **The name is shared** with an unrelated project that used this domain in 2018–19, and with two near-name Markdown products. | Medium |
+| 8 | **The main queries are held by old, well-linked sites.** Page one on Google is unlikely within 6–12 months. On Bing, sites under a year old do reach the top ten. | High for Bing |
+| 9 | **The Word page missed what searchers want:** every "Markdown to Word" tool inspected gives a `.docx` file; Hashlite only copied. The PDF export lacked page size, margins and page numbers. | High |
+| 10 | **Demand is moving from "edit" to "open an .md file".** Viewer and ".md file" searches grew several times over since 2024; editor and converter searches fell. | Medium |
+| 11 | **"AI answer into Word/PDF" is real but small in search**, and the assistants now do much of it themselves. | Medium |
+| 12 | **"Share Markdown by link" has almost no search demand.** | Medium |
+| 13 | **AI assistants send well under 1% of website visits.** What gets a site named is being indexed and ranked in Google, Bing and Brave, plus many mentions on other sites. | Medium |
+| 14 | **Popular GEO tactics show no measured effect:** `llms.txt`, extra schema, rewriting "for AI". FAQ rich results ended in 2026, HowTo in 2023. | High |
+| 15 | **Listings and launches have low odds:** a few percent of Show HN posts get noticed, and the Markdown lists on GitHub have long queues of unmerged submissions. | High |
 
-## Pages, keywords and search intent
+Limits: search volumes are third-party estimates, and until Search Console and Bing Webmaster
+Tools are connected there is no first-party search data.
 
-| Page | Primary keywords | Secondary | Intent |
-| --- | --- | --- | --- |
-| `/` | free online markdown editor, markdown editor with live preview, online markdown viewer | markdown editor online, markdown preview, markdown to pdf/html, mermaid / math markdown editor, self-hosted markdown editor | Transactional: find a tool and start writing |
-| `/guide` | markdown cheat sheet | markdown syntax, markdown table, markdown task list, markdown footnote, markdown callout, markdown math | Informational: learn or look up syntax |
-| `/learn` | learn markdown | markdown tutorial, markdown guide | Informational hub |
-| `/learn/ai-chat-to-document` | ai answer to pdf, copy ai answer to word / google docs | paste markdown into google docs, markdown to word, ai chat formatting lost | Informational / task (HowTo) |
-| `/learn/markdown-to-pdf` | markdown to pdf | convert markdown to pdf, pandoc markdown to pdf, vs code markdown pdf | Informational / task (HowTo) |
-| `/learn/markdown-tables` | markdown table | markdown table alignment, escape pipe in markdown table, markdown table line break, merge cells | Informational |
-| `/learn/markdown-math-and-diagrams` | markdown math, mermaid markdown | latex in markdown, katex markdown, mermaid flowchart / sequence / gantt, github math | Informational |
-| `/learn/markdown-vs-rich-text` | markdown vs rich text | markdown vs word, markdown vs google docs, why use markdown | Informational / comparison |
-| `/privacy` | hashlite privacy | — | Navigational / trust |
-| `/app` | — (noindex) | — | The app itself |
-| `/404.html` | — (noindex) | — | — |
+## The plan
 
-## On-page checklist (implemented)
+Order matters: stop the spam, start measuring, fix what the audit found, build what searchers
+want, then seek mentions. Search traffic builds over months, not weeks.
 
-- [x] Unique `<title>` (≤ 60 chars) and meta description (140–160 chars) on every page.
-- [x] Exactly one `<h1>` per page, with the primary keyword; logical `h2`/`h3` below it.
-- [x] Canonical URL, Open Graph (`og:type`, `og:title`, `og:description`, `og:url`, `og:image`,
-      `og:site_name`) and Twitter card (`summary_large_image`) tags.
-- [x] Social card `public/og.png` (1200×630), icons `favicon.svg`, `icon-192.png`, `icon-512.png`,
-      `apple-touch-icon.png`; `theme-color` `#4f46e5`.
-- [x] Real app screenshot (`public/screenshot.webp`, 1440×900, ~65 KB) with descriptive alt text
-      and explicit width/height (no layout shift).
-- [x] JSON-LD: landing has `WebSite` + `SoftwareApplication` (free `Offer`, `featureList`,
-      `screenshot`) + `FAQPage` that mirrors the visible FAQ word for word; guide has `TechArticle`;
-      `/learn` has `CollectionPage` + `BreadcrumbList`; each article has `TechArticle` (PDF article:
-      `HowTo` with the Hashlite steps) + `BreadcrumbList` (Home › Learn › Article).
-- [x] Short copy: hero is H1 + one line + one button; FAQ answers are at most two sentences.
-- [x] Learn articles open with a direct answer, use real copyable examples (`.pair` Markdown/result
-      blocks), end with one "Try it in Hashlite" link and a Related list (other articles + `/guide`).
-- [x] Internal links: header (Learn, Open editor) and footer (Learn, Cheat sheet, Privacy, Open
-      editor) on every page; the guide links to the tables and math articles.
-- [x] Semantic landmarks (`header`, `nav`, `main`, `footer`), skip link, visible focus, WCAG AA
-      contrast, light/dark via `prefers-color-scheme`, no horizontal scroll at 360 px.
-- [x] `404.html` has `<meta name="robots" content="noindex">`.
+| Step | What | Status |
+| --- | --- | --- |
+| 1 | **Contain the spam** | Done 2026-12-13 |
+| 2 | **Measure** | Counters live 2026-12-24; Search Console and Bing are the owner's to connect |
+| 3 | **Fix what the audit found** | Done 2026-12-24 |
+| 4 | **Build what searchers want** | Next |
+| 5 | **Mentions and listings** | After step 4; see [LAUNCH.md](LAUNCH.md) |
+| 6 | **Review at fixed points** | Weeks 2, 6 and 12, month 6 |
+
+### Step 1. Contain the spam (done)
+
+- **Accounts have a sharing status:** not reviewed, reviewed, or sharing switched off. It is
+  decided in the database, so it holds for the app, the connector and the raw API alike
+  (`supabase/migrations/20261213100000_share_safeguards.sql`).
+- **Not reviewed:** at most three shared documents, links on the shared page are shown as text,
+  and a document that looks like link spam cannot be shared.
+- **Shared pages:** a link that does not work answers a real 404 (`middleware.js`); user links
+  carry `rel="nofollow ugc"`; readers can report a document; `/acceptable-use` states the rules.
+- **`robots.txt` disallows nothing**, so crawlers can read the `noindex` on `/app`, `/s/` and `/oauth/`.
+- **A weekly check** reports to the owner only when a decision is needed.
+
+### Step 2. Measure
+
+- **First-party daily totals without cookies:** see "How to measure" below.
+- **Search Console and Bing Webmaster Tools:** indexed pages, queries and manual actions. These
+  are in the owner's accounts.
+- For GEO, only two things are tracked: visits that arrive from AI assistants, and the AI
+  reports of the two webmaster tools. Answers change from run to run, so "AI rank" trackers
+  measure noise.
+
+### Step 3. Fix what the audit found (done)
+
+- **Sitemap dates are true.** Each page's `<lastmod>` is the day its content last changed, not
+  the day of the deploy, and there is no `<priority>`. See "Technical SEO" below.
+- **IndexNow submits only changed pages**, after a production deploy. It reaches Bing and a few
+  other engines, not Google.
+- **One address.** `md-boy.vercel.app` redirects to `hashlite.io` (`vercel.json`).
+- **Structured data:** the FAQ and HowTo markup is gone, because it no longer has an effect; the
+  questions stay on the pages as text. One `Organization` entry on the home page says who
+  Hashlite is. The rest is kept.
+- **Internal links:** every tool page links to its guide and every guide to its tools;
+  `/learn/ai-chat-to-document` and `/connect` are linked from many more pages. `tests/site.test.mjs`
+  checks this, and that no internal link is broken.
+- **Titles:** eleven are longer than 60 characters. They are shortened when those pages are
+  rewritten in step 4, so each title changes only once.
+
+### Step 4. Build what searchers want (next)
+
+Each item ships and is measured on its own. Ordered by strength of evidence.
+
+1. **Word:** a real `.docx` download on `/markdown-to-word` and in the export menu.
+2. **Viewer:** `/markdown-viewer` opens in reading layout with a visible "Open or drop an .md
+   file" box, and covers "MD viewer", ".md file viewer" and "Markdown reader". One new guide:
+   how to open an .md file.
+3. **PDF:** page size, margins, page numbers and an optional contents list.
+4. **Converter pages:** a different example on each page, one plain how-to paragraph at the top,
+   the "md" spellings, an honest "last updated" date, shorter titles. The Mermaid and LaTeX
+   pages are retitled to what they do.
+5. **One new tool:** paste formatted text (from Google Docs, Word or a web page) and get Markdown.
+
+Held until the week-12 numbers: Word to Markdown, a small translation pilot, a page about
+sharing by link, a browser button for chat pages.
+
+### Step 5. Mentions and listings
+
+Small and honest; see [LAUNCH.md](LAUNCH.md). No paid listings, no extra accounts, no planted
+reviews.
+
+### Step 6. Review at fixed points (targets, not forecasts)
+
+| When | Target | If missed |
+| --- | --- | --- |
+| Week 2 | No working spam links; Search Console and Bing verified; counters live | If spam still gets working links: sharing for reviewed accounts only |
+| Week 6 | At least 80% of sitemap pages indexed in Google and Bing; first impressions on five or more pages | Read the indexing reasons in Search Console and fix those first |
+| Week 12 | Tens to low hundreds of search clicks a month; `.docx` and the viewer in real use | Decide the held items from query and country data; stop work on pages with no impressions |
+| Month 6 | Hundreds to low thousands of visits a month, if pages reach Bing's first page and Google's long tail | Rework or remove pages with zero impressions |
+
+## What is left out, and why
+
+- **More home-page copy, `llms.txt` work, schema "for AI", rewriting for AI, AI rank trackers:**
+  no measured effect (finding 14). `llms.txt` stays as it is; it costs nothing.
+- **Many blog posts, or dozens of languages:** competitors who did this gained little.
+- **Making shared documents searchable:** link-shared pages belong outside the index, and it
+  would reward spam.
+- **A browser extension for chat pages:** a few existing ones hold most installs, and the
+  assistants are closing the gap. Looked at again at week 12.
+- **Removing email confirmation:** it would lower the bar for spam accounts.
+- **Performance work:** speed is a secondary ranking signal and nothing shows a failure.
+
+## Pages and what each is for
+
+| Page | Searches it is for |
+| --- | --- |
+| `/` | online Markdown editor, Markdown editor with live preview |
+| `/markdown-viewer` | Markdown viewer, .md file viewer, open an .md file |
+| `/markdown-to-word`, `/markdown-to-google-docs`, `/markdown-to-pdf-converter`, `/markdown-to-html` | Markdown to Word / Google Docs / PDF / HTML |
+| `/csv-to-markdown-table`, `/markdown-table-generator` | CSV to Markdown table, Markdown table generator |
+| `/mermaid-editor`, `/latex-math-editor`, `/readme-editor` | Mermaid, LaTeX math and README editing with a live preview |
+| `/tools` | the list of tools |
+| `/guide` | Markdown cheat sheet, Markdown syntax |
+| `/learn/ai-chat-to-document` | an AI answer into PDF, Word or Google Docs |
+| `/learn/markdown-to-pdf`, `/learn/markdown-tables`, `/learn/markdown-math-and-diagrams`, `/learn/markdown-vs-rich-text` | how-to and syntax questions |
+| `/connect` | connecting Hashlite to an AI assistant (MCP) |
+| `/privacy`, `/acceptable-use` | trust |
+| `/app`, `/s/…`, `/oauth/…`, `/404` | not indexed |
+
+## On-page rules
+
+- **One job per page:** a unique `<title>` and meta description, one `<h1>`, and the tool or the
+  answer first, above the explanation.
+- **Static HTML:** every public page is complete without JavaScript. On the home and tool pages
+  the editor takes over a box that is already in the page.
+- **Facts only:** real features, stated plainly; no user counts, ratings or reviews. The site
+  copy says "AI assistant" and names none, except `/connect`.
+- **Links:** every tool names its guides (`guides` in `build/tools.mjs`), every guide links to
+  its tools, and each page lists related pages.
+- **Social and icons:** canonical URL, Open Graph and Twitter card tags, `og.png`, icons.
 
 ## Technical SEO (build and hosting)
 
-- **`VITE_PUBLIC_URL`** (`.env`, default `https://hashlite.io`):
-  - **Where it goes:** the pages contain the placeholder `%PUBLIC_URL%` in the canonical, `og:url`, `og:image` and `twitter:image` tags, and in the JSON-LD `url`, `image` and `screenshot` values. The build fills it in (`build/site.mjs`, `vite.config.js`).
-  - **Without it:** the `<link>` and `<meta>` lines that use it are dropped, and inside JSON-LD it becomes empty.
-- **Canonical URLs:** `/`, `/guide`, `/privacy`, `/learn` and `/learn/<slug>`, with no trailing slash and no `index.html`.
-- **`robots.txt`**, **`sitemap.xml`** and **`llms.txt`:** generated at build time from `PUBLIC_PAGES` in `build/site.mjs`. When you add a public page, add it there and as a Vite input.
-  - `robots.txt` disallows nothing. `/app`, `/s/` and `/oauth/` are kept out of search results with `noindex` (header in `vercel.json`, meta tag in the pages); a crawler has to be able to fetch a page to see that.
-- **noindex:** `/app` and shared documents at `/s/…`, by meta tag and by `X-Robots-Tag` in the host config (`_headers`, `vercel.json`).
-- **Real 404s:** static hosts serve `404.html` with status 404 for unknown paths.
-- **Compression and caching:** the host compresses files itself. Hashed files in `/assets/` are cached for a year.
+- **`VITE_PUBLIC_URL`** (`.env`, default `https://hashlite.io`): the pages contain the
+  placeholder `%PUBLIC_URL%` in canonical, Open Graph and JSON-LD values, and the build fills it
+  in (`build/site.mjs`, `vite.config.js`). Without it, the tags that need an absolute address
+  are dropped.
+- **Public pages** are listed in `PUBLIC_PAGES` in `build/site.mjs`. `robots.txt`,
+  `sitemap.xml` and `llms.txt` are generated from it at build time. A new public page goes
+  there and into the Vite inputs.
+- **Last-changed dates:**
+  - **The file:** `build/lastmod.json` holds, for each public page, a fingerprint of its title,
+    description and `<main>`, and the day that fingerprint last changed. Header, footer, styles
+    and scripts do not count.
+  - **Keeping it current:** run `npm run gen:lastmod` after editing a page and commit the
+    result. `npm run test:site` fails while the file is out of date.
+  - **Where the date is used:** the sitemap's `<lastmod>`, and `%LASTMOD%` in a page, which the
+    build fills in (the articles' `dateModified`).
+- **IndexNow:**
+  - **When:** `.github/workflows/indexnow.yml` runs after each production deploy.
+  - **What:** it compares `build/lastmod.json` with the previous successful production deploy
+    and submits only the pages that differ (`build/indexnow.mjs`). No changed page, no request.
+  - **By hand:** run the workflow with "all" ticked to submit every page.
+- **One address:** `www.hashlite.io` and `md-boy.vercel.app` redirect to `hashlite.io`.
+  Canonical URLs have no trailing slash and no `index.html`.
+- **Structured data (JSON-LD):**
+  - **Home:** `Organization`, `WebSite`, `WebApplication`.
+  - **Tool pages:** `WebApplication`, `BreadcrumbList`.
+  - **Guides:** `TechArticle`, `BreadcrumbList`.
+  - **`/tools`, `/learn`:** `CollectionPage`, `BreadcrumbList`.
+  - No `FAQPage` or `HowTo`.
+- **`noindex`:** `/app`, `/s/…` and `/oauth/…`, by `X-Robots-Tag` (`vercel.json`) and by meta
+  tag. `robots.txt` disallows nothing, because a crawler has to fetch a page to see its `noindex`.
+- **Real 404s:** unknown paths get `404.html` with status 404, and so do share links that do
+  not work.
+- **Caching:** hashed files in `/assets/` are cached for a year.
 
-## GEO tactics
+## GEO: what is kept
 
-- **Answer-first copy**: the first sentence of the landing intro is a self-contained definition
-  ("Hashlite is a free online Markdown editor with live preview…"). The guide and every `/learn`
-  article open with a one- or two-sentence answer.
-- **FAQ + `FAQPage` schema** with direct, factual answers to the questions people ask assistants.
-- **Factual feature list**: only real features, stated plainly (same list in HTML and JSON-LD).
-- **Crawlable static HTML**: all content is in the HTML; no JavaScript is needed to read it.
-- **`llms.txt`** for LLM crawlers.
-- **Consistent naming**: always "Hashlite", always described as "free online Markdown editor".
-- No invented numbers: no user counts, ratings or reviews.
+What gets a site named by an assistant is the same as what gets it found: pages that are
+indexed and ranked, and mentions elsewhere. So GEO here is mostly the plan above. Kept because
+they are cheap and true:
 
-### The home page is the editor (2026-09-25)
-
-- The editor fills the screen right under a slim header, and works without an account: preview,
-  themes, opening files, PDF/HTML/.md export and "Copy as formatted text". Saving to an account
-  is one click away.
-- It is still static HTML: the `<h1>`, the example document (as a textarea and a pre-rendered
-  preview), the "From AI chat to a clean document" steps, features and FAQ are all in the page.
-  The editor takes over the same box, so nothing shifts.
-- **The AI-output use case** is covered where assistants look for it: the `llms.txt` "Good fit
-  for" list, the `WebApplication` description and `featureList`, a FAQ answer, the home page
-  steps and `/learn/ai-chat-to-document`. No assistant or company is named: the copy describes the
-  task, which is what people ask about.
-- **`/#text=<URL-encoded Markdown>`** opens Markdown straight in the editor. Documented in
-  `llms.txt`, the FAQ and the article, so an assistant (or any tool) can hand a user a link that
-  opens its answer ready to export. The text stays in the URL fragment, which is never sent to a
-  server.
-- `<link rel="alternate" type="text/plain" href="/llms.txt">` on the home page points crawlers to it.
-
-## Performance / Core Web Vitals
-
-- Landing HTML ≈ 13 KB, shared CSS ≈ 20 KB (≈ 4 KB brotli). No web fonts, no
-  third-party requests, no JavaScript on `/`; the guide loads a tiny module for copy buttons.
-- LCP: the hero heading or the screenshot (`fetchpriority="high"`, WebP, explicit dimensions).
-- CLS ≈ 0: every image has width/height; no late-injected content.
-- INP: effectively no JavaScript on the public pages.
-- The heavy editor bundle only loads on `/app`.
-
-## Off-site checklist (later)
-
-- [ ] Google Search Console: verify the domain, submit `sitemap.xml`, request indexing of `/` and `/guide`.
-- [ ] Bing Webmaster Tools (also feeds ChatGPT search and DuckDuckGo); enable IndexNow.
-- [ ] List on AlternativeTo (as alternative to StackEdit, Dillinger, HackMD, Typora).
-- [ ] Launch on Product Hunt; post on Hacker News (Show HN) and relevant subreddits.
-- [ ] GitHub README: one-line definition, screenshot, link to the hosted site; repo topics
-      (`markdown-editor`, `markdown`, `self-hosted`).
-- [ ] Submit to awesome lists (awesome-markdown, awesome-selfhosted).
-
-## Content calendar
-
-Next `/learn` articles, one every two weeks. Same format: answer first, 400–800 words, real
-examples, `TechArticle` (or `HowTo`) + `BreadcrumbList`, Related list.
-
-| # | Article | Target query |
-| --- | --- | --- |
-| 1 | How to write a good README in Markdown | readme markdown template |
-| 2 | Markdown links and images: every syntax | markdown link / markdown image size |
-| 3 | Code blocks and syntax highlighting in Markdown | markdown code block |
-| 4 | Markdown callouts (GitHub alerts) | github markdown note / warning |
-| 5 | Markdown task lists and checklists | markdown checkbox |
-| 6 | Convert Word or Google Docs to Markdown | docx to markdown |
+- **Answer-first copy** and a plain, factual feature list.
+- **`llms.txt`**, generated at build time.
+- **`/#text=<URL-encoded Markdown>`** opens Markdown straight in the editor, and the connector
+  at `/api/mcp` lets an assistant hand over such a link (see `/connect`).
+- **Consistent naming:** always "Hashlite", always "free online Markdown editor".
 
 ## How to measure
 

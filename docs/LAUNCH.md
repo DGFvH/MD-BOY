@@ -1,19 +1,54 @@
-# Launch kit
+# Mentions and listings
 
-Ready-to-post text for sharing Hashlite. Post from your own accounts, one place at a time, and
-stick around to answer questions: that is what makes a launch work. Everything here is honest
-about what Hashlite is. Keep it that way: no fake accounts, no asking friends to upvote, no
-posting the same text everywhere on the same day.
-
-**Before posting:** make sure the latest version is live on hashlite.io, the Supabase email
-settings are done (see the Cowork prompt).
+Step 5 of the [SEO and GEO plan](SEO.md). The evidence says to expect little from listings and
+launches, so the effort is small too: a few listings that cost minutes, and one launch post
+once step 4 has shipped. Everything is posted from the owner's own accounts and is honest about
+what Hashlite is. No extra accounts, no asking for votes, no planted reviews, and not the same
+text in many places.
 
 ## What to say in one line
 
 > Hashlite: a free Markdown editor that opens straight into the editor. No sign-up. Paste
-> Markdown (for example from an AI chat) and export it to PDF, Word, Google Docs or HTML.
+> Markdown (for example from an AI chat), then save it as PDF or HTML, or copy it into Word or
+> Google Docs.
 
-## Show HN (news.ycombinator.com/submit)
+## Worth doing
+
+| What | Effort | Notes |
+| --- | --- | --- |
+| **GitHub repository "About"** | 2 minutes | Website `https://hashlite.io`; description: `Hashlite: a free online Markdown editor with live preview. Save as PDF or HTML, or copy into Word and Google Docs.` |
+| **AlternativeTo** | 10 minutes | Text below. People look there for alternatives to StackEdit, Dillinger and HackMD |
+| **MCP registry** | Once | Publishing the connector there feeds the other MCP directories |
+| **`/connect`: one-click install link** | Small | For assistants that support adding a connector by link |
+| **Show HN** | One post | Only after step 4, when the `.docx` download and the viewer are live. Text below |
+| **Connector directory of an AI assistant** | 1–2 hours | Optional; may need a paid plan |
+
+## Not doing, and why
+
+- **Paid listings:** no evidence they bring users.
+- **The Markdown lists on GitHub:** dozens to hundreds of submissions wait there unmerged.
+- **Product Hunt:** a launch there needs an audience to bring along.
+- **Posting in forums and on Reddit on the owner's behalf:** it reads as advertising, and most
+  communities forbid it.
+
+## AlternativeTo
+
+- **Name:** Hashlite
+- **Website:** `https://hashlite.io`
+- **Short description:** Free online Markdown editor with live preview. No sign-up.
+- **Description:**
+  > Hashlite is a free Markdown editor that runs in the browser and opens straight into the
+  > editor. Write or paste Markdown and see it formatted instantly, with tables, task lists,
+  > code, math and diagrams. Export to PDF or HTML, or copy it as formatted text for Word and
+  > Google Docs. Nothing leaves your browser unless you save to a free account, which adds
+  > folders, search, version history and share links. No ads.
+- **Licence and price:** free; proprietary.
+- **Platform:** online / web-based.
+- **Tags:** Markdown editor, live preview, export to PDF, no registration required, math
+  (KaTeX), diagrams (Mermaid).
+- **Alternative to:** StackEdit, Dillinger, HackMD.
+
+## Show HN (after step 4)
 
 Best on a weekday morning, US Eastern time. Answer every comment.
 
@@ -36,71 +71,13 @@ Best on a weekday morning, US Eastern time. Answer every comment.
 > Built with CodeMirror 6, markdown-it and Supabase. It is free and has no ads. Feedback very
 > welcome, especially on what's missing for your Markdown workflow.
 
-## Product Hunt
-
-**Name:** Hashlite
-**Tagline (≤60):** `Free Markdown editor: paste, preview, export. No sign-up.`
-**Topics:** Productivity, Writing, Developer Tools, Artificial Intelligence
-**Description:**
-
-> Hashlite opens straight into a Markdown editor with live preview. Paste an AI answer, a README
-> or your notes, and export it to PDF, HTML, Word or Google Docs, with tables, code, math and
-> diagrams intact. No account needed. A free account adds folders, search, version history and
-> share links.
-
-**First comment (maker):** why you built it, what's free (everything), what's next, and a
-question for feedback. **Gallery:** the home editor, the ⋯ export menu, the CSV → table tool and
-a phone screenshot.
-
-## Reddit
-
-Read each subreddit's rules first. Many only allow self-promotion in a weekly thread, or ask
-that most of your activity is not about your own project. Post as yourself, say you built it,
-and ask for feedback rather than advertising.
-
-- **r/Markdown**: "I made a free Markdown editor that needs no sign-up: feedback welcome".
-  Mention the tables, math, Mermaid and the CSV → table tool.
-- **r/ChatGPT, r/ClaudeAI and similar AI subreddits** (check the rules; often a weekly thread):
-  "Tip: to get an AI answer into Word or Google Docs with tables intact, paste it into a
-  Markdown editor and copy it as formatted text. I built a free one for this: hashlite.io".
-  Lead with the tip; it is useful without the link.
-- **r/productivity, r/notetaking**: only in their promotion threads.
-- **r/webdev, r/SideProject, r/InternetIsBeautiful**: r/SideProject welcomes launches;
-  r/InternetIsBeautiful has strict rules (no sign-up walls, which helps you here).
-
-## Directories and lists
-
-Submit once each, with the one-line description above.
-
-- **AlternativeTo:** add Hashlite as an alternative to Dillinger, StackEdit, Typora, HackMD and
-  Markdown Live Preview. Category: Markdown editor; license: free; platform: web.
-- **SaaSHub, Slant, Product Hunt, BetaList, Uneed, There's An AI For That** (the AI-output use
-  case), **Toolify**: the free listings.
-- **Awesome lists on GitHub:** for example `mundimark/awesome-markdown` and
-  `BubuAnabelas/awesome-markdown`. Open a pull request that adds one line in the right section,
-  following each list's contribution rules.
-- **PWA directories:** for example `appsco.pe` and `progressiveapp.store`.
-
-## GitHub repository
-
-- **Description:** `Free online Markdown editor with live preview. No sign-up. Export to PDF, HTML, Word and Google Docs.`
-- **Website:** `https://hashlite.io`
-- **Topics:** `markdown`, `markdown-editor`, `markdown-preview`, `codemirror`, `markdown-it`,
-  `mermaid`, `katex`, `pwa`, `supabase`, `markdown-to-pdf`, `markdown-to-word`
-- Consider renaming the repository from `MD-BOY` to `hashlite`, so the name people see matches
-  the site. GitHub redirects the old address.
+Update the text for what step 4 added before posting.
 
 ## Search engines
 
-- **Google Search Console:** add `hashlite.io` (DNS verification at Porkbun), then submit
-  `https://hashlite.io/sitemap.xml`.
-- **Bing Webmaster Tools:** import the site from Search Console. The IndexNow action in
-  `.github/workflows/indexnow.yml` then notifies Bing after every production deploy.
-- Check both after a week: which queries show Hashlite, and which pages are indexed.
-
-## After launch
-
-- Reply to feedback quickly, and fix the small things people mention: nothing earns goodwill
-  faster.
-- Write a short "What's new" post on the same channels only when there is something real to
-  say, a few weeks apart.
+- **Google Search Console:** add `hashlite.io` as a Domain property (DNS verification at the
+  registrar) and submit `https://hashlite.io/sitemap.xml`.
+- **Bing Webmaster Tools:** import the site from Search Console. After every production deploy,
+  `.github/workflows/indexnow.yml` tells Bing which pages changed.
+- Read both at the review points of the plan: which pages are indexed, and which queries show
+  Hashlite.

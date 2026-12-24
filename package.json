@@ -14,7 +14,9 @@
     "test": "playwright test",
     "test:e2e": "playwright test",
     "gen:pages": "node build/gen-pages.mjs",
+    "gen:lastmod": "node build/lastmod.mjs",
     "test:mcp": "node --test --test-timeout=20000 tests/mcp.test.mjs",
+    "test:site": "node --test tests/site.test.mjs",
     "test:live": "playwright test -c playwright.live.config.js"
   },
   "dependencies": {

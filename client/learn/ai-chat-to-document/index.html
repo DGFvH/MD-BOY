@@ -29,53 +29,49 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "HowTo",
-            "name": "How to turn an AI chat answer into a document",
+            "@type": "TechArticle",
+            "headline": "How to turn an AI chat answer into a document",
             "description": "Paste the Markdown an AI assistant writes into a Markdown editor with a live preview, then export it as PDF or copy it as formatted text into Word or Google Docs.",
             "url": "%PUBLIC_URL%/learn/ai-chat-to-document",
             "image": "%PUBLIC_URL%/og.png",
             "inLanguage": "en",
             "datePublished": "2026-09-25",
-            "dateModified": "2026-09-25",
-            "totalTime": "PT1M",
-            "tool": [{ "@type": "HowToTool", "name": "A web browser" }],
-            "step": [
-              {
-                "@type": "HowToStep",
-                "position": 1,
-                "name": "Copy the answer as Markdown",
-                "text": "Use the copy button under the AI assistant's answer. It copies the Markdown source, with the # headings, ** bold and | tables intact.",
-                "url": "%PUBLIC_URL%/learn/ai-chat-to-document#steps"
-              },
-              {
-                "@type": "HowToStep",
-                "position": 2,
-                "name": "Paste it into Hashlite",
-                "text": "Open hashlite.io and paste into the editor. No account is needed. The preview shows the formatted document straight away.",
-                "url": "%PUBLIC_URL%/learn/ai-chat-to-document#steps"
-              },
-              {
-                "@type": "HowToStep",
-                "position": 3,
-                "name": "Check and edit",
-                "text": "Fix anything in the text on the left; the preview on the right updates as you type.",
-                "url": "%PUBLIC_URL%/learn/ai-chat-to-document#steps"
-              },
-              {
-                "@type": "HowToStep",
-                "position": 4,
-                "name": "Export or copy",
-                "text": "Open the ⋯ menu and choose Print / Save as PDF, Download HTML, or Copy as formatted text to paste into Word, Google Docs or an email.",
-                "url": "%PUBLIC_URL%/learn/ai-chat-to-document#steps"
-              }
-            ]
+            "dateModified": "%LASTMOD%",
+            "author": {
+              "@type": "Organization",
+              "name": "Hashlite"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Hashlite"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "Hashlite",
+              "url": "%PUBLIC_URL%/"
+            }
           },
           {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "%PUBLIC_URL%/" },
-              { "@type": "ListItem", "position": 2, "name": "Learn", "item": "%PUBLIC_URL%/learn" },
-              { "@type": "ListItem", "position": 3, "name": "How to turn an AI chat answer into a document", "item": "%PUBLIC_URL%/learn/ai-chat-to-document" }
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "%PUBLIC_URL%/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Learn",
+                "item": "%PUBLIC_URL%/learn"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to turn an AI chat answer into a document",
+                "item": "%PUBLIC_URL%/learn/ai-chat-to-document"
+              }
             ]
           }
         ]
@@ -121,9 +117,9 @@
           <li><strong>Check and edit.</strong> Change anything on the left; the preview updates as you type. Math between <code>$</code> signs and <code>mermaid</code> code blocks are rendered too.</li>
           <li><strong>Export or copy.</strong> Open the <strong>⋯</strong> menu and pick what you need:
             <ul>
-              <li><strong>Print / Save as PDF</strong> for a PDF.</li>
-              <li><strong>Copy as formatted text</strong>, then paste into Word, Google Docs or an email.</li>
-              <li><strong>Download HTML</strong> for a self-contained web page, or <strong>Download Markdown</strong> to keep the source.</li>
+              <li><strong>Print / Save as PDF</strong> for a PDF. The <a href="/markdown-to-pdf-converter">Markdown to PDF converter</a> opens with that button ready.</li>
+              <li><strong>Copy as formatted text</strong>, then paste into Word, Google Docs or an email. There is a page for each: <a href="/markdown-to-word">Markdown to Word</a> and <a href="/markdown-to-google-docs">Markdown to Google Docs</a>.</li>
+              <li><strong>Download HTML</strong> for a self-contained web page (see <a href="/markdown-to-html">Markdown to HTML</a>), or <strong>Download Markdown</strong> to keep the source.</li>
             </ul>
           </li>
         </ol>
@@ -146,6 +142,7 @@
           <li><strong>Ask for a table.</strong> Comparisons are easier to read as a table, and Markdown tables export cleanly to PDF, Word and Docs. See <a href="/learn/markdown-tables">Markdown tables</a>.</li>
           <li><strong>Ask for a diagram.</strong> Assistants can write flowcharts and sequence diagrams as <code>mermaid</code> code blocks. Paste them and they are drawn. See <a href="/learn/markdown-math-and-diagrams">math and diagrams in Markdown</a>.</li>
           <li><strong>Several answers?</strong> Paste them one after another, with a <code>## heading</code> above each, to build one document.</li>
+          <li><strong>Got a file instead?</strong> When the assistant gives you a <code>.md</code> file to download, open it in the <a href="/markdown-viewer">Markdown viewer</a> to read it formatted.</li>
         </ul>
 
         <h2 id="link">Opening Markdown with a link</h2>
@@ -154,6 +151,7 @@
           URL-encoded Markdown. The text is read from the part after <code>#</code>, which browsers never send to a server.
         </p>
         <pre><code>const url = 'https://hashlite.io/#text=' + encodeURIComponent(markdown);</code></pre>
+        <p>An assistant can do this for you. <a href="/connect">Connect Hashlite to your AI assistant</a>, and it hands you a link that opens its document in the editor, with no copying and pasting.</p>
 
         <div class="try"><p><strong>Try it now:</strong> <a href="/">paste an answer into the editor</a>. No sign-up needed.</p></div>
 

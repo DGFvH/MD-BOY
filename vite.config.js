@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
-import { applyPublicUrl, normalizePublicUrl, robotsTxt, sitemapXml, llmsTxt } from './build/site.mjs';
+import { PUBLIC_PAGES, applyPublicUrl, normalizePublicUrl, robotsTxt, sitemapXml, llmsTxt } from './build/site.mjs';
+import { sitemapDates } from './build/lastmod.mjs';
 import { TOOLS } from './build/tools.mjs';
 import { fileURLToPath } from 'node:url';
 
@@ -18,17 +19,25 @@ function singleKatex() {
   };
 }
 
-// Fills %PUBLIC_URL% in every page and writes robots.txt, sitemap.xml and llms.txt.
-// Without a public URL, tags that need an absolute address are left out.
+// Fills %PUBLIC_URL% and %LASTMOD% in every page and writes robots.txt, sitemap.xml and llms.txt.
+// The dates (the sitemap's and %LASTMOD%, used for "dateModified") come from build/lastmod.json:
+// the day each page's content last changed. Without a public URL, tags that need an absolute
+// address are left out.
 function publicSite(publicUrl) {
   const base = normalizePublicUrl(publicUrl);
+  const dates = sitemapDates();
+  const pathOf = new Map(PUBLIC_PAGES.map((p) => [`/${p.file}`, p.path]));
+  const today = new Date().toISOString().slice(0, 10);
   return {
     name: 'hashlite:public-site',
-    transformIndexHtml: { order: 'post', handler: (html) => applyPublicUrl(html, base) },
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html, ctx) => applyPublicUrl(html, base).replaceAll('%LASTMOD%', dates[pathOf.get(ctx.path)] ?? today),
+    },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt(base) });
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxt(base) });
-      if (base) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(base) });
+      if (base) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(base, dates) });
     },
   };
 }

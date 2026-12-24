@@ -326,6 +326,15 @@ test('the home page is crawlable HTML that opens into a working editor', async (
   // Private pages are kept out of search with noindex, which a crawler must be allowed to fetch.
   expect(await (await request.get('/robots.txt')).text()).not.toContain('Disallow');
   expect(await (await request.get('/llms.txt')).text()).toContain('#text=');
+  // The sitemap gives each page the day its content last changed, and the same day is what
+  // an article states as its modification date.
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).not.toContain('<priority>');
+  expect(new Set(sitemap.match(/<lastmod>[^<]+/g)).size).toBeGreaterThan(1);
+  const tablesDay = sitemap.match(/\/learn\/markdown-tables<\/loc><lastmod>([^<]+)/)[1];
+  const tablesPage = await (await request.get('/learn/markdown-tables')).text();
+  expect(tablesPage).toContain(`"dateModified": "${tablesDay}"`);
+  expect(tablesPage).not.toContain('%LASTMOD%');
   expect(errors).toEqual([]);
 });
 
@@ -676,6 +685,14 @@ test('the /learn articles are crawlable pages with valid structured data', async
     expect(res.status(), path).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
     for (const block of await page.locator('script[type="application/ld+json"]').allTextContents()) JSON.parse(block);
+  }
+});
+
+test('article pages fit a phone screen without sideways scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const path of ['/guide', '/learn', '/learn/markdown-tables', '/tools', '/connect', '/privacy', '/acceptable-use', '/markdown-to-word']) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
   }
 });
 

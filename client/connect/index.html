@@ -26,22 +26,26 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "HowTo",
-            "name": "Connect Hashlite to Claude",
-            "description": "Add Hashlite as a custom connector (remote MCP server) in Claude.",
-            "url": "%PUBLIC_URL%/connect",
-            "step": [
-              { "@type": "HowToStep", "position": 1, "name": "Open the connector settings", "text": "In Claude, open Settings and then Connectors." },
-              { "@type": "HowToStep", "position": 2, "name": "Add a custom connector", "text": "Choose Add custom connector, name it Hashlite and enter the URL %PUBLIC_URL%/api/mcp." },
-              { "@type": "HowToStep", "position": 3, "name": "Use it", "text": "Ask Claude to open a document in Hashlite. It replies with a link that opens the document in the editor." }
-            ]
-          },
-          {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "%PUBLIC_URL%/" },
-              { "@type": "ListItem", "position": 2, "name": "Tools", "item": "%PUBLIC_URL%/tools" },
-              { "@type": "ListItem", "position": 3, "name": "Connect", "item": "%PUBLIC_URL%/connect" }
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "%PUBLIC_URL%/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Tools",
+                "item": "%PUBLIC_URL%/tools"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Connect",
+                "item": "%PUBLIC_URL%/connect"
+              }
             ]
           }
         ]

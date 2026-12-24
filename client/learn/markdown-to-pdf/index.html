@@ -29,48 +29,27 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "HowTo",
-            "name": "How to convert Markdown to PDF",
+            "@type": "TechArticle",
+            "headline": "How to convert Markdown to PDF",
             "description": "Convert Markdown to PDF in your browser with Hashlite, on the command line with pandoc, or in VS Code. Step-by-step, with the exact commands and common fixes.",
             "url": "%PUBLIC_URL%/learn/markdown-to-pdf",
             "image": "%PUBLIC_URL%/og.png",
             "inLanguage": "en",
-            "tool": [
-              {
-                "@type": "HowToTool",
-                "name": "A web browser"
-              }
-            ],
-            "step": [
-              {
-                "@type": "HowToStep",
-                "position": 1,
-                "name": "Open your document",
-                "text": "Open the Hashlite editor on the home page and paste your Markdown, or open an existing .md file from the ⋯ menu with Open Markdown file. No account needed.",
-                "url": "%PUBLIC_URL%/learn/markdown-to-pdf#hashlite"
-              },
-              {
-                "@type": "HowToStep",
-                "position": 2,
-                "name": "Check the preview",
-                "text": "Tables, code, math and diagrams in the preview are printed as you see them.",
-                "url": "%PUBLIC_URL%/learn/markdown-to-pdf#hashlite"
-              },
-              {
-                "@type": "HowToStep",
-                "position": 3,
-                "name": "Choose Print / Save as PDF",
-                "text": "Open the ⋯ (More actions) menu and choose Print / Save as PDF, or press Ctrl+P (⌘P on a Mac).",
-                "url": "%PUBLIC_URL%/learn/markdown-to-pdf#hashlite"
-              },
-              {
-                "@type": "HowToStep",
-                "position": 4,
-                "name": "Save as PDF",
-                "text": "In the print dialog, pick Save as PDF as the destination and click Save.",
-                "url": "%PUBLIC_URL%/learn/markdown-to-pdf#hashlite"
-              }
-            ]
+            "datePublished": "2026-09-25",
+            "dateModified": "%LASTMOD%",
+            "author": {
+              "@type": "Organization",
+              "name": "Hashlite"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Hashlite"
+            },
+            "isPartOf": {
+              "@type": "WebSite",
+              "name": "Hashlite",
+              "url": "%PUBLIC_URL%/"
+            }
           },
           {
             "@type": "BreadcrumbList",
@@ -171,11 +150,12 @@ pandoc notes.md -o notes.pdf --pdf-engine=wkhtmltopdf</code></pre>
           <li><strong>You need a page break.</strong> When printing from a browser, insert <code>&lt;div style="break-after: page"&gt;&lt;/div&gt;</code> where the new page should start. With pandoc and LaTeX, use <code>\newpage</code>.</li>
         </ul>
 
-        <div class="try"><p><strong>Try it in Hashlite:</strong> <a href="/">open the free editor</a> and see the result as you type.</p></div>
+        <div class="try"><p><strong>Try it in Hashlite:</strong> open the <a href="/markdown-to-pdf-converter">Markdown to PDF converter</a>, or <a href="/">the full editor</a>. Free, with no sign-up.</p></div>
 
         <nav class="related" aria-labelledby="related-h">
           <h2 id="related-h">Related</h2>
           <ul>
+            <li><a href="/learn/ai-chat-to-document">How to turn an AI chat answer into a document</a></li>
             <li><a href="/learn/markdown-tables">Markdown tables</a></li>
             <li><a href="/learn/markdown-math-and-diagrams">Math and diagrams in Markdown</a></li>
             <li><a href="/learn/markdown-vs-rich-text">Markdown vs rich text</a></li>

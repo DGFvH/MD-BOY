@@ -4,6 +4,19 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "md-boy\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://hashlite.io/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/.well-known/oauth-protected-resource",

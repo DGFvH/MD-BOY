@@ -2,21 +2,22 @@
 // and the files crawlers look for (robots.txt, sitemap.xml, llms.txt).
 // Used by vite.config.js; the site is hosted as static files.
 
+import { createHash } from 'node:crypto';
 import { TOOLS } from './tools.mjs';
 
 // Public pages: URL -> built HTML file. Only these are listed in the sitemap.
 export const PUBLIC_PAGES = [
-  { path: '/', file: 'index.html', priority: '1.0' },
-  { path: '/tools', file: 'tools/index.html', priority: '0.8' },
-  { path: '/connect', file: 'connect/index.html', priority: '0.6' },
-  ...TOOLS.map((t) => ({ path: `/${t.slug}`, file: `${t.slug}/index.html`, priority: '0.8' })),
-  { path: '/guide', file: 'guide/index.html', priority: '0.8' },
-  { path: '/learn', file: 'learn/index.html', priority: '0.7' },
+  { path: '/', file: 'index.html' },
+  { path: '/tools', file: 'tools/index.html' },
+  { path: '/connect', file: 'connect/index.html' },
+  ...TOOLS.map((t) => ({ path: `/${t.slug}`, file: `${t.slug}/index.html` })),
+  { path: '/guide', file: 'guide/index.html' },
+  { path: '/learn', file: 'learn/index.html' },
   ...['ai-chat-to-document', 'markdown-to-pdf', 'markdown-tables', 'markdown-math-and-diagrams', 'markdown-vs-rich-text'].map((slug) => ({
-    path: `/learn/${slug}`, file: `learn/${slug}/index.html`, priority: '0.7',
+    path: `/learn/${slug}`, file: `learn/${slug}/index.html`,
   })),
-  { path: '/privacy', file: 'privacy/index.html', priority: '0.3' },
-  { path: '/acceptable-use', file: 'acceptable-use/index.html', priority: '0.3' },
+  { path: '/privacy', file: 'privacy/index.html' },
+  { path: '/acceptable-use', file: 'acceptable-use/index.html' },
 ];
 
 /**
@@ -103,8 +104,29 @@ export function robotsTxt(base) {
   return `${lines.join('\n')}\n`;
 }
 
-export function sitemapXml(base, date = new Date()) {
-  const lastmod = date.toISOString().slice(0, 10);
-  const urls = PUBLIC_PAGES.map((p) => `  <url><loc>${base}${p.path}</loc><lastmod>${lastmod}</lastmod><priority>${p.priority}</priority></url>`);
+/**
+ * A short hash of what a page says: its title, description and <main>. The header, footer,
+ * styles and scripts are left out, so a change there does not count as a change of the page.
+ * build/lastmod.mjs stores it next to the day it last changed.
+ */
+export function pageFingerprint(html) {
+  const pick = (re) => (html.match(re)?.[1] ?? '').replace(/\s+/g, ' ').trim();
+  const parts = [
+    pick(/<title>([\s\S]*?)<\/title>/i),
+    pick(/<meta\s+name="description"\s+content="([^"]*)"/i),
+    pick(/<main\b[^>]*>([\s\S]*?)<\/main>/i),
+  ];
+  return createHash('sha256').update(parts.join('\n')).digest('hex').slice(0, 16);
+}
+
+/**
+ * `dates` maps a page's path to the day its content last changed (see build/lastmod.mjs).
+ * There is no <priority> or <changefreq>: search engines ignore both.
+ */
+export function sitemapXml(base, dates = {}) {
+  const urls = PUBLIC_PAGES.map((p) => {
+    const lastmod = dates[p.path] ? `<lastmod>${dates[p.path]}</lastmod>` : '';
+    return `  <url><loc>${base}${p.path}</loc>${lastmod}</url>`;
+  });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }

@@ -123,7 +123,7 @@ function toolPanel(tool) {
 
 function toolPage(tool) {
   const path = `/${tool.slug}`;
-  const faq = tool.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }));
+  // The questions are on the page as text only. FAQ markup no longer has an effect in search results.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -138,7 +138,6 @@ function toolPage(tool) {
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         isPartOf: { '@type': 'WebSite', name: 'Hashlite', url: '%PUBLIC_URL%/' },
       },
-      { '@type': 'FAQPage', mainEntity: faq },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -185,7 +184,7 @@ ${md.render(tool.sample)}            </article>
           <ol class="steps">
 ${tool.steps.map(([title, text]) => `            <li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('\n')}
           </ol>
-          ${tool.guide ? `<p><a href="${tool.guide}">Read the full guide →</a></p>` : ''}
+          <p class="guides">${tool.guides.length > 1 ? 'Guides' : 'Guide'}: ${tool.guides.map(([href, text]) => `<a href="${href}">${esc(text)}</a>`).join(' · ')}</p>
         </div>
       </section>
 

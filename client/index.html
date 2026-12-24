@@ -33,10 +33,19 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "%PUBLIC_URL%/#organization",
+            "name": "Hashlite",
+            "url": "%PUBLIC_URL%/",
+            "logo": "%PUBLIC_URL%/icon-512.png",
+            "description": "Hashlite makes a free online Markdown editor and viewer at hashlite.io."
+          },
+          {
             "@type": "WebSite",
             "name": "Hashlite",
             "url": "%PUBLIC_URL%/",
-            "description": "Hashlite is a free online Markdown editor with live preview. No sign-up needed."
+            "description": "Hashlite is a free online Markdown editor with live preview. No sign-up needed.",
+            "publisher": { "@id": "%PUBLIC_URL%/#organization" }
           },
           {
             "@type": "WebApplication",
@@ -50,6 +59,7 @@
             "url": "%PUBLIC_URL%/",
             "image": "%PUBLIC_URL%/og.png",
             "screenshot": "%PUBLIC_URL%/screenshot.webp",
+            "publisher": { "@id": "%PUBLIC_URL%/#organization" },
             "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
             "featureList": [
@@ -63,51 +73,6 @@
               "Syntax highlighting for code",
               "Colour themes, including dark mode",
               "Free account: autosave, folders, search, version history, images and read-only share links"
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Do I need an account?",
-                "acceptedAnswer": { "@type": "Answer", "text": "No. The editor on the home page works right away: write, preview, open files and export without signing up. Your text is kept in your browser. A free account adds autosave to the cloud, folders, search, version history, images and share links." }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I paste Markdown from an AI assistant?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. AI chat assistants usually answer in Markdown. Paste the answer into the editor to see the headings, lists, tables, code and math formatted, fix what you need, and export it as a PDF or copy it into Word or Google Docs." }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I get Markdown into Word or Google Docs?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Open the ⋯ menu and choose Copy as formatted text, then paste into Word, Google Docs or an email. Headings, lists, tables, links and code keep their formatting." }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I export to PDF or HTML?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. From the ⋯ menu, choose Print / Save as PDF, or download the document as a standalone .html or as .md." }
-              },
-              {
-                "@type": "Question",
-                "name": "Is Hashlite free?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Hashlite is free and has no ads." }
-              },
-              {
-                "@type": "Question",
-                "name": "Does it support math and diagrams?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. LaTeX math between $ or $$ is rendered with KaTeX, and mermaid code blocks are drawn as diagrams." }
-              },
-              {
-                "@type": "Question",
-                "name": "Can a link open Markdown directly in the editor?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Link to %PUBLIC_URL%/#text= followed by the URL-encoded Markdown. The text is read from the part after #, so it is never sent to a server." }
-              },
-              {
-                "@type": "Question",
-                "name": "Is my data private?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Without an account, your text never leaves your browser. With an account, documents are stored in the EU and are private unless you create a read-only share link. There are no ads, and analytics cookies are only set if you allow them." }
-              }
             ]
           }
         ]
@@ -195,6 +160,7 @@ Write on the left, see it on the right. Or **paste Markdown** from anywhere: an 
             <li><h3>Share it</h3><p>Save as PDF, download HTML, or copy it as formatted text into Word, Google Docs or an email.</p></li>
           </ol>
           <p><a href="/learn/ai-chat-to-document">How to turn an AI answer into a document →</a></p>
+          <p>No copying and pasting: <a href="/connect">connect Hashlite to your AI assistant</a>, and it opens its documents straight in the editor.</p>
         </div>
       </section>
 
